@@ -45,7 +45,7 @@
             --theme-glow: rgba(244, 114, 182, 0.6);
             --festival-tint-1: rgba(236, 72, 153, 0.16);
             --festival-tint-2: rgba(34, 211, 238, 0.16);
-            --glass-border: rgba(244, 114, 182, 0.32);
+            --glass-border: rgba(244, 114, 182, 0.34);
         }
 
         body {
@@ -62,38 +62,27 @@
                 linear-gradient(rgba(244, 114, 182, 0.04) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-            transition: background-image 0.6s ease;
         }
 
         .anime-4d-panel {
             position: relative;
-            background: linear-gradient(155deg, rgba(24, 28, 66, 0.9) 0%, rgba(11, 15, 38, 0.95) 58%, rgba(18, 22, 54, 0.92) 100%);
-            backdrop-filter: blur(12px) saturate(140%);
-            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            background: linear-gradient(155deg, rgba(24, 28, 66, 0.95) 0%, rgba(11, 15, 38, 0.98) 58%, rgba(18, 22, 54, 0.96) 100%);
             border: 1.5px solid var(--glass-border);
             box-shadow:
-                0 4px 0 rgba(4, 7, 20, 0.85),
-                0 14px 28px -10px rgba(2, 6, 23, 0.82),
+                0 3px 0 rgba(4, 7, 20, 0.85),
+                0 10px 20px -10px rgba(2, 6, 23, 0.82),
                 inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
                 inset 0 -2px 6px rgba(4, 7, 20, 0.65);
-            transition: border-color 0.25s ease, transform 0.2s ease;
         }
 
-        /* กรอบตารางกะ: เลี่ยง backdrop-filter เพื่อไม่ให้คอลัมน์ sticky หายหรือค้างเวลาเลื่อน */
         .roster-shell-panel {
             position: relative;
-            background: linear-gradient(155deg, rgba(22, 26, 60, 0.96) 0%, rgba(10, 14, 34, 0.98) 60%, rgba(16, 20, 48, 0.96) 100%);
-            border: 1.5px solid var(--glass-border);
+            background: linear-gradient(155deg, rgba(22, 26, 60, 0.98) 0%, rgba(10, 14, 34, 0.99) 60%, rgba(16, 20, 48, 0.98) 100%);
+            border: 1.5px solid rgba(244, 114, 182, 0.45);
             box-shadow:
-                0 6px 0 rgba(4, 7, 20, 0.9),
-                0 18px 36px -12px rgba(2, 6, 23, 0.88),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        body.is-scrolling .anime-4d-panel,
-        body.is-scrolling .roster-shell-panel {
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
+                0 5px 0 rgba(4, 7, 20, 0.92),
+                0 16px 32px -12px rgba(2, 6, 23, 0.9),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
         }
 
         .anime-4d-panel::before,
@@ -142,7 +131,8 @@
 
         body.is-scrolling .today-laser-column,
         body.is-scrolling #sync-dot,
-        body.is-scrolling .nav-btn-theme-active .hud-icon-frame::after {
+        body.is-scrolling .nav-btn-theme-active .hud-icon-frame::after,
+        body.is-scrolling .today-cta-badge {
             animation: none !important;
         }
 
@@ -170,11 +160,11 @@
             background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(30, 27, 75, 0.85) 55%, rgba(15, 23, 42, 0.95) 100%);
             border: 1px solid rgba(244, 114, 182, 0.52);
             box-shadow:
-                0 2.5px 0 rgba(7, 9, 26, 0.9),
+                0 2px 0 rgba(7, 9, 26, 0.9),
                 0 4px 10px rgba(2, 6, 23, 0.6),
                 inset 0 1px 0 rgba(255, 255, 255, 0.35),
                 inset 0 -1.5px 3px rgba(6, 182, 212, 0.25);
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .hud-icon-frame::before {
@@ -182,14 +172,13 @@
             position: absolute;
             top: 2px;
             right: 2px;
-            width: 4.5px;
-            height: 4.5px;
+            width: 4px;
+            height: 4px;
             border-radius: 1.5px;
             transform: rotate(45deg);
             background: var(--theme-accent);
             box-shadow: 0 0 7px var(--theme-accent);
             opacity: 0.88;
-            transition: transform 0.22s ease, opacity 0.2s ease;
             pointer-events: none;
         }
 
@@ -214,7 +203,7 @@
         .hud-icon-frame i {
             position: relative;
             z-index: 1;
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
         }
 
         .btn-anime-4d:hover .hud-icon-frame,
@@ -230,12 +219,6 @@
             transform: skewX(-22deg) translateX(380%);
         }
 
-        .btn-anime-4d:hover .hud-icon-frame::before,
-        button:hover .hud-icon-frame::before {
-            opacity: 1;
-            transform: rotate(135deg) scale(1.3);
-        }
-
         .btn-anime-4d:hover .hud-icon-frame svg,
         button:hover .hud-icon-frame svg {
             transform: scale(1.14) rotate(-6deg);
@@ -246,19 +229,11 @@
         .btn-anime-4d.is-pressed .hud-icon-frame,
         button:active .hud-icon-frame {
             transform: translateY(1px) scale(0.94);
-            box-shadow: 0 1px 0 rgba(7, 9, 26, 0.9), 0 0 14px var(--theme-glow);
-            background: linear-gradient(145deg, color-mix(in srgb, var(--theme-primary) 55%, #0f172a 45%), color-mix(in srgb, var(--theme-secondary) 55%, #0f172a 45%));
-        }
-
-        .btn-anime-4d:active .hud-icon-frame svg,
-        .btn-anime-4d.is-pressed .hud-icon-frame svg {
-            transform: scale(1.18) rotate(8deg);
         }
 
         .nav-btn-theme-active .hud-icon-frame {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(15, 23, 42, 0.72));
             border-color: rgba(255, 255, 255, 0.8);
-            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.75), 0 0 15px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
         }
 
         #bg-canvas,
@@ -268,23 +243,22 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            transform: translateZ(0);
         }
 
-        #bg-canvas { z-index: 2; }
+        #bg-canvas { z-index: 1; }
         #legend-festival-canvas { z-index: 1; }
 
         #roster-stage-wrap {
             position: relative;
             flex: 1 1 auto;
-            min-height: 320px;
+            min-height: 360px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
             background:
                 radial-gradient(circle at 18% 22%, var(--festival-tint-1) 0px, transparent 52%),
                 radial-gradient(circle at 82% 78%, var(--festival-tint-2) 0px, transparent 54%),
-                rgba(7, 10, 28, 0.92);
+                rgba(6, 9, 24, 0.96);
         }
 
         #roster-bg-canvas {
@@ -295,30 +269,66 @@
             display: block;
             pointer-events: none;
             z-index: 1;
-            transform: translateZ(0);
         }
 
         .btn-anime-4d {
             position: relative;
             background:
                 linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(4, 8, 22, 0.35) 100%),
-                linear-gradient(135deg, rgba(30, 36, 78, 0.92) 0%, rgba(12, 17, 42, 0.96) 100%);
+                linear-gradient(135deg, rgba(30, 36, 78, 0.94) 0%, rgba(12, 17, 42, 0.97) 100%);
             border: 1px solid rgba(244, 114, 182, 0.42);
             box-shadow:
-                0 3.5px 0 rgba(3, 6, 18, 0.92),
-                0 8px 18px -4px rgba(2, 6, 23, 0.8),
-                inset 0 1px 0 rgba(255, 255, 255, 0.34),
-                inset 0 -1px 2px rgba(34, 211, 238, 0.16);
-            transition:
-                transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.16s ease,
-                box-shadow 0.16s ease,
-                background 0.18s ease,
-                color 0.16s ease;
+                0 3px 0 rgba(3, 6, 18, 0.92),
+                0 6px 14px -4px rgba(2, 6, 23, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.16s ease, color 0.14s ease;
             overflow: hidden;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
             letter-spacing: 0.01em;
+        }
+
+        .today-jump-btn {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(4, 8, 22, 0.35) 100%),
+                linear-gradient(135deg, rgba(8, 145, 178, 0.52) 0%, rgba(219, 39, 119, 0.48) 100%) !important;
+            border: 1.5px solid rgba(103, 232, 249, 0.8) !important;
+            box-shadow:
+                0 3px 0 rgba(3, 6, 18, 0.92),
+                0 0 14px rgba(34, 211, 238, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+        }
+
+        .today-jump-btn:hover {
+            border-color: #ffffff !important;
+            box-shadow:
+                0 4px 0 rgba(3, 6, 18, 0.95),
+                0 0 20px rgba(34, 211, 238, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+        }
+
+        @keyframes todayBadgePulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(103, 232, 249, 0.55);
+            }
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 0 10px 2px rgba(103, 232, 249, 0.45);
+            }
+        }
+
+        .today-cta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 8.5px;
+            font-weight: 900;
+            color: #041322;
+            background: linear-gradient(90deg, #67e8f9, #f9a8d4);
+            animation: todayBadgePulse 2.2s infinite ease-in-out;
         }
 
         .btn-anime-4d::before {
@@ -330,7 +340,7 @@
             height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), rgba(34, 211, 238, 0.12), transparent);
             transform: skewX(-24deg);
-            transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
             z-index: 0;
         }
@@ -343,11 +353,6 @@
         .btn-anime-4d:hover {
             transform: translateY(-1.5px);
             border-color: color-mix(in srgb, var(--theme-accent) 78%, white 22%);
-            box-shadow:
-                0 5px 0 rgba(3, 6, 18, 0.95),
-                0 12px 24px -4px rgba(2, 6, 23, 0.88),
-                0 0 16px var(--theme-glow),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
         }
 
         .btn-anime-4d:hover::before {
@@ -358,10 +363,6 @@
         .btn-anime-4d.is-pressed {
             transform: translateY(2px) scale(0.982);
             border-color: var(--theme-accent);
-            box-shadow:
-                0 1px 0 rgba(3, 6, 18, 0.92),
-                0 0 22px var(--theme-glow),
-                inset 0 1.5px 4px rgba(0, 0, 0, 0.55);
         }
 
         .nav-btn-theme-active {
@@ -370,31 +371,26 @@
                 linear-gradient(135deg, color-mix(in srgb, var(--theme-primary) 88%, white 12%), color-mix(in srgb, var(--theme-secondary) 86%, #0f172a 14%)) !important;
             border-color: rgba(255, 255, 255, 0.85) !important;
             color: #ffffff !important;
-            box-shadow:
-                0 3.5px 0 rgba(10, 15, 36, 0.9),
-                0 10px 22px -4px rgba(2, 6, 23, 0.85),
-                0 0 20px var(--theme-glow),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.55) !important;
         }
 
         @keyframes laserPulseSoft {
             0%, 100% {
-                box-shadow: inset 0 0 12px var(--theme-glow);
+                box-shadow: inset 0 0 10px var(--theme-glow);
             }
             50% {
-                box-shadow: inset 0 0 22px var(--theme-glow);
+                box-shadow: inset 0 0 18px var(--theme-glow);
             }
         }
 
         .today-laser-column {
-            background: rgba(219, 39, 119, 0.28) !important;
-            animation: laserPulseSoft 2.1s infinite ease-in-out;
+            background: rgba(219, 39, 119, 0.32) !important;
+            animation: laserPulseSoft 2.4s infinite ease-in-out;
         }
 
         .header-anime-bg {
-            background: linear-gradient(180deg, rgba(24, 29, 64, 0.96) 0%, rgba(9, 13, 32, 0.98) 100%);
-            border-bottom: 1.5px solid rgba(244, 114, 182, 0.28);
-            box-shadow: 0 5px 18px -6px rgba(2, 6, 23, 0.85);
+            background: linear-gradient(180deg, rgba(22, 27, 62, 0.98) 0%, rgba(8, 12, 30, 0.99) 100%);
+            border-bottom: 1.5px solid rgba(244, 114, 182, 0.34);
+            box-shadow: 0 4px 14px -6px rgba(2, 6, 23, 0.88);
         }
 
         #splash-screen {
@@ -406,12 +402,12 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
         #splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
         .anime-sidebar-pattern {
-            background: linear-gradient(175deg, rgba(22, 26, 58, 0.96) 0%, rgba(8, 12, 28, 0.99) 100%);
+            background: linear-gradient(175deg, rgba(22, 26, 58, 0.97) 0%, rgba(8, 12, 28, 0.99) 100%);
             box-shadow: 8px 0 26px rgba(2, 6, 23, 0.78);
         }
 
@@ -434,12 +430,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
             box-shadow:
-                0 3px 0 rgba(15, 23, 42, 0.72),
-                0 6px 12px -2px rgba(2, 6, 23, 0.62),
-                inset 0 2px 1.5px rgba(255, 255, 255, 0.75),
-                inset 0 -2.5px 3px rgba(15, 23, 42, 0.28);
+                0 3px 0 rgba(15, 23, 42, 0.78),
+                0 5px 10px -2px rgba(2, 6, 23, 0.68),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.78),
+                inset 0 -2px 3px rgba(15, 23, 42, 0.3);
             overflow: hidden;
         }
 
@@ -448,7 +444,7 @@
             position: absolute;
             inset: 1.5px;
             border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.34);
             pointer-events: none;
         }
 
@@ -459,26 +455,24 @@
             left: 0;
             right: 0;
             height: 48%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
         .shift-cell-wrap:hover .shift-cell-4d {
-            filter: brightness(1.06);
+            filter: brightness(1.08);
         }
 
         .shift-legend-pill-3d {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 3px 10px;
-            border-radius: 12px;
-            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
             box-shadow:
-                0 2.5px 0 rgba(15, 23, 42, 0.72),
-                0 5px 12px -3px rgba(2, 6, 23, 0.65),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.68),
-                inset 0 -1.5px 2px rgba(15, 23, 42, 0.25);
+                0 2px 0 rgba(15, 23, 42, 0.75),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.7);
         }
 
         .shift-select-overlay {
@@ -497,21 +491,20 @@
             overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
+            overscroll-behavior-y: auto;
         }
 
         #roster-table-container {
             position: relative;
             z-index: 4;
             flex: 1 1 auto;
-            min-height: 280px;
+            min-height: 340px;
             overflow: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x pan-y;
-            overscroll-behavior: contain;
-            contain: layout style;
-            transform: translateZ(0);
-            will-change: scroll-position;
-            background: rgba(7, 10, 26, 0.78);
+            overscroll-behavior-x: contain;
+            overscroll-behavior-y: auto;
+            background: rgba(6, 9, 24, 0.88);
         }
 
         #roster-table-container.smooth-jump {
@@ -527,33 +520,36 @@
         }
 
         #roster-tbody tr {
-            height: 43px;
-            background: rgba(9, 14, 34, 0.68);
+            height: 44px;
+            background: rgba(10, 15, 36, 0.85);
         }
 
         #roster-tbody tr:nth-child(even) {
-            background: rgba(13, 19, 44, 0.76);
+            background: rgba(15, 22, 50, 0.92);
+        }
+
+        #roster-tbody tr:hover {
+            background: rgba(30, 27, 75, 0.95);
         }
 
         .emp-dark-col {
-            background-color: #0b122b !important;
+            background-color: #091026 !important;
             color: #ffffff !important;
             position: sticky !important;
             left: 0 !important;
             z-index: 25 !important;
-            box-shadow: 4px 0 12px rgba(2, 6, 23, 0.85);
-            transform: translateZ(0);
+            box-shadow: 4px 0 14px rgba(2, 6, 23, 0.92);
         }
 
         thead th.emp-dark-col {
             z-index: 35 !important;
-            background-color: #070c1f !important;
+            background-color: #060a1a !important;
         }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.7); }
-        ::-webkit-scrollbar-thumb { background: rgba(244, 114, 182, 0.55); border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.85); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.85); }
+        ::-webkit-scrollbar-thumb { background: rgba(244, 114, 182, 0.72); border-radius: 999px; border: 1.5px solid rgba(15, 23, 42, 0.85); }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.95); }
     </style>
 </head>
 <body class="h-full text-slate-100 flex flex-col md:flex-row overflow-hidden m-0 p-0 antialiased selection:bg-pink-400 selection:text-slate-950">
@@ -581,36 +577,36 @@
     </div>
 
     <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-60 anime-sidebar-pattern text-slate-300 flex flex-col justify-between shrink-0 z-[25] border-r border-pink-400/20 relative overflow-hidden">
-        <div id="sidebar-orb-top" class="absolute -top-16 -left-16 w-48 h-48 bg-pink-600/25 rounded-full blur-3xl pointer-events-none transition-colors duration-700"></div>
-        <div id="sidebar-orb-bottom" class="absolute bottom-10 -right-10 w-48 h-48 bg-cyan-500/25 rounded-full blur-3xl pointer-events-none transition-colors duration-700"></div>
+    <aside class="w-full md:w-56 anime-sidebar-pattern text-slate-300 flex flex-col justify-between shrink-0 z-[25] border-r border-pink-400/20 relative overflow-hidden">
+        <div id="sidebar-orb-top" class="absolute -top-16 -left-16 w-48 h-48 bg-pink-600/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div id="sidebar-orb-bottom" class="absolute bottom-10 -right-10 w-48 h-48 bg-cyan-500/25 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="hidden md:block absolute top-0 right-0 w-2 h-full opacity-45 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%228%22 height=%2232%22 viewBox=%220 0 8 32%22%3E%3Cline x1=%224%22 y1=%220%22 x2=%224%22 y2=%2212%22 stroke=%23f472b6%22 stroke-width=%221%22/%3E%3Cpolygon points=%224,13 6,16 4,19 2,16%22 fill=%2322d3ee%22/%3E%3Cline x1=%224%22 y1=%2220%22 x2=%224%22 y2=%2232%22 stroke=%23a78bfa%22 stroke-width=%221%22/%3E%3C/svg%3E'); background-repeat: repeat-y;"></div>
+        <div class="hidden md:block absolute top-0 right-0 w-2 h-full opacity-45 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%228%22 height=%2232%22 viewBox=%220 0 8 32%22%3E%3Cline x1=%224%22 y1=%220%22 x2=%224%22 y2=%2212%22 stroke=%22%23f472b6%22 stroke-width=%221%22/%3E%3Cpolygon points=%224,13 6,16 4,19 2,16%22 fill=%22%2322d3ee%22/%3E%3Cline x1=%224%22 y1=%2220%22 x2=%224%22 y2=%2232%22 stroke=%22%23a78bfa%22 stroke-width=%221%22/%3E%3C/svg%3E'); background-repeat: repeat-y;"></div>
 
         <div class="relative z-10">
             <!-- Brand Header -->
-            <div class="px-3 py-2.5 flex items-center gap-2.5 border-b border-pink-400/20 bg-slate-950/60 shadow-md">
+            <div class="px-2.5 py-2 flex items-center gap-2 border-b border-pink-400/20 bg-slate-950/60 shadow-md">
                 <div class="relative group shrink-0">
-                    <div id="sidebar-logo-glow" class="absolute -inset-1 bg-gradient-to-r from-pink-500 to-cyan-400 rounded-2xl blur-md opacity-70 transition duration-300"></div>
+                    <div id="sidebar-logo-glow" class="absolute -inset-1 bg-gradient-to-r from-pink-500 to-cyan-400 rounded-2xl blur-md opacity-70"></div>
                     <div id="sidebar-logo-frame" class="logo-4d-frame relative p-0.5 rounded-xl">
-                        <img src="icon-192.png" alt="Logo" class="relative w-8 h-8 rounded-lg object-cover">
+                        <img src="icon-192.png" alt="Logo" class="relative w-7 h-7 rounded-lg object-cover">
                     </div>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="font-extrabold text-white text-xs tracking-wide flex items-center gap-1.5">
+                    <h1 class="font-extrabold text-white text-[11.5px] tracking-wide flex items-center gap-1">
                         <span class="truncate">Asawann Hotel</span>
-                        <span id="sidebar-4d-badge" class="text-[7.5px] font-extrabold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-cyan-500 text-white border border-pink-200/50 shrink-0">ANIME 4D</span>
+                        <span id="sidebar-4d-badge" class="text-[7px] font-extrabold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-cyan-500 text-white border border-pink-200/50 shrink-0">4D</span>
                     </h1>
-                    <p id="sidebar-festival-subtitle" class="text-[9px] text-pink-300 font-bold leading-none mt-1 truncate">ระบบตารางกะ 4D</p>
+                    <p id="sidebar-festival-subtitle" class="text-[8.5px] text-pink-300 font-bold leading-none mt-0.5 truncate">ระบบตารางกะ 4D</p>
                 </div>
             </div>
 
             <!-- Aligned Menu Navigation -->
-            <nav class="p-2 space-y-1.5 mt-0.5">
-                <button type="button" onclick="switchTab('roster')" id="nav-roster" class="btn-anime-4d nav-btn-theme-active w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                            <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-white"></i>
+            <nav class="p-1.5 space-y-1">
+                <button type="button" onclick="switchTab('roster')" id="nav-roster" class="btn-anime-4d nav-btn-theme-active w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold transition-all">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
+                            <i data-lucide="calendar-days" class="w-3 h-3 text-white"></i>
                         </span>
                         <span class="truncate">ตารางงานรายเดือน</span>
                     </div>
@@ -618,10 +614,10 @@
                         <i data-lucide="chevron-right" class="w-2.5 h-2.5 text-white"></i>
                     </span>
                 </button>
-                <button type="button" onclick="switchTab('daily')" id="nav-daily" class="btn-anime-4d w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium transition-all text-slate-300 hover:text-white border-pink-400/30">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-pink-300"></i>
+                <button type="button" onclick="switchTab('daily')" id="nav-daily" class="btn-anime-4d w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium transition-all text-slate-300 hover:text-white border-pink-400/30">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
+                            <i data-lucide="layout-grid" class="w-3 h-3 text-pink-300"></i>
                         </span>
                         <span class="truncate">สรุปรายวัน</span>
                     </div>
@@ -629,10 +625,10 @@
                         <i data-lucide="chevron-right" class="w-2.5 h-2.5 text-pink-200"></i>
                     </span>
                 </button>
-                <button type="button" onclick="switchTab('employees')" id="nav-employees" class="btn-anime-4d w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium transition-all text-slate-300 hover:text-white border-pink-400/30">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                            <i data-lucide="users" class="w-3.5 h-3.5 text-cyan-300"></i>
+                <button type="button" onclick="switchTab('employees')" id="nav-employees" class="btn-anime-4d w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium transition-all text-slate-300 hover:text-white border-pink-400/30">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
+                            <i data-lucide="users" class="w-3 h-3 text-cyan-300"></i>
                         </span>
                         <span class="truncate">จัดการพนักงาน</span>
                     </div>
@@ -644,11 +640,11 @@
         </div>
 
         <!-- Sidebar Footer -->
-        <div class="p-2.5 border-t border-pink-400/20 bg-slate-950/75 relative z-10">
-            <div class="anime-divider mb-1.5"></div>
-            <div class="flex items-center justify-between gap-2 text-[9.5px] font-semibold">
-                <span class="text-pink-200/90 truncate">v9.4 Anime 4D-Stable</span>
-                <span id="sync-status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-glow-emerald shrink-0">
+        <div class="p-2 border-t border-pink-400/20 bg-slate-950/75 relative z-10">
+            <div class="anime-divider mb-1"></div>
+            <div class="flex items-center justify-between gap-1.5 text-[9px] font-semibold">
+                <span class="text-pink-200/90 truncate">v9.7 Smooth-Scroll</span>
+                <span id="sync-status" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-glow-emerald shrink-0">
                     <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span id="sync-label">เชื่อมต่อแล้ว</span>
                 </span>
@@ -660,44 +656,48 @@
     <main class="flex-1 flex flex-col h-full min-h-0 overflow-hidden dashboard-bg-pattern relative">
         <canvas id="bg-canvas"></canvas>
 
-        <!-- Compact Top Header Bar -->
-        <header class="header-anime-bg px-3 py-1 flex flex-wrap items-center justify-between gap-1.5 shrink-0 z-20 relative">
-            <div class="flex items-center gap-2 min-w-0">
-                <div id="header-accent-bar" class="w-1.5 h-4 bg-gradient-to-b from-pink-300 via-pink-500 to-cyan-400 rounded-full shadow-glow-anime shrink-0"></div>
-                <span class="hud-icon-frame w-5 h-5 rounded-md shrink-0">
-                    <i data-lucide="sparkles" class="w-3 h-3 text-pink-300"></i>
+        <!-- Ultra-Compact Top Header Bar -->
+        <header class="header-anime-bg px-2.5 py-0.5 flex flex-wrap items-center justify-between gap-1 shrink-0 z-20 relative">
+            <div class="flex items-center gap-1.5 min-w-0">
+                <div id="header-accent-bar" class="w-1 h-3.5 bg-gradient-to-b from-pink-300 via-pink-500 to-cyan-400 rounded-full shadow-glow-anime shrink-0"></div>
+                <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
+                    <i data-lucide="sparkles" class="w-2.5 h-2.5 text-pink-300"></i>
                 </span>
-                <h2 id="page-title" class="text-[11.5px] font-extrabold text-white tracking-tight drop-shadow truncate">ตารางงานรายเดือน</h2>
+                <h2 id="page-title" class="text-[11px] font-extrabold text-white tracking-tight drop-shadow truncate">ตารางงานรายเดือน</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="jumpToToday()" title="คลิกเพื่อไปยังวันปัจจุบัน" class="btn-anime-4d text-[10.5px] font-bold text-pink-100 px-2.5 py-0.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
-                    <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                        <i data-lucide="calendar-check" class="w-2.5 h-2.5 text-cyan-300"></i>
+            <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="jumpToToday()" title="กดตรงนี้เพื่อเลื่อนตารางไปยังคอลัมน์วันปัจจุบัน" class="btn-anime-4d today-jump-btn text-[10px] font-extrabold text-white px-2 py-0.5 rounded-lg flex items-center gap-1 cursor-pointer group">
+                    <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0 border-cyan-300">
+                        <i data-lucide="crosshair" class="w-2 h-2 text-cyan-300"></i>
                     </span>
                     <span id="today-text-display">กำลังโหลด...</span>
+                    <span class="today-cta-badge">
+                        <span>กดไปวันนี้</span>
+                        <i data-lucide="mouse-pointer-click" class="w-2 h-2"></i>
+                    </span>
                 </button>
-                <button type="button" onclick="openShiftSettingsModal()" id="header-settings-btn" class="btn-anime-4d nav-btn-theme-active flex items-center gap-1.5 px-2.5 py-0.5 text-white rounded-xl text-[10.5px] font-bold">
-                    <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                        <i data-lucide="sliders" class="w-2.5 h-2.5 text-white"></i>
+                <button type="button" onclick="openShiftSettingsModal()" id="header-settings-btn" class="btn-anime-4d nav-btn-theme-active flex items-center gap-1 px-2 py-0.5 text-white rounded-lg text-[10px] font-bold">
+                    <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0">
+                        <i data-lucide="sliders" class="w-2 h-2 text-white"></i>
                     </span>
                     <span>จัดการกะและสีกะ</span>
                 </button>
             </div>
         </header>
 
-        <div id="main-scroll-viewport" class="flex-1 min-h-0 overflow-auto p-1.5 md:p-2 flex flex-col space-y-1.5 z-10" style="-webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
+        <div id="main-scroll-viewport" class="flex-1 min-h-0 overflow-auto p-1 md:p-1.5 flex flex-col space-y-1 z-10" style="-webkit-overflow-scrolling: touch; overscroll-behavior-y: auto;">
 
             <!-- TAB 1: MONTHLY ROSTER -->
-            <section id="tab-roster" class="space-y-1.5 flex-1 min-h-0 flex flex-col">
-                <!-- Filter & Action Toolbar -->
-                <div class="anime-4d-panel px-2.5 py-1.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 shrink-0">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <div class="flex items-center gap-1.5 bg-slate-950/70 backdrop-blur-md px-2 py-0.5 rounded-xl border border-pink-400/25 shadow-inner">
-                            <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                                <i data-lucide="calendar" class="w-2.5 h-2.5 text-pink-300"></i>
+            <section id="tab-roster" class="space-y-1 flex-1 min-h-0 flex flex-col">
+                <!-- Compact Filter & Action Toolbar -->
+                <div class="anime-4d-panel px-2 py-1 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                    <div class="flex flex-wrap items-center gap-1">
+                        <div class="flex items-center gap-1 bg-slate-950/85 px-1.5 py-0.5 rounded-lg border border-pink-400/25">
+                            <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0">
+                                <i data-lucide="calendar" class="w-2 h-2 text-pink-300"></i>
                             </span>
-                            <label for="roster-month" class="text-[10.5px] font-bold text-slate-300">เดือน:</label>
-                            <select id="roster-month" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-extrabold text-white focus:outline-none cursor-pointer">
+                            <label for="roster-month" class="text-[10px] font-bold text-slate-300">เดือน:</label>
+                            <select id="roster-month" onchange="updateRosterView()" class="bg-transparent text-[10px] font-extrabold text-white focus:outline-none cursor-pointer">
                                 <option value="0" class="bg-slate-900">มกราคม</option>
                                 <option value="1" class="bg-slate-900">กุมภาพันธ์</option>
                                 <option value="2" class="bg-slate-900">มีนาคม</option>
@@ -713,17 +713,17 @@
                             </select>
                         </div>
                         
-                        <div class="flex items-center gap-1 bg-slate-950/70 backdrop-blur-md px-2.5 py-0.5 rounded-xl border border-pink-400/25 shadow-inner">
-                            <label for="roster-year" class="text-[10.5px] font-bold text-slate-300">ปี:</label>
-                            <select id="roster-year" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-extrabold text-white focus:outline-none cursor-pointer"></select>
+                        <div class="flex items-center gap-1 bg-slate-950/85 px-1.5 py-0.5 rounded-lg border border-pink-400/25">
+                            <label for="roster-year" class="text-[10px] font-bold text-slate-300">ปี:</label>
+                            <select id="roster-year" onchange="updateRosterView()" class="bg-transparent text-[10px] font-extrabold text-white focus:outline-none cursor-pointer"></select>
                         </div>
 
-                        <div class="flex items-center gap-1.5 bg-slate-950/75 backdrop-blur-md px-2 py-0.5 rounded-xl border border-pink-400/35">
-                            <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                                <i data-lucide="wand-2" class="w-2.5 h-2.5 text-cyan-300"></i>
+                        <div class="flex items-center gap-1 bg-slate-950/85 px-1.5 py-0.5 rounded-lg border border-pink-400/35">
+                            <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0">
+                                <i data-lucide="wand-2" class="w-2 h-2 text-cyan-300"></i>
                             </span>
-                            <label for="festival-theme-select" class="text-[10.5px] font-bold text-pink-200">เทศกาล:</label>
-                            <select id="festival-theme-select" onchange="changeFestivalTheme(this.value)" class="bg-transparent text-[10.5px] font-extrabold text-pink-300 focus:outline-none cursor-pointer">
+                            <label for="festival-theme-select" class="text-[10px] font-bold text-pink-200">เทศกาล:</label>
+                            <select id="festival-theme-select" onchange="changeFestivalTheme(this.value)" class="bg-transparent text-[10px] font-extrabold text-pink-300 focus:outline-none cursor-pointer">
                                 <option value="auto" class="bg-slate-900 text-white">อัตโนมัติ (ตามวันจริง)</option>
                                 <option value="galaxy" class="bg-slate-900 text-white">อนิเมะ 4D (ปกติ)</option>
                                 <option value="newyear" class="bg-slate-900 text-white">ปีใหม่</option>
@@ -738,49 +738,49 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="resetMonthSchedule()" class="btn-anime-4d flex items-center gap-1.5 px-2.5 py-0.5 bg-rose-950/75 text-rose-300 text-[10.5px] font-bold rounded-xl border-rose-400/45">
-                            <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0 border-rose-400/60">
-                                <i data-lucide="rotate-ccw" class="w-2.5 h-2.5 text-rose-300"></i>
+                    <div class="flex items-center gap-1">
+                        <button type="button" onclick="resetMonthSchedule()" class="btn-anime-4d flex items-center gap-1 px-2 py-0.5 bg-rose-950/75 text-rose-300 text-[10px] font-bold rounded-lg border-rose-400/45">
+                            <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0 border-rose-400/60">
+                                <i data-lucide="rotate-ccw" class="w-2 h-2 text-rose-300"></i>
                             </span>
                             <span>ล้างกะเดือนนี้</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Shift & Role Legend Bar -->
-                <div id="shift-legend-box" class="anime-4d-panel px-3 py-1.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 shrink-0 border border-pink-400/35 relative overflow-hidden shadow-glow-anime">
+                <!-- Compact Shift & Role Legend Bar -->
+                <div id="shift-legend-box" class="anime-4d-panel px-2 py-1 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0 border border-pink-400/35 relative overflow-hidden">
                     <canvas id="legend-festival-canvas"></canvas>
 
-                    <div class="flex flex-wrap items-center gap-1.5 relative z-10">
-                        <span class="text-[9.5px] font-extrabold text-pink-200 uppercase tracking-wider mr-0.5 flex items-center gap-1 bg-slate-950/75 backdrop-blur-md px-2 py-0.5 rounded-xl border border-pink-400/35">
-                            <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                                <i data-lucide="clock" class="w-2.5 h-2.5 text-pink-300"></i>
+                    <div class="flex flex-wrap items-center gap-1 relative z-10">
+                        <span class="text-[9px] font-extrabold text-pink-200 uppercase tracking-wider flex items-center gap-1 bg-slate-950/85 px-1.5 py-0.5 rounded-lg border border-pink-400/35">
+                            <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0">
+                                <i data-lucide="clock" class="w-2 h-2 text-pink-300"></i>
                             </span>
-                            ประเภทกะ:
+                            กะ:
                         </span>
-                        <div id="roster-legend" class="flex flex-wrap gap-1.5"></div>
+                        <div id="roster-legend" class="flex flex-wrap gap-1"></div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1 text-[9px] font-extrabold border-l border-pink-400/25 pl-2.5 relative z-10 bg-slate-950/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/10">
-                        <span class="text-cyan-300 mr-0.5">สีตำแหน่ง:</span>
-                        <span class="px-1.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40">ต้อนรับ</span>
-                        <span class="px-1.5 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/40">ตลาด/เสมียน</span>
-                        <span class="px-1.5 py-0.5 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-400/40">เบลบอย</span>
-                        <span class="px-1.5 py-0.5 rounded-lg bg-pink-500/20 text-pink-300 border border-pink-400/40">แม่บ้าน</span>
-                        <span class="px-1.5 py-0.5 rounded-lg bg-blue-600/30 text-blue-300 border border-blue-400/40">รปภ.</span>
-                        <span class="px-1.5 py-0.5 rounded-lg bg-amber-900/40 text-amber-200 border border-amber-600/50">ช่าง</span>
+                    <div class="flex flex-wrap items-center gap-1 text-[8.5px] font-extrabold border-l border-pink-400/25 pl-2 relative z-10 bg-slate-950/85 px-2 py-0.5 rounded-lg border border-white/10">
+                        <span class="text-cyan-300">ตำแหน่ง:</span>
+                        <span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/45">ต้อนรับ</span>
+                        <span class="px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200 border border-sky-400/45">ตลาด/เสมียน</span>
+                        <span class="px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200 border border-purple-400/45">เบลบอย</span>
+                        <span class="px-1.5 py-0.5 rounded bg-pink-500/25 text-pink-200 border border-pink-400/45">แม่บ้าน</span>
+                        <span class="px-1.5 py-0.5 rounded bg-blue-600/35 text-blue-200 border border-blue-400/45">รปภ.</span>
+                        <span class="px-1.5 py-0.5 rounded bg-amber-900/50 text-amber-200 border border-amber-500/55">ช่าง</span>
                     </div>
                 </div>
 
                 <!-- Roster Matrix Table -->
-                <div class="roster-shell-panel rounded-2xl flex-1 min-h-[320px] flex flex-col overflow-hidden border border-pink-400/25 shadow-4d-anime-lg">
+                <div class="roster-shell-panel rounded-xl flex-1 min-h-[340px] flex flex-col overflow-hidden shadow-4d-anime-lg">
                     <div id="roster-stage-wrap">
                         <canvas id="roster-bg-canvas"></canvas>
-                        <div id="roster-table-container" class="flex-1 h-full relative rounded-2xl">
+                        <div id="roster-table-container" class="flex-1 h-full relative rounded-xl">
                             <table id="roster-table" class="w-full text-left">
-                                <thead id="roster-thead" class="bg-slate-950 text-slate-300 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-pink-400/25"></thead>
-                                <tbody id="roster-tbody" class="divide-y divide-slate-800/50 text-xs"></tbody>
+                                <thead id="roster-thead" class="bg-slate-950 text-slate-200 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b-2 border-pink-400/40"></thead>
+                                <tbody id="roster-tbody" class="divide-y divide-slate-700/75 text-xs"></tbody>
                             </table>
                         </div>
                     </div>
@@ -795,7 +795,7 @@
                             <i data-lucide="calendar-search" class="w-3.5 h-3.5 text-pink-300"></i>
                         </span>
                         <label for="daily-date-picker" class="text-xs font-extrabold text-pink-200">เลือกวันที่:</label>
-                        <input type="date" id="daily-date-picker" onchange="renderDailyOverview()" class="bg-slate-950/80 border border-pink-400/30 rounded-xl px-3 py-1 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-pink-400 shadow-inner">
+                        <input type="date" id="daily-date-picker" onchange="renderDailyOverview()" class="bg-slate-950/85 border border-pink-400/30 rounded-xl px-3 py-1 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-pink-400 shadow-inner">
                         <button type="button" onclick="setDailyPickerToToday()" class="btn-anime-4d px-3 py-1 text-pink-200 text-xs font-bold rounded-xl border-pink-400/45 flex items-center gap-1.5">
                             <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
                                 <i data-lucide="crosshair" class="w-2.5 h-2.5 text-cyan-300"></i>
@@ -825,15 +825,15 @@
                         <form id="add-employee-form" onsubmit="handleAddEmployee(event)" class="space-y-2.5">
                             <div>
                                 <label for="emp-id" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">รหัสพนักงาน (ID)</label>
-                                <input type="text" id="emp-id" required placeholder="เช่น EMP001" class="w-full bg-slate-950/80 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
+                                <input type="text" id="emp-id" required placeholder="เช่น EMP001" class="w-full bg-slate-950/85 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
                             </div>
                             <div>
                                 <label for="emp-name" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">ชื่อ - นามสกุล</label>
-                                <input type="text" id="emp-name" required placeholder="เช่น สมชาย ใจดี" class="w-full bg-slate-950/80 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
+                                <input type="text" id="emp-name" required placeholder="เช่น สมชาย ใจดี" class="w-full bg-slate-950/85 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
                             </div>
                             <div>
                                 <label for="emp-role" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">ตำแหน่ง / แผนก</label>
-                                <input type="text" id="emp-role" required placeholder="เช่น พนักงานต้อนรับ, ช่าง, แม่บ้าน, รปภ." class="w-full bg-slate-950/80 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
+                                <input type="text" id="emp-role" required placeholder="เช่น พนักงานต้อนรับ, ช่าง, แม่บ้าน, รปภ." class="w-full bg-slate-950/85 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
                                 <p class="text-[9.5px] text-pink-200 font-bold mt-1.5 flex items-center gap-1.5 bg-pink-950/45 border border-pink-400/30 p-1.5 rounded-lg">
                                     <span class="hud-icon-frame w-4 h-4 rounded-sm shrink-0">
                                         <i data-lucide="arrow-up-down" class="w-2.5 h-2.5 text-cyan-300"></i>
@@ -885,7 +885,7 @@
     </main>
 
     <!-- POPUP MODAL: SHIFT SETTINGS -->
-    <div id="shift-settings-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-lg z-50 flex items-center justify-center hidden p-4">
+    <div id="shift-settings-modal" class="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center hidden p-4">
         <div class="anime-4d-panel rounded-3xl max-w-2xl w-full p-5 shadow-4d-anime-lg border border-pink-400/35 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-pink-400/20 pb-3">
                 <div class="flex items-center gap-2.5 text-pink-300">
@@ -902,7 +902,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-slate-950/75 backdrop-blur-md p-3.5 rounded-2xl border border-pink-400/20 shadow-inner space-y-2.5">
+                <div class="bg-slate-950/80 p-3.5 rounded-2xl border border-pink-400/20 shadow-inner space-y-2.5">
                     <h4 class="font-extrabold text-white text-xs flex items-center gap-2" id="shift-form-title">
                         <span class="hud-icon-frame w-5 h-5 rounded-md shrink-0">
                             <i data-lucide="plus-circle" class="w-3 h-3 text-cyan-300"></i>
@@ -950,7 +950,7 @@
                     </form>
                 </div>
 
-                <div class="bg-slate-950/75 backdrop-blur-md rounded-2xl border border-pink-400/20 overflow-hidden flex flex-col shadow-inner">
+                <div class="bg-slate-950/80 rounded-2xl border border-pink-400/20 overflow-hidden flex flex-col shadow-inner">
                     <div class="p-2.5 bg-slate-900/90 border-b border-slate-800 font-extrabold text-[10px] uppercase tracking-wider text-slate-300 flex justify-between items-center">
                         <span>รายการกะ (<span id="shift-count">0</span>)</span>
                     </div>
@@ -970,7 +970,7 @@
     </div>
 
     <!-- General App Alert / Confirmation Modal -->
-    <div id="app-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-lg z-50 flex items-center justify-center hidden p-4">
+    <div id="app-modal" class="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center hidden p-4">
         <div class="anime-4d-panel rounded-3xl max-w-xs w-full p-5 shadow-4d-anime-lg border border-pink-400/35 space-y-3.5">
             <div class="flex items-center gap-2">
                 <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
@@ -1031,10 +1031,9 @@
             if (scrollStabilityBound) return;
             scrollStabilityBound = true;
 
-            const scrollTargets = [
-                document.getElementById('roster-table-container'),
-                document.getElementById('main-scroll-viewport')
-            ].filter(Boolean);
+            const rosterContainer = document.getElementById('roster-table-container');
+            const mainViewport = document.getElementById('main-scroll-viewport');
+            const scrollTargets = [rosterContainer, mainViewport].filter(Boolean);
 
             const markScrolling = () => {
                 if (!isUserScrolling) {
@@ -1046,7 +1045,7 @@
                     isUserScrolling = false;
                     document.body.classList.remove('is-scrolling');
                     flushPendingViewsAfterScroll();
-                }, 220);
+                }, 240);
             };
 
             scrollTargets.forEach(el => {
@@ -1055,6 +1054,53 @@
                 el.addEventListener('touchmove', markScrolling, { passive: true });
                 el.addEventListener('wheel', markScrolling, { passive: true });
             });
+
+            // Smooth touch drag-to-scroll helper inside roster table container
+            if (rosterContainer) {
+                let lastTouchY = null;
+                let lastTouchX = null;
+                let isDragScrolling = false;
+
+                rosterContainer.addEventListener('touchstart', (e) => {
+                    if (e.touches.length !== 1) return;
+                    lastTouchY = e.touches[0].clientY;
+                    lastTouchX = e.touches[0].clientX;
+                    isDragScrolling = false;
+                }, { passive: true });
+
+                rosterContainer.addEventListener('touchmove', (e) => {
+                    if (e.touches.length !== 1 || lastTouchY === null || lastTouchX === null) return;
+                    const dy = lastTouchY - e.touches[0].clientY;
+                    const dx = lastTouchX - e.touches[0].clientX;
+                    if (Math.abs(dy) > 4 || Math.abs(dx) > 4) {
+                        isDragScrolling = true;
+                    }
+                    if (isDragScrolling) {
+                        const prevTop = rosterContainer.scrollTop;
+                        rosterContainer.scrollTop += dy;
+                        rosterContainer.scrollLeft += dx;
+                        if (rosterContainer.scrollTop === prevTop && Math.abs(dy) > 1 && mainViewport) {
+                            mainViewport.scrollTop += dy;
+                        }
+                        lastTouchY = e.touches[0].clientY;
+                        lastTouchX = e.touches[0].clientX;
+                    }
+                }, { passive: true });
+
+                rosterContainer.addEventListener('touchend', () => {
+                    lastTouchY = null;
+                    lastTouchX = null;
+                    setTimeout(() => { isDragScrolling = false; }, 60);
+                }, { passive: true });
+
+                // Hold Shift + Wheel to scroll horizontally effortlessly
+                rosterContainer.addEventListener('wheel', (e) => {
+                    if (e.shiftKey && Math.abs(e.deltaY) > 0) {
+                        rosterContainer.scrollLeft += e.deltaY;
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+            }
         }
 
         let pressGlowBound = false;
@@ -1084,7 +1130,7 @@
             galaxy: {
                 name: 'อนิเมะ 4D',
                 borderColor: 'rgba(244, 114, 182, 0.45)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(244, 114, 182, 0.24)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(244, 114, 182, 0.22)',
                 tint1: 'rgba(236, 72, 153, 0.16)',
                 tint2: 'rgba(34, 211, 238, 0.16)',
                 primaryColor: '#ec4899',
@@ -1097,7 +1143,7 @@
             newyear: {
                 name: 'ปีใหม่',
                 borderColor: 'rgba(250, 204, 21, 0.45)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(250, 204, 21, 0.22)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(250, 204, 21, 0.22)',
                 tint1: 'rgba(250, 204, 21, 0.15)',
                 tint2: 'rgba(99, 102, 241, 0.15)',
                 primaryColor: '#ca8a04',
@@ -1110,7 +1156,7 @@
             valentine: {
                 name: 'วาเลนไทน์',
                 borderColor: 'rgba(251, 113, 133, 0.45)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(244, 63, 94, 0.22)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(244, 63, 94, 0.22)',
                 tint1: 'rgba(244, 63, 94, 0.15)',
                 tint2: 'rgba(139, 92, 246, 0.14)',
                 primaryColor: '#e11d48',
@@ -1123,7 +1169,7 @@
             chinesenewyear: {
                 name: 'ตรุษจีน',
                 borderColor: 'rgba(250, 204, 21, 0.48)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(239, 68, 68, 0.22)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(239, 68, 68, 0.22)',
                 tint1: 'rgba(239, 68, 68, 0.16)',
                 tint2: 'rgba(250, 204, 21, 0.12)',
                 primaryColor: '#dc2626',
@@ -1136,7 +1182,7 @@
             songkran: {
                 name: 'สงกรานต์',
                 borderColor: 'rgba(56, 189, 248, 0.48)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(56, 189, 248, 0.22)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(56, 189, 248, 0.22)',
                 tint1: 'rgba(14, 165, 233, 0.18)',
                 tint2: 'rgba(20, 184, 166, 0.14)',
                 primaryColor: '#0284c7',
@@ -1149,7 +1195,7 @@
             mothersday: {
                 name: 'วันแม่',
                 borderColor: 'rgba(125, 211, 252, 0.45)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(125, 211, 252, 0.2)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(125, 211, 252, 0.2)',
                 tint1: 'rgba(56, 189, 248, 0.15)',
                 tint2: 'rgba(99, 102, 241, 0.13)',
                 primaryColor: '#0284c7',
@@ -1162,7 +1208,7 @@
             halloween: {
                 name: 'ฮาโลวีน',
                 borderColor: 'rgba(249, 115, 22, 0.45)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(249, 115, 22, 0.22)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(249, 115, 22, 0.22)',
                 tint1: 'rgba(249, 115, 22, 0.14)',
                 tint2: 'rgba(147, 51, 234, 0.15)',
                 primaryColor: '#ea580c',
@@ -1175,7 +1221,7 @@
             loykrathong: {
                 name: 'ลอยกระทง',
                 borderColor: 'rgba(251, 191, 36, 0.42)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(251, 191, 36, 0.22)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(251, 191, 36, 0.22)',
                 tint1: 'rgba(217, 119, 6, 0.15)',
                 tint2: 'rgba(79, 70, 229, 0.15)',
                 primaryColor: '#d97706',
@@ -1188,7 +1234,7 @@
             christmas: {
                 name: 'คริสต์มาส',
                 borderColor: 'rgba(52, 211, 153, 0.45)',
-                boxGlow: '0 5px 0 rgba(4, 7, 20, 0.9), 0 12px 24px rgba(2, 6, 23, 0.78), 0 0 18px rgba(52, 211, 153, 0.22)',
+                boxGlow: '0 4px 0 rgba(4, 7, 20, 0.9), 0 10px 20px rgba(2, 6, 23, 0.78), 0 0 16px rgba(52, 211, 153, 0.22)',
                 tint1: 'rgba(16, 185, 129, 0.15)',
                 tint2: 'rgba(99, 102, 241, 0.14)',
                 primaryColor: '#059669',
@@ -1332,69 +1378,60 @@
         }
 
         // --- ANIME 4D & FESTIVAL CANVAS ENGINE ---
-        function createFestivalState(seedCount = 14) {
+        function createFestivalState(seedCount = 8) {
             const colors = ['#facc15', '#38bdf8', '#f472b6', '#34d399', '#a78bfa', '#fb923c'];
             return {
-                galaxyStars: Array.from({ length: 34 }, (_, i) => ({
+                galaxyStars: Array.from({ length: 18 }, (_, i) => ({
                     xRatio: Math.random(),
                     yRatio: Math.random(),
-                    r: 0.9 + Math.random() * 2.0,
-                    twinkleSpeed: 0.003 + Math.random() * 0.004,
+                    r: 0.9 + Math.random() * 1.6,
+                    twinkleSpeed: 0.0025 + Math.random() * 0.003,
                     phase: Math.random() * Math.PI * 2,
-                    isCross: i % 5 === 0,
+                    isCross: i % 6 === 0,
                     color: i % 3 === 0 ? '#f472b6' : (i % 2 === 0 ? '#22d3ee' : '#fde047')
                 })),
-                shootingStars: Array.from({ length: 4 }, (_, i) => ({
+                shootingStars: Array.from({ length: 2 }, (_, i) => ({
                     xRatio: Math.random(),
                     yRatio: Math.random() * 0.7,
-                    len: 44 + Math.random() * 34,
-                    speedX: 0.0024 + Math.random() * 0.0014,
-                    speedY: 0.0009 + Math.random() * 0.0007,
+                    len: 38 + Math.random() * 24,
+                    speedX: 0.0022 + Math.random() * 0.0012,
+                    speedY: 0.0008 + Math.random() * 0.0006,
                     phase: i * 1.7
                 })),
-                nebulaPhase: Math.random() * Math.PI * 2,
-                fireworks: [],
-                confetti: Array.from({ length: seedCount + 4 }, () => ({
+                confetti: Array.from({ length: seedCount }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
-                    w: 6 + Math.random() * 3.5,
+                    w: 6 + Math.random() * 3,
                     h: 2.8 + Math.random() * 2,
-                    speedY: 0.42 + Math.random() * 0.45,
+                    speedY: 0.4 + Math.random() * 0.4,
                     spin: Math.random() * Math.PI * 2,
-                    spinSpeed: (Math.random() - 0.5) * 0.12,
+                    spinSpeed: (Math.random() - 0.5) * 0.1,
                     color: colors[Math.floor(Math.random() * colors.length)]
                 })),
-                hearts: Array.from({ length: seedCount + 3 }, () => ({
+                hearts: Array.from({ length: seedCount }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
-                    size: 7 + Math.random() * 5,
-                    speedY: -(0.35 + Math.random() * 0.4),
-                    wobble: Math.random() * Math.PI * 2,
-                    hasArrow: Math.random() < 0.25,
+                    size: 7 + Math.random() * 4,
+                    speedY: -(0.35 + Math.random() * 0.35),
                     color: Math.random() > 0.45 ? '#fb7185' : '#f43f5e'
                 })),
-                cnyLanterns: Array.from({ length: 6 }, (_, i) => ({
-                    x: (i + 0.5) * 150,
+                cnyLanterns: Array.from({ length: 4 }, (_, i) => ({
+                    x: (i + 0.5) * 180,
                     y: 20 + Math.random() * 280,
-                    r: 8 + Math.random() * 2.5,
-                    speedY: -(0.22 + Math.random() * 0.2),
-                    phase: Math.random() * Math.PI * 2
+                    r: 8 + Math.random() * 2,
+                    speedY: -(0.22 + Math.random() * 0.18)
                 })),
-                cnyCoins: Array.from({ length: 6 }, (_, i) => ({
-                    x: 70 + i * 155,
+                cnyCoins: Array.from({ length: 4 }, (_, i) => ({
+                    x: 70 + i * 180,
                     y: Math.random() * 360,
-                    r: 6.5 + Math.random() * 2,
-                    speedY: 0.35 + Math.random() * 0.35,
-                    rot: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.05
+                    r: 6.5 + Math.random() * 1.5,
+                    speedY: 0.35 + Math.random() * 0.3
                 })),
-                waterDrops: Array.from({ length: seedCount + 6 }, () => ({
+                waterDrops: Array.from({ length: seedCount + 2 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
-                    r: 2.4 + Math.random() * 3.4,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: -(0.42 + Math.random() * 0.55),
-                    phase: Math.random() * Math.PI * 2
+                    r: 2.4 + Math.random() * 2.8,
+                    vy: -(0.42 + Math.random() * 0.5)
                 })),
                 waterBowls: Array.from({ length: 3 }, (_, i) => ({
                     xRatio: 0.2 + i * 0.3,
@@ -1402,58 +1439,47 @@
                     r: 8.5,
                     phase: i * 1.5
                 })),
-                jasmineFlowers: Array.from({ length: seedCount + 3 }, () => ({
+                jasmineFlowers: Array.from({ length: seedCount }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
-                    r: 6 + Math.random() * 3,
-                    speedY: -(0.25 + Math.random() * 0.35),
+                    r: 6 + Math.random() * 2.5,
+                    speedY: -(0.25 + Math.random() * 0.3),
                     rot: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.025,
-                    phase: Math.random() * Math.PI * 2
+                    rotSpeed: (Math.random() - 0.5) * 0.025
                 })),
-                bats: Array.from({ length: 5 }, () => ({
+                bats: Array.from({ length: 4 }, () => ({
                     x: Math.random() * 1000,
                     yRatio: 0.18 + Math.random() * 0.55,
-                    speedX: 0.85 + Math.random() * 0.65,
+                    speedX: 0.8 + Math.random() * 0.6,
                     wingPhase: Math.random() * Math.PI * 2,
-                    scale: 0.78 + Math.random() * 0.38
+                    scale: 0.8 + Math.random() * 0.35
                 })),
-                ghosts: Array.from({ length: 4 }, (_, i) => ({
-                    x: 120 + i * 240,
+                ghosts: Array.from({ length: 3 }, (_, i) => ({
+                    x: 120 + i * 260,
                     yRatio: 0.68,
                     r: 9,
-                    speedX: (i % 2 === 0 ? 1 : -1) * (0.35 + Math.random() * 0.25),
+                    speedX: (i % 2 === 0 ? 1 : -1) * (0.35 + Math.random() * 0.2),
                     phase: i * 1.4
                 })),
-                krathongs: Array.from({ length: 4 }, (_, i) => ({
-                    x: 90 + i * 240,
+                krathongs: Array.from({ length: 3 }, (_, i) => ({
+                    x: 90 + i * 260,
                     yRatio: 0.82,
                     w: 22,
                     h: 8.5,
-                    speedX: 0.35 + Math.random() * 0.25,
+                    speedX: 0.35 + Math.random() * 0.2,
                     phase: i * 1.2
                 })),
-                skyLanterns: Array.from({ length: 5 }, () => ({
+                skyLanterns: Array.from({ length: 4 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 320,
-                    r: 6 + Math.random() * 2.5,
-                    speedY: -(0.28 + Math.random() * 0.24),
-                    phase: Math.random() * Math.PI * 2
+                    r: 6 + Math.random() * 2,
+                    speedY: -(0.28 + Math.random() * 0.2)
                 })),
-                snowflakes: Array.from({ length: seedCount + 6 }, () => ({
+                snowflakes: Array.from({ length: seedCount + 2 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
-                    r: 2.2 + Math.random() * 2.4,
-                    speedY: 0.4 + Math.random() * 0.45,
-                    drift: (Math.random() - 0.5) * 0.4,
-                    phase: Math.random() * Math.PI * 2
-                })),
-                ornaments: Array.from({ length: 5 }, (_, i) => ({
-                    xRatio: 0.12 + i * 0.2,
-                    yRatio: 0.18 + (i % 2) * 0.12,
-                    r: 6.5,
-                    phase: i * 1.1,
-                    color: i % 2 === 0 ? '#ef4444' : '#facc15'
+                    r: 2.2 + Math.random() * 2,
+                    speedY: 0.4 + Math.random() * 0.4
                 })),
                 reindeers: Array.from({ length: 2 }, (_, i) => ({
                     x: 140 + i * 320,
@@ -1471,13 +1497,12 @@
                 const sy = st.yRatio * h;
                 const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * st.twinkleSpeed + st.phase));
 
-                ctx.save();
-                ctx.globalAlpha = pulse * 0.85 * opacityScale;
+                ctx.globalAlpha = pulse * 0.75 * opacityScale;
                 ctx.fillStyle = st.color;
                 if (st.isCross) {
-                    const sLen = st.r * 2.6;
+                    const sLen = st.r * 2.2;
                     ctx.strokeStyle = st.color;
-                    ctx.lineWidth = 1.1;
+                    ctx.lineWidth = 1;
                     ctx.beginPath();
                     ctx.moveTo(sx - sLen, sy);
                     ctx.lineTo(sx + sLen, sy);
@@ -1488,7 +1513,6 @@
                 ctx.beginPath();
                 ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.restore();
             });
 
             state.shootingStars.forEach(ss => {
@@ -1503,214 +1527,168 @@
                 const dx = -ss.len * 0.85;
                 const dy = -ss.len * 0.35;
 
-                ctx.save();
+                ctx.globalAlpha = 0.65 * opacityScale;
                 const grad = ctx.createLinearGradient(sx + dx, sy + dy, sx, sy);
                 grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                grad.addColorStop(1, `rgba(34, 211, 238, ${(0.78 * opacityScale).toFixed(3)})`);
+                grad.addColorStop(1, 'rgba(34, 211, 238, 0.8)');
                 ctx.strokeStyle = grad;
-                ctx.lineWidth = 1.8;
+                ctx.lineWidth = 1.5;
                 ctx.beginPath();
                 ctx.moveTo(sx + dx, sy + dy);
                 ctx.lineTo(sx, sy);
                 ctx.stroke();
-                ctx.restore();
             });
+            ctx.globalAlpha = 1;
         }
 
-        function drawHeart(ctx, x, y, size, color, alpha, hasArrow = false) {
-            ctx.save();
-            ctx.translate(x, y);
+        function drawHeart(ctx, x, y, size, color, alpha) {
             ctx.globalAlpha = alpha;
-
             ctx.fillStyle = color;
             ctx.beginPath();
             const topCurveHeight = size * 0.3;
-            ctx.moveTo(0, topCurveHeight);
-            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
-            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.15, 0, size);
-            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.15, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
-            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.moveTo(x, y + topCurveHeight);
+            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.15, x, y + size);
+            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.15, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
             ctx.closePath();
             ctx.fill();
-
-            if (hasArrow) {
-                ctx.save();
-                ctx.rotate(-0.45);
-                ctx.strokeStyle = '#fde047';
-                ctx.lineWidth = 1.4;
-                ctx.beginPath();
-                ctx.moveTo(-size * 0.95, size * 0.45);
-                ctx.lineTo(size * 0.95, size * 0.45);
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
-        function drawLantern(ctx, x, y, r, sway, primaryCol, accentCol, alpha) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(sway);
+        function drawLantern(ctx, x, y, r, primaryCol, accentCol, alpha) {
             ctx.globalAlpha = alpha;
-
             ctx.fillStyle = accentCol;
-            ctx.fillRect(-r * 0.55, -r * 0.95, r * 1.1, r * 0.22);
-            ctx.fillRect(-r * 0.5, r * 0.75, r * 1.0, r * 0.2);
-
+            ctx.fillRect(x - r * 0.55, y - r * 0.95, r * 1.1, r * 0.22);
+            ctx.fillRect(x - r * 0.5, y + r * 0.75, r * 1.0, r * 0.2);
             ctx.fillStyle = primaryCol;
             ctx.beginPath();
-            ctx.ellipse(0, 0, r * 1.12, r * 0.85, 0, 0, Math.PI * 2);
+            ctx.ellipse(x, y, r * 1.12, r * 0.85, 0, 0, Math.PI * 2);
             ctx.fill();
-
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
         function drawGoldCoin(ctx, c, alpha) {
-            ctx.save();
-            ctx.translate(c.x, c.y);
-            ctx.rotate(c.rot);
-            ctx.globalAlpha = alpha * 0.82;
+            ctx.globalAlpha = alpha * 0.8;
             ctx.fillStyle = '#facc15';
             ctx.strokeStyle = '#ca8a04';
-            ctx.lineWidth = 1.3;
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
-            ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
         function drawWaterBowl(ctx, b, time, alpha) {
-            ctx.save();
             const bob = Math.sin(time * 0.004 + b.phase) * 3;
-            ctx.translate(b.x, b.y + bob);
-            ctx.globalAlpha = alpha * 0.88;
+            ctx.globalAlpha = alpha * 0.85;
             ctx.fillStyle = '#0284c7';
             ctx.beginPath();
-            ctx.arc(0, 0, b.r, 0, Math.PI, false);
+            ctx.arc(b.x, b.y + bob, b.r, 0, Math.PI, false);
             ctx.closePath();
             ctx.fill();
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
         function drawBat(ctx, b, time, alpha) {
-            ctx.save();
-            ctx.translate(b.x, b.y);
-            ctx.scale(b.scale, b.scale);
             ctx.globalAlpha = alpha;
             ctx.fillStyle = '#1e1b4b';
             ctx.strokeStyle = '#fb923c';
             ctx.lineWidth = 1.1;
-            const flap = Math.sin(time * 0.018 + b.wingPhase) * 7.5;
+            const flap = Math.sin(time * 0.016 + b.wingPhase) * 6.5 * b.scale;
             ctx.beginPath();
-            ctx.moveTo(0, 2);
-            ctx.quadraticCurveTo(-8, -7 + flap, -15, 1 + flap * 0.5);
-            ctx.quadraticCurveTo(-7, 4, 0, 5);
-            ctx.quadraticCurveTo(7, 4, 15, 1 - flap * 0.5);
-            ctx.quadraticCurveTo(8, -7 - flap, 0, 2);
+            ctx.moveTo(b.x, b.y + 2);
+            ctx.quadraticCurveTo(b.x - 8 * b.scale, b.y - 7 * b.scale + flap, b.x - 14 * b.scale, b.y + 1 + flap * 0.5);
+            ctx.quadraticCurveTo(b.x - 7 * b.scale, b.y + 4, b.x, b.y + 5);
+            ctx.quadraticCurveTo(b.x + 7 * b.scale, b.y + 4, b.x + 14 * b.scale, b.y + 1 - flap * 0.5);
+            ctx.quadraticCurveTo(b.x + 8 * b.scale, b.y - 7 * b.scale - flap, b.x, b.y + 2);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
         function drawGhost(ctx, g, time, alpha) {
-            ctx.save();
             const floatY = Math.sin(time * 0.0045 + g.phase) * 4;
-            ctx.translate(g.x, g.y + floatY);
-            ctx.globalAlpha = alpha * 0.9;
+            const gy = g.y + floatY;
+            ctx.globalAlpha = alpha * 0.85;
             const r = g.r;
             ctx.fillStyle = '#f8fafc';
             ctx.beginPath();
-            ctx.arc(0, -r * 0.15, r, Math.PI, 0, false);
-            ctx.lineTo(r, r * 0.9);
-            ctx.lineTo(-r, r * 0.9);
+            ctx.arc(g.x, gy - r * 0.15, r, Math.PI, 0, false);
+            ctx.lineTo(g.x + r, gy + r * 0.9);
+            ctx.lineTo(g.x - r, gy + r * 0.9);
             ctx.closePath();
             ctx.fill();
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
         function drawJasmine(ctx, f, alpha) {
-            ctx.save();
-            ctx.translate(f.x, f.y);
-            ctx.rotate(f.rot);
             ctx.globalAlpha = alpha;
             for (let i = 0; i < 6; i++) {
-                const angle = (Math.PI * 2 * i) / 6;
+                const angle = f.rot + (Math.PI * 2 * i) / 6;
                 ctx.fillStyle = '#f8fafc';
                 ctx.beginPath();
-                ctx.ellipse(Math.cos(angle) * (f.r * 0.58), Math.sin(angle) * (f.r * 0.58), f.r * 0.48, f.r * 0.28, angle, 0, Math.PI * 2);
+                ctx.ellipse(f.x + Math.cos(angle) * (f.r * 0.58), f.y + Math.sin(angle) * (f.r * 0.58), f.r * 0.48, f.r * 0.28, angle, 0, Math.PI * 2);
                 ctx.fill();
             }
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
-        function drawFullMoon(ctx, w, h, time, tintColor, alpha) {
+        function drawFullMoon(ctx, w, h, tintColor, alpha) {
             const mx = w * 0.86;
             const my = Math.min(h * 0.26, 48);
-            const mr = Math.min(20, Math.max(12, Math.min(w, h) * 0.2));
-            ctx.save();
+            const mr = Math.min(18, Math.max(11, Math.min(w, h) * 0.18));
             ctx.globalAlpha = alpha;
             ctx.fillStyle = tintColor;
             ctx.beginPath();
             ctx.arc(mx, my, mr, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
         function drawKrathong(ctx, k, time, alpha) {
-            ctx.save();
             const bob = Math.sin(time * 0.004 + k.phase) * 2.8;
-            ctx.translate(k.x, k.y + bob);
+            const ky = k.y + bob;
             ctx.globalAlpha = alpha;
             ctx.fillStyle = '#15803d';
             ctx.beginPath();
-            ctx.moveTo(-k.w * 0.7, 0);
-            ctx.lineTo(k.w * 0.7, 0);
-            ctx.lineTo(k.w * 0.48, k.h * 0.65);
-            ctx.lineTo(-k.w * 0.48, k.h * 0.65);
+            ctx.moveTo(k.x - k.w * 0.7, ky);
+            ctx.lineTo(k.x + k.w * 0.7, ky);
+            ctx.lineTo(k.x + k.w * 0.48, ky + k.h * 0.65);
+            ctx.lineTo(k.x - k.w * 0.48, ky + k.h * 0.65);
             ctx.closePath();
             ctx.fill();
             ctx.fillStyle = '#f97316';
             ctx.beginPath();
-            ctx.arc(0, -6, 3, 0, Math.PI * 2);
+            ctx.arc(k.x, ky - 6, 3, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
         function drawReindeer(ctx, r, time, alpha) {
-            ctx.save();
             const hop = Math.abs(Math.sin(time * 0.008 + r.phase)) * 3.5;
-            ctx.translate(r.x, r.y - hop);
-            ctx.scale(r.scale, r.scale);
-            ctx.globalAlpha = alpha * 0.9;
+            const ry = r.y - hop;
+            ctx.globalAlpha = alpha * 0.85;
             ctx.fillStyle = '#a16207';
             ctx.beginPath();
-            ctx.ellipse(0, 0, 11, 6.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(r.x, ry, 11 * r.scale, 6.5 * r.scale, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
-            ctx.arc(13, -7, 2.2, 0, Math.PI * 2);
+            ctx.arc(r.x + 13 * r.scale, ry - 7 * r.scale, 2.2 * r.scale, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
+            ctx.globalAlpha = 1;
         }
 
-        function drawSnowflake(ctx, s, time, alpha) {
-            ctx.save();
-            ctx.translate(s.x, s.y);
-            ctx.rotate(time * 0.0015 + s.phase);
+        function drawSnowflake(ctx, s, alpha) {
             ctx.globalAlpha = alpha;
-            ctx.strokeStyle = '#f1f5f9';
-            ctx.lineWidth = 1.2;
-            for (let i = 0; i < 3; i++) {
-                const ang = (Math.PI * i) / 3;
-                ctx.beginPath();
-                ctx.moveTo(Math.cos(ang) * -s.r * 1.5, Math.sin(ang) * -s.r * 1.5);
-                ctx.lineTo(Math.cos(ang) * s.r * 1.5, Math.sin(ang) * s.r * 1.5);
-                ctx.stroke();
-            }
-            ctx.restore();
+            ctx.fillStyle = '#f1f5f9';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
         }
 
         function renderFestivalFrame(ctx, w, h, state, time, opacityScale = 1) {
@@ -1721,59 +1699,53 @@
                 drawGalaxyLayer(ctx, w, h, state, time, opacityScale);
             } else if (activeFestivalKey === 'newyear') {
                 state.confetti.forEach(c => {
-                    c.y += c.speedY * 1.3;
-                    c.spin += c.spinSpeed * 1.3;
+                    c.y += c.speedY * 1.25;
                     if (c.y > h + 8) { c.y = -8; c.x = Math.random() * w; }
-                    ctx.save();
-                    ctx.translate(c.x % Math.max(1, w), c.y);
-                    ctx.rotate(c.spin);
-                    ctx.globalAlpha = 0.72 * opacityScale;
+                    ctx.globalAlpha = 0.7 * opacityScale;
                     ctx.fillStyle = c.color;
-                    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-                    ctx.restore();
+                    ctx.fillRect((c.x % Math.max(1, w)) - c.w / 2, c.y - c.h / 2, c.w, c.h);
                 });
+                ctx.globalAlpha = 1;
             } else if (activeFestivalKey === 'valentine') {
                 state.hearts.forEach(ht => {
-                    ht.y += ht.speedY * 1.25;
+                    ht.y += ht.speedY * 1.2;
                     if (ht.y < -18) { ht.y = h + 16; ht.x = Math.random() * w; }
-                    drawHeart(ctx, ht.x % Math.max(1, w), ht.y, ht.size, ht.color, 0.75 * opacityScale, ht.hasArrow);
+                    drawHeart(ctx, ht.x % Math.max(1, w), ht.y, ht.size, ht.color, 0.72 * opacityScale);
                 });
             } else if (activeFestivalKey === 'chinesenewyear') {
                 state.cnyCoins.forEach(cn => {
                     cn.y += cn.speedY * 1.2;
-                    cn.rot += cn.rotSpeed * 1.3;
                     if (cn.y > h + 12) { cn.y = -12; cn.x = Math.random() * w; }
                     drawGoldCoin(ctx, { ...cn, x: cn.x % Math.max(1, w) }, opacityScale);
                 });
                 state.cnyLanterns.forEach(ln => {
-                    ln.y += ln.speedY * 1.25;
+                    ln.y += ln.speedY * 1.2;
                     if (ln.y < -20) { ln.y = h + 18; ln.x = Math.random() * w; }
-                    drawLantern(ctx, ln.x % Math.max(1, w), ln.y, ln.r, Math.sin(time * 0.005 + ln.phase) * 0.18, '#dc2626', '#facc15', 0.82 * opacityScale);
+                    drawLantern(ctx, ln.x % Math.max(1, w), ln.y, ln.r, '#dc2626', '#facc15', 0.8 * opacityScale);
                 });
             } else if (activeFestivalKey === 'songkran') {
                 state.waterBowls.forEach(wb => {
                     drawWaterBowl(ctx, { ...wb, x: w * wb.xRatio, y: h * wb.yRatio }, time, opacityScale);
                 });
                 state.waterDrops.forEach(wd => {
-                    wd.y += wd.vy * 1.35;
+                    wd.y += wd.vy * 1.3;
                     if (wd.y < -10) { wd.y = h + 8; wd.x = Math.random() * w; }
-                    ctx.save();
+                    ctx.globalAlpha = 0.75 * opacityScale;
                     ctx.beginPath();
                     ctx.arc(wd.x % Math.max(1, w), wd.y, wd.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
-                    ctx.globalAlpha = 0.78 * opacityScale;
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
                     ctx.fill();
-                    ctx.restore();
                 });
+                ctx.globalAlpha = 1;
             } else if (activeFestivalKey === 'mothersday') {
                 state.jasmineFlowers.forEach(jf => {
-                    jf.y += jf.speedY * 1.25;
-                    jf.rot += jf.rotSpeed * 1.3;
+                    jf.y += jf.speedY * 1.2;
+                    jf.rot += jf.rotSpeed * 1.2;
                     if (jf.y < -14) { jf.y = h + 12; jf.x = Math.random() * w; }
-                    drawJasmine(ctx, { ...jf, x: jf.x % Math.max(1, w) }, 0.82 * opacityScale);
+                    drawJasmine(ctx, { ...jf, x: jf.x % Math.max(1, w) }, 0.8 * opacityScale);
                 });
             } else if (activeFestivalKey === 'halloween') {
-                drawFullMoon(ctx, w, h, time, '#fb923c', 0.55 * opacityScale);
+                drawFullMoon(ctx, w, h, '#fb923c', 0.52 * opacityScale);
                 state.ghosts.forEach(g => {
                     g.x += g.speedX * 1.2;
                     if (g.x > w + 25) g.x = -25;
@@ -1781,32 +1753,32 @@
                     drawGhost(ctx, { ...g, y: h * g.yRatio }, time, opacityScale);
                 });
                 state.bats.forEach(b => {
-                    b.x += b.speedX * 1.25;
+                    b.x += b.speedX * 1.2;
                     if (b.x > w + 25) b.x = -25;
-                    drawBat(ctx, { ...b, y: Math.min(h - 14, Math.max(10, h * b.yRatio)) }, time, 0.85 * opacityScale);
+                    drawBat(ctx, { ...b, y: Math.min(h - 14, Math.max(10, h * b.yRatio)) }, time, 0.82 * opacityScale);
                 });
             } else if (activeFestivalKey === 'loykrathong') {
-                drawFullMoon(ctx, w, h, time, '#fef08a', 0.55 * opacityScale);
+                drawFullMoon(ctx, w, h, '#fef08a', 0.52 * opacityScale);
                 state.skyLanterns.forEach(sl => {
-                    sl.y += sl.speedY * 1.25;
+                    sl.y += sl.speedY * 1.2;
                     if (sl.y < -18) { sl.y = h - 22; sl.x = Math.random() * w; }
-                    drawLantern(ctx, sl.x % Math.max(1, w), sl.y, sl.r, 0, '#f59e0b', '#fef08a', 0.7 * opacityScale);
+                    drawLantern(ctx, sl.x % Math.max(1, w), sl.y, sl.r, '#f59e0b', '#fef08a', 0.68 * opacityScale);
                 });
                 state.krathongs.forEach(k => {
-                    k.x += k.speedX * 1.25;
+                    k.x += k.speedX * 1.2;
                     if (k.x > w + 28) k.x = -28;
-                    drawKrathong(ctx, { ...k, y: h * k.yRatio }, time, 0.88 * opacityScale);
+                    drawKrathong(ctx, { ...k, y: h * k.yRatio }, time, 0.85 * opacityScale);
                 });
             } else if (activeFestivalKey === 'christmas') {
                 state.reindeers.forEach(rd => {
-                    rd.x += rd.speedX * 1.25;
+                    rd.x += rd.speedX * 1.2;
                     if (rd.x > w + 32) rd.x = -32;
                     drawReindeer(ctx, { ...rd, y: h * rd.yRatio }, time, opacityScale);
                 });
                 state.snowflakes.forEach(s => {
-                    s.y += s.speedY * 1.25;
+                    s.y += s.speedY * 1.2;
                     if (s.y > h + 8) { s.y = -8; s.x = Math.random() * w; }
-                    drawSnowflake(ctx, { ...s, x: s.x % Math.max(1, w) }, time, 0.78 * opacityScale);
+                    drawSnowflake(ctx, { ...s, x: s.x % Math.max(1, w) }, 0.75 * opacityScale);
                 });
             }
         }
@@ -1827,18 +1799,18 @@
             if (bgCanvasLoopStarted) return;
             bgCanvasLoopStarted = true;
 
-            const stars = Array.from({ length: 40 }, () => ({
+            const stars = Array.from({ length: 18 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                radius: Math.random() * 1.7 + 0.45,
-                alpha: Math.random() * 0.65 + 0.2,
-                speedY: -(Math.random() * 0.2 + 0.05),
+                radius: Math.random() * 1.5 + 0.45,
+                alpha: Math.random() * 0.55 + 0.2,
+                speedY: -(Math.random() * 0.16 + 0.05),
                 phase: Math.random() * Math.PI * 2
             }));
 
             let lastFrameTime = 0;
             function animate(time = 0) {
-                if (time - lastFrameTime >= 42) {
+                if (time - lastFrameTime >= 55) {
                     lastFrameTime = time;
                     if (!isUserScrolling) {
                         ctx.clearRect(0, 0, width, height);
@@ -1846,22 +1818,21 @@
 
                         stars.forEach(s => {
                             if (activeFestivalKey === 'christmas') {
-                                s.y += Math.abs(s.speedY) * 2.2;
+                                s.y += Math.abs(s.speedY) * 2.0;
                                 if (s.y > height + 5) { s.y = -5; s.x = Math.random() * width; }
                             } else {
                                 s.y += s.speedY;
                                 if (s.y < -5) { s.y = height + 5; s.x = Math.random() * width; }
                             }
 
-                            const twinkle = 0.45 + 0.55 * Math.sin(time * 0.004 + s.phase);
-                            ctx.save();
+                            const twinkle = 0.45 + 0.55 * Math.sin(time * 0.0035 + s.phase);
+                            ctx.globalAlpha = s.alpha * twinkle;
+                            ctx.fillStyle = s.radius > 1.3 ? theme.accentColor : '#f8fafc';
                             ctx.beginPath();
                             ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-                            ctx.fillStyle = s.radius > 1.4 ? theme.accentColor : '#f8fafc';
-                            ctx.globalAlpha = s.alpha * twinkle;
                             ctx.fill();
-                            ctx.restore();
                         });
+                        ctx.globalAlpha = 1;
                     }
                 }
                 requestAnimationFrame(animate);
@@ -1920,19 +1891,19 @@
 
             const legendCtx = legendCanvas ? legendCanvas.getContext('2d') : null;
             const rosterCtx = rosterCanvas ? rosterCanvas.getContext('2d') : null;
-            const legendState = createFestivalState(10);
-            const rosterState = createFestivalState(14);
+            const legendState = createFestivalState(6);
+            const rosterState = createFestivalState(8);
 
             let lastLegendFrame = 0;
             function animate(time = 0) {
-                if (time - lastLegendFrame >= 42) {
+                if (time - lastLegendFrame >= 55) {
                     lastLegendFrame = time;
                     if (!isUserScrolling) {
                         if (legendCtx && legendCanvas) {
                             renderFestivalFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 1);
                         }
                         if (rosterCtx && rosterCanvas) {
-                            renderFestivalFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.75);
+                            renderFestivalFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.55);
                         }
                     }
                 }
@@ -1978,11 +1949,11 @@
             if (!badge || !dot || !label) return;
 
             if (state === 'online') {
-                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-glow-emerald shrink-0';
+                badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-glow-emerald shrink-0';
                 dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
                 label.innerText = 'ซิงค์ออนไลน์';
             } else {
-                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 shrink-0';
+                badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 shrink-0';
                 dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
                 label.innerText = 'โหมดออฟไลน์เสถียร';
             }
@@ -2176,11 +2147,11 @@
                 const chevronColor = t === 'employees' ? 'text-cyan-200' : 'text-pink-200';
                 const iconName = t === 'roster' ? 'calendar-days' : (t === 'daily' ? 'layout-grid' : 'users');
                 const labelText = t === 'roster' ? 'ตารางงานรายเดือน' : (t === 'daily' ? 'สรุปรายวัน' : 'จัดการพนักงาน');
-                navBtn.className = "btn-anime-4d w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium transition-all text-slate-300 hover:text-white border-pink-400/30";
+                navBtn.className = "btn-anime-4d w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium transition-all text-slate-300 hover:text-white border-pink-400/30";
                 navBtn.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                            <i data-lucide="${iconName}" class="w-3.5 h-3.5 ${iconColor}"></i>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
+                            <i data-lucide="${iconName}" class="w-3 h-3 ${iconColor}"></i>
                         </span>
                         <span class="truncate">${labelText}</span>
                     </div>
@@ -2193,11 +2164,11 @@
             const activeBtn = document.getElementById(`nav-${tabId}`);
             const activeIcon = tabId === 'roster' ? 'calendar-days' : (tabId === 'daily' ? 'layout-grid' : 'users');
             const activeLabel = tabId === 'roster' ? 'ตารางงานรายเดือน' : (tabId === 'daily' ? 'สรุปรายวัน' : 'จัดการพนักงาน');
-            activeBtn.className = "btn-anime-4d nav-btn-theme-active w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold transition-all";
+            activeBtn.className = "btn-anime-4d nav-btn-theme-active w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold transition-all";
             activeBtn.innerHTML = `
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                        <i data-lucide="${activeIcon}" class="w-3.5 h-3.5 text-white"></i>
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
+                        <i data-lucide="${activeIcon}" class="w-3 h-3 text-white"></i>
                     </span>
                     <span class="truncate">${activeLabel}</span>
                 </div>
@@ -2254,7 +2225,7 @@
             const stickyCol = container ? container.querySelector('thead th.emp-dark-col') : null;
             
             if (todayCol && container) {
-                const stickyWidth = stickyCol ? stickyCol.offsetWidth : 200;
+                const stickyWidth = stickyCol ? stickyCol.offsetWidth : 210;
                 const targetLeft = Math.max(0, todayCol.offsetLeft - stickyWidth);
                 if (smooth) {
                     container.classList.add('smooth-jump');
@@ -2320,28 +2291,28 @@
                 legendEl.innerHTML = shifts.map(s => {
                     const timeText = s.start && s.start !== '-' ? `${escapeHtml(s.start)}-${escapeHtml(s.end)}` : 'หยุด';
                     return `
-                        <span class="shift-legend-pill-3d text-[9.5px] cursor-pointer" style="background-color: ${escapeHtml(s.bg || '#f1f5f9')}; color: ${escapeHtml(s.text || '#0f172a')};">
-                            <span class="shift-3d-text text-[10.5px]">${escapeHtml(s.code)}</span>
+                        <span class="shift-legend-pill-3d text-[9px] cursor-pointer" style="background-color: ${escapeHtml(s.bg || '#f1f5f9')}; color: ${escapeHtml(s.text || '#0f172a')};">
+                            <span class="shift-3d-text text-[10px]">${escapeHtml(s.code)}</span>
                             <span class="font-extrabold">· ${escapeHtml(s.name)} (${timeText})</span>
                         </span>
                     `;
                 }).join('');
 
-                let headHTML = `<tr><th class="py-2 px-3 emp-dark-col min-w-[200px] text-xs font-extrabold border-r border-pink-400/20 text-pink-200">รหัสและรายชื่อพนักงาน</th>`;
+                let headHTML = `<tr><th class="py-1.5 px-2.5 emp-dark-col min-w-[210px] text-[11px] font-extrabold border-r border-pink-400/35 text-pink-200">รหัสและรายชื่อพนักงาน</th>`;
                 for (let d = 1; d <= daysInMonth; d++) {
                     const dateObj = new Date(year, month, d);
                     const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
                     const isToday = isCurrentMonthYear && (d === todayDate);
-                    let bgClass = isWeekend ? 'bg-rose-950/85 text-rose-300 font-semibold' : 'bg-slate-950 text-slate-300';
+                    let bgClass = isWeekend ? 'bg-rose-950/90 text-rose-200 font-semibold' : 'bg-slate-950 text-slate-200';
                     if (isToday) bgClass = 'today-laser-column text-white font-extrabold';
 
-                    headHTML += `<th ${isToday ? 'id="today-col-header"' : ''} class="py-1 px-0 text-center border-r border-slate-800/70 w-[44px] min-w-[44px] max-w-[44px] ${bgClass}">
+                    headHTML += `<th ${isToday ? 'id="today-col-header"' : ''} class="py-1 px-0 text-center border-r border-slate-700/80 w-[44px] min-w-[44px] max-w-[44px] ${bgClass}">
                         <div class="text-[8.5px] ${isToday ? 'text-pink-100 font-extrabold' : 'text-slate-400'} leading-none mb-0.5">${dayShortNamesTH[dateObj.getDay()]}</div>
                         <div class="font-extrabold text-[11px] leading-none">${d}</div>
-                        ${isToday ? `<div class="text-[7.5px] leading-none mt-0.5 text-pink-200 font-extrabold">วันนี้</div>` : ''}
+                        ${isToday ? `<div class="text-[7px] leading-none mt-0.5 text-pink-200 font-extrabold">วันนี้</div>` : ''}
                     </th>`;
                 }
-                headHTML += `<th class="py-2 px-2 text-center min-w-[60px] text-xs font-extrabold bg-slate-950 text-cyan-200">รวมวัน</th></tr>`;
+                headHTML += `<th class="py-1.5 px-2 text-center min-w-[62px] text-[11px] font-extrabold bg-slate-950 text-cyan-200 border-l border-pink-400/25">รวมวัน</th></tr>`;
                 thead.innerHTML = headHTML;
 
                 if (!employees || employees.length === 0) {
@@ -2361,18 +2332,18 @@
                     const safeName = escapeHtml(emp.name);
                     const safeRole = escapeHtml(emp.role);
 
-                    let rowHTML = `<td class="py-1.5 px-3 emp-dark-col border-r border-slate-800/80">
+                    let rowHTML = `<td class="py-1 px-2.5 emp-dark-col border-r border-slate-700/85">
                         <div class="flex items-center justify-between gap-1">
-                            <div class="flex items-center gap-2 overflow-hidden">
-                                <span class="hud-icon-frame px-1.5 py-0.5 rounded-md text-[9.5px] font-extrabold shrink-0 ${roleStyle.badgeClass}">[${safeId}]</span>
+                            <div class="flex items-center gap-1.5 overflow-hidden">
+                                <span class="hud-icon-frame px-1.5 py-0.5 rounded-md text-[9px] font-extrabold shrink-0 ${roleStyle.badgeClass}">[${safeId}]</span>
                                 <div class="overflow-hidden leading-tight">
-                                    <div class="text-slate-100 text-xs font-bold truncate max-w-[105px]" title="${safeName}">${safeName}</div>
-                                    <div class="text-[9.5px] font-medium truncate max-w-[105px] ${roleStyle.textClass}" title="${safeRole}">${safeRole}</div>
+                                    <div class="text-white text-xs font-bold truncate max-w-[116px]" title="${safeName}">${safeName}</div>
+                                    <div class="text-[9px] font-semibold truncate max-w-[116px] ${roleStyle.textClass}" title="${safeRole}">${safeRole}</div>
                                 </div>
                             </div>
                             <div class="flex flex-col shrink-0 gap-0.5">
-                                <button type="button" onclick="moveEmployee(${index}, -1)" ${index === 0 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="hud-icon-frame text-[8.5px] text-pink-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนขึ้น">▲</button>
-                                <button type="button" onclick="moveEmployee(${index}, 1)" ${index === employees.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="hud-icon-frame text-[8.5px] text-cyan-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนลง">▼</button>
+                                <button type="button" onclick="moveEmployee(${index}, -1)" ${index === 0 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="hud-icon-frame text-[8px] text-pink-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนขึ้น">▲</button>
+                                <button type="button" onclick="moveEmployee(${index}, 1)" ${index === employees.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="hud-icon-frame text-[8px] text-cyan-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนลง">▼</button>
                             </div>
                         </div>
                     </td>`;
@@ -2385,7 +2356,7 @@
                         const isToday = isCurrentMonthYear && (d === todayDate);
                         const opts = buildShiftOptionsHTML(effectiveCode);
 
-                        rowHTML += `<td class="p-0.5 text-center border-r border-slate-800/70 h-[40px] ${isToday ? 'today-laser-column' : ''}">
+                        rowHTML += `<td class="p-0.5 text-center border-r border-slate-700/75 h-[42px] ${isToday ? 'today-laser-column' : ''}">
                             <div class="shift-cell-wrap relative w-full h-[34px] flex items-center justify-center">
                                 <div class="shift-cell-4d" style="background-color: ${escapeHtml(shiftObj.bg || '#f1f5f9')}; color: ${escapeHtml(shiftObj.text || '#0f172a')};">
                                     <span class="shift-3d-text text-[11px]" data-shift-code-label>${escapeHtml(effectiveCode)}</span>
@@ -2396,7 +2367,7 @@
                             </div>
                         </td>`;
                     }
-                    rowHTML += `<td class="py-1.5 px-2 text-center font-extrabold text-cyan-200 bg-slate-950/80 text-xs">${workDaysCount} วัน</td>`;
+                    rowHTML += `<td class="py-1 px-2 text-center font-extrabold text-cyan-200 bg-slate-950/90 border-l border-slate-700/80 text-xs">${workDaysCount} วัน</td>`;
                     tr.innerHTML = rowHTML;
                     frag.appendChild(tr);
                 });
@@ -2526,7 +2497,7 @@
                             ${assignedEmps.map(emp => {
                                 const roleStyle = getRoleBadgeStyle(emp.role);
                                 return `
-                                    <div class="flex items-center justify-between gap-2 p-2.5 bg-slate-950/70 backdrop-blur-sm rounded-xl border border-pink-400/15 shadow-4d-anime-sm">
+                                    <div class="flex items-center justify-between gap-2 p-2.5 bg-slate-950/75 rounded-xl border border-pink-400/15 shadow-4d-anime-sm">
                                         <div class="min-w-0">
                                             <div class="text-[10.5px] font-extrabold ${roleStyle.textClass}">[${escapeHtml(emp.id)}]</div>
                                             <div class="text-xs font-bold text-white truncate">${escapeHtml(emp.name)}</div>
@@ -2725,7 +2696,7 @@
             if (!splash || splash.dataset.dismissed) return;
             splash.dataset.dismissed = '1';
             splash.classList.add('fade-out');
-            setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 450);
+            setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 400);
         }
 
         let appBooted = false;
@@ -2745,15 +2716,15 @@
             initRealtimeSync();
             if (window.lucide) lucide.createIcons();
 
-            setTimeout(dismissSplashSafely, 700);
-            setTimeout(dismissSplashSafely, 2000);
+            setTimeout(dismissSplashSafely, 550);
+            setTimeout(dismissSplashSafely, 1600);
         }
 
         if (document.readyState === 'complete') {
             bootApp();
         } else {
             window.addEventListener('load', bootApp, { once: true });
-            setTimeout(bootApp, 1200);
+            setTimeout(bootApp, 1000);
         }
     </script>
 </body>
