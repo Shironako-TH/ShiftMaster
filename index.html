@@ -67,9 +67,9 @@
 
         .anime-4d-panel {
             position: relative;
-            background: linear-gradient(155deg, rgba(24, 28, 66, 0.86) 0%, rgba(11, 15, 38, 0.92) 58%, rgba(18, 22, 54, 0.88) 100%);
-            backdrop-filter: blur(14px) saturate(150%);
-            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            background: linear-gradient(155deg, rgba(24, 28, 66, 0.9) 0%, rgba(11, 15, 38, 0.95) 58%, rgba(18, 22, 54, 0.92) 100%);
+            backdrop-filter: blur(12px) saturate(140%);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
             border: 1.5px solid var(--glass-border);
             box-shadow:
                 0 4px 0 rgba(4, 7, 20, 0.85),
@@ -79,7 +79,25 @@
             transition: border-color 0.25s ease, transform 0.2s ease;
         }
 
-        .anime-4d-panel::before {
+        /* กรอบตารางกะ: เลี่ยง backdrop-filter เพื่อไม่ให้คอลัมน์ sticky หายหรือค้างเวลาเลื่อน */
+        .roster-shell-panel {
+            position: relative;
+            background: linear-gradient(155deg, rgba(22, 26, 60, 0.96) 0%, rgba(10, 14, 34, 0.98) 60%, rgba(16, 20, 48, 0.96) 100%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow:
+                0 6px 0 rgba(4, 7, 20, 0.9),
+                0 18px 36px -12px rgba(2, 6, 23, 0.88),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        body.is-scrolling .anime-4d-panel,
+        body.is-scrolling .roster-shell-panel {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .anime-4d-panel::before,
+        .roster-shell-panel::before {
             content: "";
             position: absolute;
             top: 0;
@@ -92,7 +110,8 @@
             z-index: 3;
         }
 
-        .anime-4d-panel > * {
+        .anime-4d-panel > *,
+        .roster-shell-panel > * {
             position: relative;
             z-index: 2;
         }
@@ -124,7 +143,7 @@
         body.is-scrolling .today-laser-column,
         body.is-scrolling #sync-dot,
         body.is-scrolling .nav-btn-theme-active .hud-icon-frame::after {
-            animation-play-state: paused;
+            animation: none !important;
         }
 
         .logo-4d-frame {
@@ -265,7 +284,7 @@
             background:
                 radial-gradient(circle at 18% 22%, var(--festival-tint-1) 0px, transparent 52%),
                 radial-gradient(circle at 82% 78%, var(--festival-tint-2) 0px, transparent 54%),
-                rgba(7, 10, 28, 0.86);
+                rgba(7, 10, 28, 0.92);
         }
 
         #roster-bg-canvas {
@@ -373,9 +392,7 @@
         }
 
         .header-anime-bg {
-            background: linear-gradient(180deg, rgba(24, 29, 64, 0.94) 0%, rgba(9, 13, 32, 0.97) 100%);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: linear-gradient(180deg, rgba(24, 29, 64, 0.96) 0%, rgba(9, 13, 32, 0.98) 100%);
             border-bottom: 1.5px solid rgba(244, 114, 182, 0.28);
             box-shadow: 0 5px 18px -6px rgba(2, 6, 23, 0.85);
         }
@@ -394,7 +411,7 @@
         #splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
         .anime-sidebar-pattern {
-            background: linear-gradient(175deg, rgba(22, 26, 58, 0.95) 0%, rgba(8, 12, 28, 0.98) 100%);
+            background: linear-gradient(175deg, rgba(22, 26, 58, 0.96) 0%, rgba(8, 12, 28, 0.99) 100%);
             box-shadow: 8px 0 26px rgba(2, 6, 23, 0.78);
         }
 
@@ -403,7 +420,6 @@
             letter-spacing: 0.04em;
             line-height: 1;
             display: inline-block;
-            transform: perspective(180px) translateZ(4px);
             text-shadow:
                 0 1px 0 rgba(255, 255, 255, 0.78),
                 0 2.5px 1.5px rgba(15, 23, 42, 0.36),
@@ -424,7 +440,6 @@
                 0 6px 12px -2px rgba(2, 6, 23, 0.62),
                 inset 0 2px 1.5px rgba(255, 255, 255, 0.75),
                 inset 0 -2.5px 3px rgba(15, 23, 42, 0.28);
-            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.14s ease;
             overflow: hidden;
         }
 
@@ -449,20 +464,7 @@
         }
 
         .shift-cell-wrap:hover .shift-cell-4d {
-            transform: translateY(-1.5px) scale(1.04);
             filter: brightness(1.06);
-            box-shadow:
-                0 4.5px 0 rgba(15, 23, 42, 0.8),
-                0 8px 16px -2px rgba(2, 6, 23, 0.75),
-                inset 0 2px 1.5px rgba(255, 255, 255, 0.85),
-                inset 0 -2.5px 3px rgba(15, 23, 42, 0.32);
-        }
-
-        .shift-cell-wrap:active .shift-cell-4d {
-            transform: translateY(1.5px) scale(0.95);
-            box-shadow:
-                0 1px 0 rgba(15, 23, 42, 0.75),
-                inset 0 2px 4px rgba(15, 23, 42, 0.35);
         }
 
         .shift-legend-pill-3d {
@@ -477,15 +479,6 @@
                 0 5px 12px -3px rgba(2, 6, 23, 0.65),
                 inset 0 1.5px 1px rgba(255, 255, 255, 0.68),
                 inset 0 -1.5px 2px rgba(15, 23, 42, 0.25);
-            transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
-        }
-
-        .shift-legend-pill-3d:hover {
-            transform: translateY(-1.5px);
-            box-shadow:
-                0 4px 0 rgba(15, 23, 42, 0.78),
-                0 8px 16px -3px rgba(2, 6, 23, 0.75),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.82);
         }
 
         .shift-select-overlay {
@@ -514,7 +507,11 @@
             overflow: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x pan-y;
-            background: transparent;
+            overscroll-behavior: contain;
+            contain: layout style;
+            transform: translateZ(0);
+            will-change: scroll-position;
+            background: rgba(7, 10, 26, 0.78);
         }
 
         #roster-table-container.smooth-jump {
@@ -531,21 +528,26 @@
 
         #roster-tbody tr {
             height: 43px;
-            background: transparent;
+            background: rgba(9, 14, 34, 0.68);
+        }
+
+        #roster-tbody tr:nth-child(even) {
+            background: rgba(13, 19, 44, 0.76);
         }
 
         .emp-dark-col {
-            background-color: rgba(9, 15, 36, 0.92) !important;
+            background-color: #0b122b !important;
             color: #ffffff !important;
             position: sticky !important;
             left: 0 !important;
-            z-index: 20 !important;
-            box-shadow: 4px 0 14px rgba(2, 6, 23, 0.72);
+            z-index: 25 !important;
+            box-shadow: 4px 0 12px rgba(2, 6, 23, 0.85);
+            transform: translateZ(0);
         }
 
         thead th.emp-dark-col {
-            z-index: 30 !important;
-            background-color: rgba(6, 10, 26, 0.95) !important;
+            z-index: 35 !important;
+            background-color: #070c1f !important;
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -645,7 +647,7 @@
         <div class="p-2.5 border-t border-pink-400/20 bg-slate-950/75 relative z-10">
             <div class="anime-divider mb-1.5"></div>
             <div class="flex items-center justify-between gap-2 text-[9.5px] font-semibold">
-                <span class="text-pink-200/90 truncate">v9.3 Anime 4D-HUD</span>
+                <span class="text-pink-200/90 truncate">v9.4 Anime 4D-Stable</span>
                 <span id="sync-status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-glow-emerald shrink-0">
                     <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span id="sync-label">เชื่อมต่อแล้ว</span>
@@ -658,7 +660,7 @@
     <main class="flex-1 flex flex-col h-full min-h-0 overflow-hidden dashboard-bg-pattern relative">
         <canvas id="bg-canvas"></canvas>
 
-        <!-- Compact Top Header Bar (Shifted Upward) -->
+        <!-- Compact Top Header Bar -->
         <header class="header-anime-bg px-3 py-1 flex flex-wrap items-center justify-between gap-1.5 shrink-0 z-20 relative">
             <div class="flex items-center gap-2 min-w-0">
                 <div id="header-accent-bar" class="w-1.5 h-4 bg-gradient-to-b from-pink-300 via-pink-500 to-cyan-400 rounded-full shadow-glow-anime shrink-0"></div>
@@ -772,12 +774,12 @@
                 </div>
 
                 <!-- Roster Matrix Table -->
-                <div class="anime-4d-panel rounded-2xl flex-1 min-h-[320px] flex flex-col overflow-hidden border border-pink-400/25 shadow-4d-anime-lg">
+                <div class="roster-shell-panel rounded-2xl flex-1 min-h-[320px] flex flex-col overflow-hidden border border-pink-400/25 shadow-4d-anime-lg">
                     <div id="roster-stage-wrap">
                         <canvas id="roster-bg-canvas"></canvas>
                         <div id="roster-table-container" class="flex-1 h-full relative rounded-2xl">
                             <table id="roster-table" class="w-full text-left">
-                                <thead id="roster-thead" class="bg-slate-950/90 text-slate-300 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-pink-400/25"></thead>
+                                <thead id="roster-thead" class="bg-slate-950 text-slate-300 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-pink-400/25"></thead>
                                 <tbody id="roster-tbody" class="divide-y divide-slate-800/50 text-xs"></tbody>
                             </table>
                         </div>
@@ -999,8 +1001,31 @@
 
         // --- SMOOTH SCROLL STABILITY CONTROLLER ---
         let isUserScrolling = false;
+        let pendingRosterRefresh = false;
+        let pendingDailyRefresh = false;
+        let pendingEmployeeRefresh = false;
         let scrollEndTimer = null;
         let scrollStabilityBound = false;
+
+        function flushPendingViewsAfterScroll() {
+            if (isUserScrolling) return;
+            if (pendingRosterRefresh) {
+                pendingRosterRefresh = false;
+                updateRosterView();
+            }
+            if (pendingDailyRefresh) {
+                pendingDailyRefresh = false;
+                if (!document.getElementById('tab-daily').classList.contains('hidden')) {
+                    renderDailyOverview();
+                }
+            }
+            if (pendingEmployeeRefresh) {
+                pendingEmployeeRefresh = false;
+                if (!document.getElementById('tab-employees').classList.contains('hidden')) {
+                    renderEmployeeTable();
+                }
+            }
+        }
 
         function bindSmoothScrollStability() {
             if (scrollStabilityBound) return;
@@ -1012,15 +1037,21 @@
             ].filter(Boolean);
 
             const markScrolling = () => {
-                isUserScrolling = true;
+                if (!isUserScrolling) {
+                    isUserScrolling = true;
+                    document.body.classList.add('is-scrolling');
+                }
                 if (scrollEndTimer) clearTimeout(scrollEndTimer);
                 scrollEndTimer = setTimeout(() => {
                     isUserScrolling = false;
-                }, 140);
+                    document.body.classList.remove('is-scrolling');
+                    flushPendingViewsAfterScroll();
+                }, 220);
             };
 
             scrollTargets.forEach(el => {
                 el.addEventListener('scroll', markScrolling, { passive: true });
+                el.addEventListener('touchstart', markScrolling, { passive: true });
                 el.addEventListener('touchmove', markScrolling, { passive: true });
                 el.addEventListener('wheel', markScrolling, { passive: true });
             });
@@ -1301,29 +1332,29 @@
         }
 
         // --- ANIME 4D & FESTIVAL CANVAS ENGINE ---
-        function createFestivalState(seedCount = 16) {
+        function createFestivalState(seedCount = 14) {
             const colors = ['#facc15', '#38bdf8', '#f472b6', '#34d399', '#a78bfa', '#fb923c'];
             return {
-                galaxyStars: Array.from({ length: 48 }, (_, i) => ({
+                galaxyStars: Array.from({ length: 34 }, (_, i) => ({
                     xRatio: Math.random(),
                     yRatio: Math.random(),
-                    r: 0.9 + Math.random() * 2.2,
+                    r: 0.9 + Math.random() * 2.0,
                     twinkleSpeed: 0.003 + Math.random() * 0.004,
                     phase: Math.random() * Math.PI * 2,
-                    isCross: i % 4 === 0,
+                    isCross: i % 5 === 0,
                     color: i % 3 === 0 ? '#f472b6' : (i % 2 === 0 ? '#22d3ee' : '#fde047')
                 })),
-                shootingStars: Array.from({ length: 6 }, (_, i) => ({
+                shootingStars: Array.from({ length: 4 }, (_, i) => ({
                     xRatio: Math.random(),
                     yRatio: Math.random() * 0.7,
-                    len: 48 + Math.random() * 40,
+                    len: 44 + Math.random() * 34,
                     speedX: 0.0024 + Math.random() * 0.0014,
                     speedY: 0.0009 + Math.random() * 0.0007,
                     phase: i * 1.7
                 })),
                 nebulaPhase: Math.random() * Math.PI * 2,
                 fireworks: [],
-                confetti: Array.from({ length: seedCount + 6 }, () => ({
+                confetti: Array.from({ length: seedCount + 4 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
                     w: 6 + Math.random() * 3.5,
@@ -1333,7 +1364,7 @@
                     spinSpeed: (Math.random() - 0.5) * 0.12,
                     color: colors[Math.floor(Math.random() * colors.length)]
                 })),
-                hearts: Array.from({ length: seedCount + 4 }, () => ({
+                hearts: Array.from({ length: seedCount + 3 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
                     size: 7 + Math.random() * 5,
@@ -1342,22 +1373,22 @@
                     hasArrow: Math.random() < 0.25,
                     color: Math.random() > 0.45 ? '#fb7185' : '#f43f5e'
                 })),
-                cnyLanterns: Array.from({ length: 8 }, (_, i) => ({
-                    x: (i + 0.5) * 130,
+                cnyLanterns: Array.from({ length: 6 }, (_, i) => ({
+                    x: (i + 0.5) * 150,
                     y: 20 + Math.random() * 280,
                     r: 8 + Math.random() * 2.5,
                     speedY: -(0.22 + Math.random() * 0.2),
                     phase: Math.random() * Math.PI * 2
                 })),
-                cnyCoins: Array.from({ length: 8 }, (_, i) => ({
-                    x: 70 + i * 135,
+                cnyCoins: Array.from({ length: 6 }, (_, i) => ({
+                    x: 70 + i * 155,
                     y: Math.random() * 360,
                     r: 6.5 + Math.random() * 2,
                     speedY: 0.35 + Math.random() * 0.35,
                     rot: Math.random() * Math.PI * 2,
                     rotSpeed: (Math.random() - 0.5) * 0.05
                 })),
-                waterDrops: Array.from({ length: seedCount + 10 }, () => ({
+                waterDrops: Array.from({ length: seedCount + 6 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
                     r: 2.4 + Math.random() * 3.4,
@@ -1365,13 +1396,13 @@
                     vy: -(0.42 + Math.random() * 0.55),
                     phase: Math.random() * Math.PI * 2
                 })),
-                waterBowls: Array.from({ length: 4 }, (_, i) => ({
-                    xRatio: 0.16 + i * 0.23,
+                waterBowls: Array.from({ length: 3 }, (_, i) => ({
+                    xRatio: 0.2 + i * 0.3,
                     yRatio: 0.78,
                     r: 8.5,
                     phase: i * 1.5
                 })),
-                jasmineFlowers: Array.from({ length: seedCount + 4 }, () => ({
+                jasmineFlowers: Array.from({ length: seedCount + 3 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
                     r: 6 + Math.random() * 3,
@@ -1380,36 +1411,36 @@
                     rotSpeed: (Math.random() - 0.5) * 0.025,
                     phase: Math.random() * Math.PI * 2
                 })),
-                bats: Array.from({ length: 7 }, () => ({
+                bats: Array.from({ length: 5 }, () => ({
                     x: Math.random() * 1000,
                     yRatio: 0.18 + Math.random() * 0.55,
                     speedX: 0.85 + Math.random() * 0.65,
                     wingPhase: Math.random() * Math.PI * 2,
                     scale: 0.78 + Math.random() * 0.38
                 })),
-                ghosts: Array.from({ length: 5 }, (_, i) => ({
-                    x: 120 + i * 210,
+                ghosts: Array.from({ length: 4 }, (_, i) => ({
+                    x: 120 + i * 240,
                     yRatio: 0.68,
                     r: 9,
                     speedX: (i % 2 === 0 ? 1 : -1) * (0.35 + Math.random() * 0.25),
                     phase: i * 1.4
                 })),
-                krathongs: Array.from({ length: 5 }, (_, i) => ({
-                    x: 90 + i * 210,
+                krathongs: Array.from({ length: 4 }, (_, i) => ({
+                    x: 90 + i * 240,
                     yRatio: 0.82,
                     w: 22,
                     h: 8.5,
                     speedX: 0.35 + Math.random() * 0.25,
                     phase: i * 1.2
                 })),
-                skyLanterns: Array.from({ length: 7 }, () => ({
+                skyLanterns: Array.from({ length: 5 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 320,
                     r: 6 + Math.random() * 2.5,
                     speedY: -(0.28 + Math.random() * 0.24),
                     phase: Math.random() * Math.PI * 2
                 })),
-                snowflakes: Array.from({ length: seedCount + 10 }, () => ({
+                snowflakes: Array.from({ length: seedCount + 6 }, () => ({
                     x: Math.random() * 1000,
                     y: Math.random() * 400,
                     r: 2.2 + Math.random() * 2.4,
@@ -1417,15 +1448,15 @@
                     drift: (Math.random() - 0.5) * 0.4,
                     phase: Math.random() * Math.PI * 2
                 })),
-                ornaments: Array.from({ length: 6 }, (_, i) => ({
-                    xRatio: 0.1 + i * 0.17,
+                ornaments: Array.from({ length: 5 }, (_, i) => ({
+                    xRatio: 0.12 + i * 0.2,
                     yRatio: 0.18 + (i % 2) * 0.12,
                     r: 6.5,
                     phase: i * 1.1,
                     color: i % 2 === 0 ? '#ef4444' : '#facc15'
                 })),
-                reindeers: Array.from({ length: 3 }, (_, i) => ({
-                    x: 140 + i * 260,
+                reindeers: Array.from({ length: 2 }, (_, i) => ({
+                    x: 140 + i * 320,
                     yRatio: 0.78,
                     speedX: 0.55 + Math.random() * 0.25,
                     scale: 0.85 + (i % 2) * 0.15,
@@ -1435,35 +1466,18 @@
         }
 
         function drawGalaxyLayer(ctx, w, h, state, time, opacityScale = 1) {
-            const neb1X = w * (0.24 + 0.06 * Math.sin(time * 0.0005 + state.nebulaPhase));
-            const neb1Y = h * (0.45 + 0.05 * Math.cos(time * 0.0004 + state.nebulaPhase));
-            const neb1 = ctx.createRadialGradient(neb1X, neb1Y, 10, neb1X, neb1Y, Math.max(130, Math.min(w, h) * 0.6));
-            neb1.addColorStop(0, `rgba(236, 72, 153, ${(0.15 * opacityScale).toFixed(3)})`);
-            neb1.addColorStop(0.55, `rgba(168, 85, 247, ${(0.07 * opacityScale).toFixed(3)})`);
-            neb1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = neb1;
-            ctx.fillRect(0, 0, w, h);
-
-            const neb2X = w * (0.76 + 0.05 * Math.cos(time * 0.00045 + state.nebulaPhase));
-            const neb2Y = h * (0.55 + 0.06 * Math.sin(time * 0.0005 + state.nebulaPhase));
-            const neb2 = ctx.createRadialGradient(neb2X, neb2Y, 10, neb2X, neb2Y, Math.max(130, Math.min(w, h) * 0.55));
-            neb2.addColorStop(0, `rgba(34, 211, 238, ${(0.15 * opacityScale).toFixed(3)})`);
-            neb2.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = neb2;
-            ctx.fillRect(0, 0, w, h);
-
             state.galaxyStars.forEach(st => {
                 const sx = st.xRatio * w;
                 const sy = st.yRatio * h;
                 const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * st.twinkleSpeed + st.phase));
 
                 ctx.save();
-                ctx.globalAlpha = pulse * 0.9 * opacityScale;
+                ctx.globalAlpha = pulse * 0.85 * opacityScale;
                 ctx.fillStyle = st.color;
                 if (st.isCross) {
-                    const sLen = st.r * 2.8;
+                    const sLen = st.r * 2.6;
                     ctx.strokeStyle = st.color;
-                    ctx.lineWidth = 1.2;
+                    ctx.lineWidth = 1.1;
                     ctx.beginPath();
                     ctx.moveTo(sx - sLen, sy);
                     ctx.lineTo(sx + sLen, sy);
@@ -1492,19 +1506,13 @@
                 ctx.save();
                 const grad = ctx.createLinearGradient(sx + dx, sy + dy, sx, sy);
                 grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                grad.addColorStop(1, `rgba(34, 211, 238, ${(0.82 * opacityScale).toFixed(3)})`);
+                grad.addColorStop(1, `rgba(34, 211, 238, ${(0.78 * opacityScale).toFixed(3)})`);
                 ctx.strokeStyle = grad;
-                ctx.lineWidth = 1.9;
+                ctx.lineWidth = 1.8;
                 ctx.beginPath();
                 ctx.moveTo(sx + dx, sy + dy);
                 ctx.lineTo(sx, sy);
                 ctx.stroke();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.globalAlpha = 0.95 * opacityScale;
-                ctx.beginPath();
-                ctx.arc(sx, sy, 1.9, 0, Math.PI * 2);
-                ctx.fill();
                 ctx.restore();
             });
         }
@@ -1513,14 +1521,6 @@
             ctx.save();
             ctx.translate(x, y);
             ctx.globalAlpha = alpha;
-
-            const glow = ctx.createRadialGradient(0, size * 0.4, 1, 0, size * 0.4, size * 1.25);
-            glow.addColorStop(0, 'rgba(251, 113, 133, 0.35)');
-            glow.addColorStop(1, 'rgba(251, 113, 133, 0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(0, size * 0.4, size * 1.25, 0, Math.PI * 2);
-            ctx.fill();
 
             ctx.fillStyle = color;
             ctx.beginPath();
@@ -1533,11 +1533,6 @@
             ctx.closePath();
             ctx.fill();
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-            ctx.beginPath();
-            ctx.ellipse(-size * 0.24, size * 0.26, size * 0.11, size * 0.07, -0.5, 0, Math.PI * 2);
-            ctx.fill();
-
             if (hasArrow) {
                 ctx.save();
                 ctx.rotate(-0.45);
@@ -1547,14 +1542,6 @@
                 ctx.moveTo(-size * 0.95, size * 0.45);
                 ctx.lineTo(size * 0.95, size * 0.45);
                 ctx.stroke();
-
-                ctx.fillStyle = '#fde047';
-                ctx.beginPath();
-                ctx.moveTo(size * 1.05, size * 0.45);
-                ctx.lineTo(size * 0.72, size * 0.32);
-                ctx.lineTo(size * 0.72, size * 0.58);
-                ctx.closePath();
-                ctx.fill();
                 ctx.restore();
             }
 
@@ -1567,39 +1554,14 @@
             ctx.rotate(sway);
             ctx.globalAlpha = alpha;
 
-            const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 2.2);
-            glow.addColorStop(0, primaryCol + '55');
-            glow.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 2.2, 0, Math.PI * 2);
-            ctx.fill();
-
             ctx.fillStyle = accentCol;
             ctx.fillRect(-r * 0.55, -r * 0.95, r * 1.1, r * 0.22);
             ctx.fillRect(-r * 0.5, r * 0.75, r * 1.0, r * 0.2);
-
-            ctx.strokeStyle = accentCol;
-            ctx.lineWidth = 1.3;
-            ctx.beginPath();
-            ctx.moveTo(0, r * 0.95);
-            ctx.lineTo(0, r + 9);
-            ctx.stroke();
 
             ctx.fillStyle = primaryCol;
             ctx.beginPath();
             ctx.ellipse(0, 0, r * 1.12, r * 0.85, 0, 0, Math.PI * 2);
             ctx.fill();
-
-            ctx.strokeStyle = accentCol;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, r * 0.55, r * 0.85, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(-r * 1.1, 0);
-            ctx.lineTo(r * 1.1, 0);
-            ctx.stroke();
 
             ctx.restore();
         }
@@ -1616,10 +1578,6 @@
             ctx.arc(0, 0, c.r, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-
-            const hole = c.r * 0.45;
-            ctx.fillStyle = '#450a0a';
-            ctx.fillRect(-hole / 2, -hole / 2, hole, hole);
             ctx.restore();
         }
 
@@ -1628,30 +1586,11 @@
             const bob = Math.sin(time * 0.004 + b.phase) * 3;
             ctx.translate(b.x, b.y + bob);
             ctx.globalAlpha = alpha * 0.88;
-
-            ctx.strokeStyle = '#7dd3fc';
-            ctx.lineWidth = 1.3;
-            for (let i = -1; i <= 1; i++) {
-                const splashY = -b.r * 0.9 - Math.abs(Math.sin(time * 0.006 + b.phase + i)) * 7;
-                ctx.beginPath();
-                ctx.arc(i * b.r * 0.55, splashY, 1.8, 0, Math.PI * 2);
-                ctx.stroke();
-            }
-
             ctx.fillStyle = '#0284c7';
-            ctx.strokeStyle = '#bae6fd';
-            ctx.lineWidth = 1.3;
             ctx.beginPath();
             ctx.arc(0, 0, b.r, 0, Math.PI, false);
             ctx.closePath();
             ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath();
-            ctx.ellipse(0, 0, b.r, b.r * 0.3, 0, 0, Math.PI * 2);
-            ctx.fill();
-
             ctx.restore();
         }
 
@@ -1673,55 +1612,22 @@
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
-
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.arc(-2.5, 1, 1.1, 0, Math.PI * 2);
-            ctx.arc(2.5, 1, 1.1, 0, Math.PI * 2);
-            ctx.fill();
             ctx.restore();
         }
 
         function drawGhost(ctx, g, time, alpha) {
             ctx.save();
             const floatY = Math.sin(time * 0.0045 + g.phase) * 4;
-            const tilt = Math.sin(time * 0.0035 + g.phase) * 0.12;
             ctx.translate(g.x, g.y + floatY);
-            ctx.rotate(tilt);
-            ctx.globalAlpha = alpha * 0.92;
-
-            const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, g.r * 2.2);
-            glow.addColorStop(0, 'rgba(232, 121, 249, 0.38)');
-            glow.addColorStop(1, 'rgba(232, 121, 249, 0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(0, 0, g.r * 2.2, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.globalAlpha = alpha * 0.9;
             const r = g.r;
-            const wave = Math.sin(time * 0.012 + g.phase) * 1.4;
             ctx.fillStyle = '#f8fafc';
-            ctx.strokeStyle = '#c084fc';
-            ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.arc(0, -r * 0.15, r, Math.PI, 0, false);
             ctx.lineTo(r, r * 0.9);
-            ctx.quadraticCurveTo(r * 0.5, r * 0.55 + wave, 0, r * 0.9);
-            ctx.quadraticCurveTo(-r * 0.5, r * 0.55 - wave, -r, r * 0.9);
+            ctx.lineTo(-r, r * 0.9);
             ctx.closePath();
             ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#1e1b4b';
-            ctx.beginPath();
-            ctx.arc(-r * 0.35, -r * 0.2, 1.8, 0, Math.PI * 2);
-            ctx.arc(r * 0.35, -r * 0.2, 1.8, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.ellipse(0, r * 0.2, 2.2, 3.1, 0, 0, Math.PI * 2);
-            ctx.fill();
-
             ctx.restore();
         }
 
@@ -1732,36 +1638,20 @@
             ctx.globalAlpha = alpha;
             for (let i = 0; i < 6; i++) {
                 const angle = (Math.PI * 2 * i) / 6;
-                const px = Math.cos(angle) * (f.r * 0.58);
-                const py = Math.sin(angle) * (f.r * 0.58);
                 ctx.fillStyle = '#f8fafc';
                 ctx.beginPath();
-                ctx.ellipse(px, py, f.r * 0.48, f.r * 0.28, angle, 0, Math.PI * 2);
+                ctx.ellipse(Math.cos(angle) * (f.r * 0.58), Math.sin(angle) * (f.r * 0.58), f.r * 0.48, f.r * 0.28, angle, 0, Math.PI * 2);
                 ctx.fill();
             }
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.arc(0, 0, f.r * 0.28, 0, Math.PI * 2);
-            ctx.fill();
             ctx.restore();
         }
 
         function drawFullMoon(ctx, w, h, time, tintColor, alpha) {
             const mx = w * 0.86;
             const my = Math.min(h * 0.26, 48);
-            const mr = Math.min(22, Math.max(12, Math.min(w, h) * 0.2));
-            const pulse = 0.9 + 0.1 * Math.sin(time * 0.002);
-
+            const mr = Math.min(20, Math.max(12, Math.min(w, h) * 0.2));
             ctx.save();
-            ctx.globalAlpha = alpha * pulse;
-            const halo = ctx.createRadialGradient(mx, my, mr * 0.5, mx, my, mr * 2.6);
-            halo.addColorStop(0, tintColor + '66');
-            halo.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = halo;
-            ctx.beginPath();
-            ctx.arc(mx, my, mr * 2.6, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.globalAlpha = alpha;
             ctx.fillStyle = tintColor;
             ctx.beginPath();
             ctx.arc(mx, my, mr, 0, Math.PI * 2);
@@ -1774,13 +1664,6 @@
             const bob = Math.sin(time * 0.004 + k.phase) * 2.8;
             ctx.translate(k.x, k.y + bob);
             ctx.globalAlpha = alpha;
-
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.ellipse(0, k.h * 0.65, k.w * 1.05, 3, 0, 0, Math.PI * 2);
-            ctx.stroke();
-
             ctx.fillStyle = '#15803d';
             ctx.beginPath();
             ctx.moveTo(-k.w * 0.7, 0);
@@ -1789,100 +1672,27 @@
             ctx.lineTo(-k.w * 0.48, k.h * 0.65);
             ctx.closePath();
             ctx.fill();
-
-            ctx.fillStyle = '#fbcfe8';
-            ctx.beginPath();
-            ctx.ellipse(-k.w * 0.25, -1.5, k.w * 0.28, 3.2, -0.3, 0, Math.PI * 2);
-            ctx.ellipse(k.w * 0.25, -1.5, k.w * 0.28, 3.2, 0.3, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#fef08a';
-            ctx.fillRect(-1.5, -7, 3, 6);
-            const flicker = 0.8 + 0.35 * Math.sin(time * 0.02 + k.phase);
             ctx.fillStyle = '#f97316';
             ctx.beginPath();
-            ctx.arc(0, -9.5, 3 * flicker, 0, Math.PI * 2);
+            ctx.arc(0, -6, 3, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillStyle = '#fef9c3';
-            ctx.beginPath();
-            ctx.arc(0, -9.2, 1.4, 0, Math.PI * 2);
-            ctx.fill();
-
             ctx.restore();
         }
 
         function drawReindeer(ctx, r, time, alpha) {
             ctx.save();
             const hop = Math.abs(Math.sin(time * 0.008 + r.phase)) * 3.5;
-            const legSwing = Math.sin(time * 0.012 + r.phase) * 3.5;
             ctx.translate(r.x, r.y - hop);
             ctx.scale(r.scale, r.scale);
-            ctx.globalAlpha = alpha * 0.92;
-
+            ctx.globalAlpha = alpha * 0.9;
             ctx.fillStyle = '#a16207';
             ctx.beginPath();
             ctx.ellipse(0, 0, 11, 6.5, 0, 0, Math.PI * 2);
             ctx.fill();
-
-            ctx.fillStyle = '#fef3c7';
-            ctx.beginPath();
-            ctx.arc(-11.5, -1, 2.5, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = '#78350f';
-            ctx.lineWidth = 2.2;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(-7, 5);
-            ctx.lineTo(-7 - legSwing, 12);
-            ctx.moveTo(-4, 5);
-            ctx.lineTo(-4 + legSwing, 12);
-            ctx.moveTo(6, 5);
-            ctx.lineTo(6 + legSwing, 12);
-            ctx.moveTo(9, 5);
-            ctx.lineTo(9 - legSwing, 12);
-            ctx.stroke();
-
-            ctx.fillStyle = '#a16207';
-            ctx.beginPath();
-            ctx.moveTo(7, -3);
-            ctx.lineTo(13, -10);
-            ctx.lineTo(17, -7);
-            ctx.lineTo(11, 2);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.ellipse(15, -8.5, 5.5, 4.2, -0.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = '#fde68a';
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.moveTo(13.5, -12);
-            ctx.lineTo(12, -18);
-            ctx.lineTo(9.5, -20);
-            ctx.moveTo(12, -16);
-            ctx.lineTo(14.5, -18.5);
-
-            ctx.moveTo(16, -12);
-            ctx.lineTo(17.5, -18);
-            ctx.lineTo(20, -20);
-            ctx.moveTo(17.5, -16);
-            ctx.lineTo(15, -18.5);
-            ctx.stroke();
-
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(15.5, -9.8, 1.1, 0, Math.PI * 2);
-            ctx.fill();
-
-            const nosePulse = 0.8 + 0.25 * Math.sin(time * 0.01 + r.phase);
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
-            ctx.arc(20.5, -7.8, 2.2 * nosePulse, 0, Math.PI * 2);
+            ctx.arc(13, -7, 2.2, 0, Math.PI * 2);
             ctx.fill();
-
             ctx.restore();
         }
 
@@ -1913,7 +1723,6 @@
                 state.confetti.forEach(c => {
                     c.y += c.speedY * 1.3;
                     c.spin += c.spinSpeed * 1.3;
-                    c.x += Math.sin(time * 0.004 + c.spin) * 0.65;
                     if (c.y > h + 8) { c.y = -8; c.x = Math.random() * w; }
                     ctx.save();
                     ctx.translate(c.x % Math.max(1, w), c.y);
@@ -1923,41 +1732,9 @@
                     ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
                     ctx.restore();
                 });
-
-                if (Math.random() < 0.075 && state.fireworks.length < 4) {
-                    const colors = ['#facc15', '#f472b6', '#22d3ee', '#a78bfa', '#34d399', '#fb923c'];
-                    const cx = 40 + Math.random() * Math.max(80, w - 80);
-                    const cy = 18 + Math.random() * Math.max(28, h - 36);
-                    const color = colors[Math.floor(Math.random() * colors.length)];
-                    const innerColor = colors[(colors.indexOf(color) + 2) % colors.length];
-                    const sparks = Array.from({ length: 18 }, (_, k) => {
-                        const angle = (Math.PI * 2 * k) / 18;
-                        const isInner = k % 2 === 1;
-                        const speed = (isInner ? 0.55 : 1.05) + Math.random() * 0.45;
-                        return { x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, col: isInner ? innerColor : color };
-                    });
-                    state.fireworks.push({ sparks, life: 1.0 });
-                }
-                state.fireworks.forEach(fw => {
-                    fw.life -= 0.02;
-                    fw.sparks.forEach(sp => {
-                        sp.x += sp.vx;
-                        sp.y += sp.vy;
-                        sp.vy += 0.016;
-                        ctx.save();
-                        ctx.beginPath();
-                        ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2);
-                        ctx.fillStyle = sp.col;
-                        ctx.globalAlpha = Math.max(0, fw.life * opacityScale);
-                        ctx.fill();
-                        ctx.restore();
-                    });
-                });
-                state.fireworks = state.fireworks.filter(fw => fw.life > 0);
             } else if (activeFestivalKey === 'valentine') {
                 state.hearts.forEach(ht => {
                     ht.y += ht.speedY * 1.25;
-                    ht.x += Math.sin(time * 0.0045 + ht.wobble) * 0.7;
                     if (ht.y < -18) { ht.y = h + 16; ht.x = Math.random() * w; }
                     drawHeart(ctx, ht.x % Math.max(1, w), ht.y, ht.size, ht.color, 0.75 * opacityScale, ht.hasArrow);
                 });
@@ -1970,37 +1747,28 @@
                 });
                 state.cnyLanterns.forEach(ln => {
                     ln.y += ln.speedY * 1.25;
-                    ln.x += Math.sin(time * 0.003 + ln.phase) * 0.45;
                     if (ln.y < -20) { ln.y = h + 18; ln.x = Math.random() * w; }
-                    const sway = Math.sin(time * 0.005 + ln.phase) * 0.18;
-                    drawLantern(ctx, ln.x % Math.max(1, w), ln.y, ln.r, sway, '#dc2626', '#facc15', 0.82 * opacityScale);
+                    drawLantern(ctx, ln.x % Math.max(1, w), ln.y, ln.r, Math.sin(time * 0.005 + ln.phase) * 0.18, '#dc2626', '#facc15', 0.82 * opacityScale);
                 });
             } else if (activeFestivalKey === 'songkran') {
                 state.waterBowls.forEach(wb => {
                     drawWaterBowl(ctx, { ...wb, x: w * wb.xRatio, y: h * wb.yRatio }, time, opacityScale);
                 });
                 state.waterDrops.forEach(wd => {
-                    wd.x += wd.vx * 1.35;
                     wd.y += wd.vy * 1.35;
                     if (wd.y < -10) { wd.y = h + 8; wd.x = Math.random() * w; }
-                    if (wd.x < 0) wd.x = w;
-                    if (wd.x > w) wd.x = 0;
                     ctx.save();
                     ctx.beginPath();
-                    ctx.arc(wd.x, wd.y, wd.r, 0, Math.PI * 2);
+                    ctx.arc(wd.x % Math.max(1, w), wd.y, wd.r, 0, Math.PI * 2);
                     ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
-                    ctx.strokeStyle = '#bae6fd';
-                    ctx.lineWidth = 1.1;
                     ctx.globalAlpha = 0.78 * opacityScale;
                     ctx.fill();
-                    ctx.stroke();
                     ctx.restore();
                 });
             } else if (activeFestivalKey === 'mothersday') {
                 state.jasmineFlowers.forEach(jf => {
                     jf.y += jf.speedY * 1.25;
                     jf.rot += jf.rotSpeed * 1.3;
-                    jf.x += Math.sin(time * 0.0035 + jf.phase) * 0.5;
                     if (jf.y < -14) { jf.y = h + 12; jf.x = Math.random() * w; }
                     drawJasmine(ctx, { ...jf, x: jf.x % Math.max(1, w) }, 0.82 * opacityScale);
                 });
@@ -2014,17 +1782,15 @@
                 });
                 state.bats.forEach(b => {
                     b.x += b.speedX * 1.25;
-                    const by = Math.min(h - 14, Math.max(10, h * b.yRatio + Math.sin(time * 0.006 + b.wingPhase) * 6));
                     if (b.x > w + 25) b.x = -25;
-                    drawBat(ctx, { ...b, y: by }, time, 0.85 * opacityScale);
+                    drawBat(ctx, { ...b, y: Math.min(h - 14, Math.max(10, h * b.yRatio)) }, time, 0.85 * opacityScale);
                 });
             } else if (activeFestivalKey === 'loykrathong') {
                 drawFullMoon(ctx, w, h, time, '#fef08a', 0.55 * opacityScale);
                 state.skyLanterns.forEach(sl => {
                     sl.y += sl.speedY * 1.25;
-                    sl.x += Math.sin(time * 0.003 + sl.phase) * 0.45;
                     if (sl.y < -18) { sl.y = h - 22; sl.x = Math.random() * w; }
-                    drawLantern(ctx, sl.x % Math.max(1, w), sl.y, sl.r, Math.sin(time * 0.004 + sl.phase) * 0.12, '#f59e0b', '#fef08a', 0.7 * opacityScale);
+                    drawLantern(ctx, sl.x % Math.max(1, w), sl.y, sl.r, 0, '#f59e0b', '#fef08a', 0.7 * opacityScale);
                 });
                 state.krathongs.forEach(k => {
                     k.x += k.speedX * 1.25;
@@ -2037,27 +1803,8 @@
                     if (rd.x > w + 32) rd.x = -32;
                     drawReindeer(ctx, { ...rd, y: h * rd.yRatio }, time, opacityScale);
                 });
-                state.ornaments.forEach(o => {
-                    const swing = Math.sin(time * 0.004 + o.phase) * 4.5;
-                    const ox = w * o.xRatio;
-                    const oy = h * o.yRatio;
-                    ctx.save();
-                    ctx.globalAlpha = 0.78 * opacityScale;
-                    ctx.strokeStyle = '#cbd5e1';
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(ox, 0);
-                    ctx.lineTo(ox + swing, oy - o.r);
-                    ctx.stroke();
-                    ctx.fillStyle = o.color;
-                    ctx.beginPath();
-                    ctx.arc(ox + swing, oy, o.r, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                });
                 state.snowflakes.forEach(s => {
                     s.y += s.speedY * 1.25;
-                    s.x += s.drift + Math.sin(time * 0.004 + s.phase) * 0.45;
                     if (s.y > h + 8) { s.y = -8; s.x = Math.random() * w; }
                     drawSnowflake(ctx, { ...s, x: s.x % Math.max(1, w) }, time, 0.78 * opacityScale);
                 });
@@ -2080,18 +1827,18 @@
             if (bgCanvasLoopStarted) return;
             bgCanvasLoopStarted = true;
 
-            const stars = Array.from({ length: 76 }, () => ({
+            const stars = Array.from({ length: 40 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                radius: Math.random() * 1.9 + 0.45,
-                alpha: Math.random() * 0.72 + 0.2,
+                radius: Math.random() * 1.7 + 0.45,
+                alpha: Math.random() * 0.65 + 0.2,
                 speedY: -(Math.random() * 0.2 + 0.05),
                 phase: Math.random() * Math.PI * 2
             }));
 
             let lastFrameTime = 0;
             function animate(time = 0) {
-                if (time - lastFrameTime >= 28) {
+                if (time - lastFrameTime >= 42) {
                     lastFrameTime = time;
                     if (!isUserScrolling) {
                         ctx.clearRect(0, 0, width, height);
@@ -2173,19 +1920,19 @@
 
             const legendCtx = legendCanvas ? legendCanvas.getContext('2d') : null;
             const rosterCtx = rosterCanvas ? rosterCanvas.getContext('2d') : null;
-            const legendState = createFestivalState(14);
-            const rosterState = createFestivalState(24);
+            const legendState = createFestivalState(10);
+            const rosterState = createFestivalState(14);
 
             let lastLegendFrame = 0;
             function animate(time = 0) {
-                if (time - lastLegendFrame >= 28) {
+                if (time - lastLegendFrame >= 42) {
                     lastLegendFrame = time;
                     if (!isUserScrolling) {
                         if (legendCtx && legendCanvas) {
                             renderFestivalFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 1);
                         }
                         if (rosterCtx && rosterCanvas) {
-                            renderFestivalFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.9);
+                            renderFestivalFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.75);
                         }
                     }
                 }
@@ -2313,7 +2060,11 @@
                         if (parsed.length > 0 && JSON.stringify(parsed) !== JSON.stringify(employees)) {
                             employees = parsed;
                             safeStorageSet('shift_employees', employees);
-                            if (!isUserScrolling) {
+                            if (isUserScrolling) {
+                                pendingRosterRefresh = true;
+                                pendingEmployeeRefresh = true;
+                                pendingDailyRefresh = true;
+                            } else {
                                 updateRosterView();
                                 if (!document.getElementById('tab-employees').classList.contains('hidden')) renderEmployeeTable();
                                 if (!document.getElementById('tab-daily').classList.contains('hidden')) renderDailyOverview();
@@ -2331,7 +2082,10 @@
                         if (parsed.length > 0 && JSON.stringify(parsed) !== JSON.stringify(shifts)) {
                             shifts = parsed;
                             safeStorageSet('shift_types', shifts);
-                            if (!isUserScrolling) {
+                            if (isUserScrolling) {
+                                pendingRosterRefresh = true;
+                                pendingDailyRefresh = true;
+                            } else {
                                 updateRosterView();
                                 if (!document.getElementById('shift-settings-modal').classList.contains('hidden')) renderShiftModalList();
                                 if (!document.getElementById('tab-daily').classList.contains('hidden')) renderDailyOverview();
@@ -2351,7 +2105,10 @@
                         if (JSON.stringify(val) !== JSON.stringify(scheduleData)) {
                             scheduleData = val;
                             safeStorageSet('shift_schedule', scheduleData);
-                            if (!isUserScrolling) {
+                            if (isUserScrolling) {
+                                pendingRosterRefresh = true;
+                                pendingDailyRefresh = true;
+                            } else {
                                 updateRosterView();
                                 if (!document.getElementById('tab-daily').classList.contains('hidden')) renderDailyOverview();
                             }
@@ -2387,7 +2144,7 @@
                 if (isFirebaseReady && db) {
                     db.ref('scheduleData').set(scheduleData).catch(() => {});
                 }
-            }, 300);
+            }, 350);
         }
 
         function showModal(title, message, onConfirm = null) {
@@ -2535,6 +2292,11 @@
             const legendEl = document.getElementById('roster-legend');
             if (!tbody || !thead || !legendEl) return;
 
+            if (isUserScrolling) {
+                pendingRosterRefresh = true;
+                return;
+            }
+
             try {
                 if (selectedFestivalPref === 'auto') {
                     applyFestivalTheme();
@@ -2570,7 +2332,7 @@
                     const dateObj = new Date(year, month, d);
                     const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
                     const isToday = isCurrentMonthYear && (d === todayDate);
-                    let bgClass = isWeekend ? 'bg-rose-950/60 text-rose-300 font-semibold' : 'bg-slate-950/85 text-slate-300';
+                    let bgClass = isWeekend ? 'bg-rose-950/85 text-rose-300 font-semibold' : 'bg-slate-950 text-slate-300';
                     if (isToday) bgClass = 'today-laser-column text-white font-extrabold';
 
                     headHTML += `<th ${isToday ? 'id="today-col-header"' : ''} class="py-1 px-0 text-center border-r border-slate-800/70 w-[44px] min-w-[44px] max-w-[44px] ${bgClass}">
@@ -2579,7 +2341,7 @@
                         ${isToday ? `<div class="text-[7.5px] leading-none mt-0.5 text-pink-200 font-extrabold">วันนี้</div>` : ''}
                     </th>`;
                 }
-                headHTML += `<th class="py-2 px-2 text-center min-w-[60px] text-xs font-extrabold bg-slate-950/85 text-cyan-200">รวมวัน</th></tr>`;
+                headHTML += `<th class="py-2 px-2 text-center min-w-[60px] text-xs font-extrabold bg-slate-950 text-cyan-200">รวมวัน</th></tr>`;
                 thead.innerHTML = headHTML;
 
                 if (!employees || employees.length === 0) {
@@ -2593,7 +2355,6 @@
                     let workDaysCount = 0;
                     const roleStyle = getRoleBadgeStyle(emp.role);
                     const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-pink-950/15';
 
                     const safeId = escapeHtml(emp.id);
                     const jsId = escapeJsSingleQuote(emp.id);
@@ -2635,7 +2396,7 @@
                             </div>
                         </td>`;
                     }
-                    rowHTML += `<td class="py-1.5 px-2 text-center font-extrabold text-cyan-200 bg-slate-950/60 text-xs">${workDaysCount} วัน</td>`;
+                    rowHTML += `<td class="py-1.5 px-2 text-center font-extrabold text-cyan-200 bg-slate-950/80 text-xs">${workDaysCount} วัน</td>`;
                     tr.innerHTML = rowHTML;
                     frag.appendChild(tr);
                 });
