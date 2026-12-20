@@ -31,8 +31,8 @@
 
     <style>
         :root {
-            --glass-bg: rgba(13, 18, 34, 0.62);
-            --glass-bg-strong: rgba(8, 12, 24, 0.82);
+            --glass-bg: rgba(13, 18, 34, 0.68);
+            --glass-bg-strong: rgba(8, 12, 24, 0.86);
             --glass-border: rgba(255, 255, 255, 0.12);
             --glass-border-hover: rgba(186, 230, 253, 0.45);
             --accent-sky: #38bdf8;
@@ -60,8 +60,8 @@
         .glass-panel {
             position: relative;
             background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--glass-border);
             box-shadow:
                 0 14px 34px -14px rgba(0, 0, 0, 0.72),
@@ -71,8 +71,8 @@
         .glass-shell-panel {
             position: relative;
             background: var(--glass-bg-strong);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.14);
             box-shadow:
                 0 22px 52px -20px rgba(0, 0, 0, 0.82),
@@ -80,16 +80,16 @@
         }
 
         .glass-header {
-            background: rgba(7, 11, 22, 0.76);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: rgba(7, 11, 22, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .glass-sidebar {
-            background: linear-gradient(180deg, rgba(10, 14, 28, 0.88) 0%, rgba(5, 8, 17, 0.94) 100%);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            background: linear-gradient(180deg, rgba(10, 14, 28, 0.92) 0%, rgba(5, 8, 17, 0.96) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             box-shadow: 12px 0 38px rgba(0, 0, 0, 0.6);
         }
 
@@ -123,7 +123,7 @@
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.22),
                 0 4px 10px -4px rgba(0, 0, 0, 0.5);
-            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
         }
 
         .btn-glass:hover .glass-icon-box,
@@ -150,7 +150,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            background: rgba(5, 8, 18, 0.72);
+            background: rgba(5, 8, 18, 0.78);
         }
 
         #roster-bg-canvas {
@@ -169,13 +169,11 @@
             overflow: hidden;
             background:
                 linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(2, 6, 23, 0.28) 100%);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.16);
             box-shadow:
                 0 6px 18px -8px rgba(0, 0, 0, 0.65),
                 inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            transition: transform 0.16s ease, border-color 0.16s ease, background 0.18s ease, color 0.16s ease, box-shadow 0.18s ease;
+            transition: transform 0.14s ease, border-color 0.14s ease, background 0.16s ease, color 0.14s ease, box-shadow 0.16s ease;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
@@ -189,7 +187,7 @@
             height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
             transform: skewX(-22deg);
-            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
         }
 
@@ -264,17 +262,17 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
         }
         #splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
-        /* Luxury Translucent Shift Cells & Badges */
+        /* Luxury Translucent Shift Cells & Badges (No backdrop-filter for 60fps scroll) */
         .shift-label-text {
             font-weight: 800;
             letter-spacing: 0.05em;
             line-height: 1;
             display: inline-block;
-            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
         }
 
         .shift-cell-glass {
@@ -285,15 +283,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--shift-border, rgba(255, 255, 255, 0.28));
             box-shadow:
-                0 6px 14px -6px rgba(0, 0, 0, 0.65),
-                0 0 12px -4px var(--shift-glow, rgba(148, 163, 184, 0.22)),
+                0 4px 10px -6px rgba(0, 0, 0, 0.65),
                 inset 0 1px 0 rgba(255, 255, 255, 0.34);
             overflow: hidden;
-            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+            contain: layout paint style;
         }
 
         .shift-cell-glass::before {
@@ -303,16 +299,13 @@
             left: 0;
             right: 0;
             height: 50%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
         .shift-cell-wrap:hover .shift-cell-glass {
             border-color: rgba(255, 255, 255, 0.62);
-            box-shadow:
-                0 8px 18px -6px rgba(0, 0, 0, 0.72),
-                0 0 18px -2px var(--shift-glow, rgba(125, 211, 252, 0.42)),
-                inset 0 1px 0 rgba(255, 255, 255, 0.48);
+            transform: translateY(-0.5px);
         }
 
         .shift-legend-pill {
@@ -321,8 +314,6 @@
             gap: 5px;
             padding: 2.5px 9px;
             border-radius: 999px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--shift-border, rgba(255, 255, 255, 0.24));
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.28),
@@ -343,7 +334,6 @@
         #main-scroll-viewport {
             overflow-y: auto;
             overflow-x: hidden;
-            scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
             overscroll-behavior-y: contain;
@@ -355,16 +345,16 @@
             flex: 1 1 auto;
             min-height: 340px;
             overflow: auto;
-            scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x pan-y;
             overscroll-behavior: contain;
-            background: rgba(6, 9, 20, 0.55);
+            background: rgba(6, 9, 20, 0.58);
+            will-change: scroll-position;
             transform: translateZ(0);
         }
 
-        #roster-table-container.instant-jump {
-            scroll-behavior: auto;
+        #roster-table-container.smooth-jump {
+            scroll-behavior: smooth;
         }
 
         #roster-table {
@@ -377,21 +367,22 @@
 
         #roster-tbody tr {
             height: 44px;
-            background: rgba(11, 16, 32, 0.68);
+            background: rgba(11, 16, 32, 0.72);
             contain: layout style;
+            content-visibility: auto;
+            contain-intrinsic-size: 44px;
         }
 
         #roster-tbody tr:nth-child(even) {
-            background: rgba(15, 22, 42, 0.78);
+            background: rgba(15, 22, 42, 0.82);
         }
 
         #roster-tbody tr:hover {
-            background: rgba(30, 41, 68, 0.72);
+            background: rgba(30, 41, 68, 0.76);
         }
 
         .emp-glass-col {
-            background-color: rgba(8, 12, 24, 0.94) !important;
-            backdrop-filter: blur(12px);
+            background-color: rgba(8, 12, 24, 0.96) !important;
             color: #f8fafc !important;
             position: sticky !important;
             left: 0 !important;
@@ -401,7 +392,7 @@
 
         thead th.emp-glass-col {
             z-index: 35 !important;
-            background-color: rgba(6, 9, 18, 0.97) !important;
+            background-color: rgba(6, 9, 18, 0.98) !important;
         }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -496,7 +487,7 @@
         <div class="hidden md:block p-2.5 border-t border-white/10 bg-black/25 relative z-10">
             <div class="glass-divider mb-2"></div>
             <div class="flex items-center justify-between gap-1.5 text-[9.5px] font-medium">
-                <span class="text-slate-400 truncate">v10.1 Luxury-Glass</span>
+                <span class="text-slate-400 truncate">v10.2 Smooth-Glass</span>
                 <span id="sync-status" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">
                     <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span id="sync-label">เชื่อมต่อแล้ว</span>
@@ -541,7 +532,7 @@
                 <!-- Filter & Action Toolbar -->
                 <div class="glass-panel px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <div class="flex items-center gap-1.5 bg-white/[0.04] backdrop-blur-md px-2 py-1 rounded-lg border border-white/12">
+                        <div class="flex items-center gap-1.5 bg-white/[0.04] px-2 py-1 rounded-lg border border-white/12">
                             <i data-lucide="calendar" class="w-3 h-3 text-sky-300"></i>
                             <label for="roster-month" class="text-[10px] font-semibold text-slate-400">เดือน:</label>
                             <select id="roster-month" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-bold text-white focus:outline-none cursor-pointer">
@@ -560,7 +551,7 @@
                             </select>
                         </div>
 
-                        <div class="flex items-center gap-1.5 bg-white/[0.04] backdrop-blur-md px-2 py-1 rounded-lg border border-white/12">
+                        <div class="flex items-center gap-1.5 bg-white/[0.04] px-2 py-1 rounded-lg border border-white/12">
                             <label for="roster-year" class="text-[10px] font-semibold text-slate-400">ปี:</label>
                             <select id="roster-year" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-bold text-white focus:outline-none cursor-pointer"></select>
                         </div>
@@ -579,14 +570,14 @@
                     <canvas id="legend-anime-canvas"></canvas>
 
                     <div class="flex flex-wrap items-center gap-1.5 relative z-10">
-                        <span class="text-[9px] font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1 bg-white/[0.05] backdrop-blur-md px-2 py-0.5 rounded-full border border-white/15">
+                        <span class="text-[9px] font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1 bg-white/[0.05] px-2 py-0.5 rounded-full border border-white/15">
                             <i data-lucide="clock" class="w-2.5 h-2.5 text-sky-300"></i>
                             กะ:
                         </span>
                         <div id="roster-legend" class="flex flex-wrap gap-1"></div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1 text-[8.5px] font-bold relative z-10 bg-white/[0.04] backdrop-blur-md px-2 py-0.5 rounded-full border border-white/12">
+                    <div class="flex flex-wrap items-center gap-1 text-[8.5px] font-bold relative z-10 bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/12">
                         <span class="text-sky-300 mr-0.5">ตำแหน่ง:</span>
                         <span class="px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-300/30">ต้อนรับ</span>
                         <span class="px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-200 border border-sky-300/30">ตลาด/เสมียน</span>
@@ -603,7 +594,7 @@
                         <canvas id="roster-bg-canvas"></canvas>
                         <div id="roster-table-container" class="flex-1 h-full relative rounded-xl">
                             <table id="roster-table" class="w-full text-left">
-                                <thead id="roster-thead" class="bg-slate-950/90 text-slate-200 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-white/15"></thead>
+                                <thead id="roster-thead" class="bg-slate-950/95 text-slate-200 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-white/15"></thead>
                                 <tbody id="roster-tbody" class="divide-y divide-white/[0.07] text-xs"></tbody>
                             </table>
                         </div>
@@ -842,11 +833,10 @@
                 styleAttr: [
                     `background: linear-gradient(155deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.34) 0%, rgba(${tintR}, ${tintG}, ${tintB}, 0.14) 100%)`,
                     `color: ${color}`,
-                    `--shift-border: rgba(${tintR}, ${tintG}, ${tintB}, 0.58)`,
-                    `--shift-glow: rgba(${tintR}, ${tintG}, ${tintB}, 0.38)`
+                    `--shift-border: rgba(${tintR}, ${tintG}, ${tintB}, 0.58)`
                 ].join('; '),
                 headerStyleAttr: [
-                    `background: linear-gradient(135deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.34) 0%, rgba(15, 23, 42, 0.72) 100%)`,
+                    `background: linear-gradient(135deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.34) 0%, rgba(15, 23, 42, 0.78) 100%)`,
                     `color: ${color}`
                 ].join('; '),
                 badgeStyleAttr: [
@@ -903,7 +893,7 @@
                     isUserScrolling = false;
                     document.body.classList.remove('is-scrolling');
                     flushPendingViewsAfterScroll();
-                }, 220);
+                }, 200);
             };
 
             scrollTargets.forEach(el => {
@@ -972,10 +962,10 @@
         // --- SUBTLE GLASS PARTICLE CANVAS ---
         function createGlassStarState() {
             return {
-                galaxyStars: Array.from({ length: 14 }, (_, i) => ({
+                galaxyStars: Array.from({ length: 12 }, (_, i) => ({
                     xRatio: Math.random(),
                     yRatio: Math.random(),
-                    r: 0.7 + Math.random() * 1.2,
+                    r: 0.7 + Math.random() * 1.1,
                     twinkleSpeed: 0.002 + Math.random() * 0.0025,
                     phase: Math.random() * Math.PI * 2,
                     color: i % 2 === 0 ? '#7dd3fc' : '#a5b4fc'
@@ -983,7 +973,7 @@
             };
         }
 
-        function renderGlassStarsFrame(ctx, w, h, state, time, opacityScale = 0.7) {
+        function renderGlassStarsFrame(ctx, w, h, state, time, opacityScale = 0.65) {
             ctx.clearRect(0, 0, w, h);
             if (w <= 1 || h <= 1) return;
 
@@ -1016,27 +1006,27 @@
             if (bgCanvasLoopStarted) return;
             bgCanvasLoopStarted = true;
 
-            const stars = Array.from({ length: 16 }, () => ({
+            const stars = Array.from({ length: 14 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                radius: Math.random() * 1.2 + 0.4,
-                alpha: Math.random() * 0.4 + 0.15,
+                radius: Math.random() * 1.1 + 0.4,
+                alpha: Math.random() * 0.35 + 0.15,
                 speedY: -(Math.random() * 0.12 + 0.04),
                 phase: Math.random() * Math.PI * 2
             }));
 
             let lastFrameTime = 0;
             function animate(time = 0) {
-                if (time - lastFrameTime >= 65) {
+                if (time - lastFrameTime >= 75) {
                     lastFrameTime = time;
-                    if (!isUserScrolling) {
+                    if (!isUserScrolling && !document.hidden) {
                         ctx.clearRect(0, 0, width, height);
                         stars.forEach(s => {
                             s.y += s.speedY;
                             if (s.y < -5) { s.y = height + 5; s.x = Math.random() * width; }
                             const twinkle = 0.4 + 0.6 * Math.sin(time * 0.003 + s.phase);
                             ctx.globalAlpha = s.alpha * twinkle;
-                            ctx.fillStyle = s.radius > 1.1 ? '#7dd3fc' : '#cbd5e1';
+                            ctx.fillStyle = s.radius > 1.0 ? '#7dd3fc' : '#cbd5e1';
                             ctx.beginPath();
                             ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
                             ctx.fill();
@@ -1105,14 +1095,14 @@
 
             let lastLegendFrame = 0;
             function animate(time = 0) {
-                if (time - lastLegendFrame >= 65) {
+                if (time - lastLegendFrame >= 75) {
                     lastLegendFrame = time;
-                    if (!isUserScrolling) {
+                    if (!isUserScrolling && !document.hidden) {
                         if (legendCtx && legendCanvas) {
-                            renderGlassStarsFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 0.7);
+                            renderGlassStarsFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 0.65);
                         }
                         if (rosterCtx && rosterCanvas) {
-                            renderGlassStarsFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.45);
+                            renderGlassStarsFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.4);
                         }
                     }
                 }
@@ -1430,12 +1420,12 @@
                 const stickyWidth = stickyCol ? stickyCol.offsetWidth : 210;
                 const targetLeft = Math.max(0, todayCol.offsetLeft - stickyWidth);
                 if (smooth) {
-                    container.classList.remove('instant-jump');
+                    container.classList.add('smooth-jump');
                     container.scrollTo({ left: targetLeft, behavior: 'smooth' });
+                    setTimeout(() => container.classList.remove('smooth-jump'), 600);
                 } else {
-                    container.classList.add('instant-jump');
+                    container.classList.remove('smooth-jump');
                     container.scrollLeft = targetLeft;
-                    requestAnimationFrame(() => container.classList.remove('instant-jump'));
                 }
             }
         }
@@ -1577,10 +1567,9 @@
                 if (window.lucide) lucide.createIcons();
 
                 if (container && hasInitialAutoScrolled) {
-                    container.classList.add('instant-jump');
+                    container.classList.remove('smooth-jump');
                     container.scrollTop = prevScrollTop;
                     container.scrollLeft = prevScrollLeft;
-                    requestAnimationFrame(() => container.classList.remove('instant-jump'));
                 }
                 autoScrollToTodayOnLoad();
             } catch (err) {
@@ -1686,7 +1675,7 @@
 
                 html += `
                     <div class="glass-panel rounded-2xl overflow-hidden flex flex-col transition-transform active:scale-[0.99]">
-                        <div class="p-3 border-b border-white/15 flex items-center justify-between backdrop-blur-md" style="${escapeHtml(lux.headerStyleAttr)}">
+                        <div class="p-3 border-b border-white/15 flex items-center justify-between" style="${escapeHtml(lux.headerStyleAttr)}">
                             <div class="font-bold flex items-center gap-2 text-xs">
                                 <span class="px-2.5 py-0.5 rounded-full border shift-label-text text-[11px]" style="${escapeHtml(lux.badgeStyleAttr)}">${escapeHtml(shift.code)}</span>
                                 <span class="text-xs tracking-tight font-extrabold">${escapeHtml(shift.name)}</span>
@@ -1891,7 +1880,7 @@
             if (!splash || splash.dataset.dismissed) return;
             splash.dataset.dismissed = '1';
             splash.classList.add('fade-out');
-            setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 350);
+            setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 300);
         }
 
         let appBooted = false;
@@ -1910,15 +1899,15 @@
             initRealtimeSync();
             if (window.lucide) lucide.createIcons();
 
-            setTimeout(dismissSplashSafely, 450);
-            setTimeout(dismissSplashSafely, 1400);
+            setTimeout(dismissSplashSafely, 400);
+            setTimeout(dismissSplashSafely, 1200);
         }
 
         if (document.readyState === 'complete') {
             bootApp();
         } else {
             window.addEventListener('load', bootApp, { once: true });
-            setTimeout(bootApp, 900);
+            setTimeout(bootApp, 800);
         }
     </script>
 </body>
