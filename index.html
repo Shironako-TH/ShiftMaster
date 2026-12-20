@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบจัดการตารางกะพนักงาน (Asawann Hotel Anime 4D)</title>
+    <title>ระบบจัดการตารางกะพนักงาน (Asawann Hotel · Luxury Glass Dark)</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#07091a">
-    
+    <meta name="theme-color" content="#05070f">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -15,20 +15,12 @@
                 extend: {
                     fontFamily: {
                         sans: ['Prompt', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        '4d-anime-sm': '0 4px 0 rgba(15, 23, 42, 0.9), 0 8px 18px -4px rgba(2, 6, 23, 0.75), inset 0 1.5px 0 rgba(255, 255, 255, 0.34), inset 0 -2px 4px rgba(15, 23, 42, 0.65)',
-                        '4d-anime-md': '0 6px 0 rgba(15, 23, 42, 0.92), 0 16px 32px -8px rgba(2, 6, 23, 0.82), inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 6px rgba(15, 23, 42, 0.72)',
-                        '4d-anime-lg': '0 8px 0 rgba(15, 23, 42, 0.95), 0 24px 52px -12px rgba(2, 6, 23, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 8px rgba(15, 23, 42, 0.78)',
-                        'glow-anime': '0 0 20px rgba(244, 114, 182, 0.35), 0 0 38px rgba(34, 211, 238, 0.22), inset 0 0 12px rgba(244, 114, 182, 0.16)',
-                        'glow-emerald': '0 0 14px rgba(52, 211, 153, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
-                        'glow-rose': '0 0 14px rgba(251, 113, 133, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
                     }
                 }
             }
         }
     </script>
-    
+
     <!-- Google Font: Prompt -->
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
@@ -39,205 +31,106 @@
 
     <style>
         :root {
-            --theme-primary: #ec4899;
-            --theme-secondary: #06b6d4;
-            --theme-accent: #f472b6;
-            --theme-glow: rgba(244, 114, 182, 0.6);
-            --anime-tint-1: rgba(236, 72, 153, 0.16);
-            --anime-tint-2: rgba(34, 211, 238, 0.16);
-            --glass-border: rgba(244, 114, 182, 0.34);
+            --glass-bg: rgba(13, 18, 34, 0.62);
+            --glass-bg-strong: rgba(8, 12, 24, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-border-hover: rgba(186, 230, 253, 0.45);
+            --accent-sky: #38bdf8;
+            --accent-indigo: #818cf8;
         }
 
         body {
             font-family: 'Prompt', sans-serif;
-            background: #07091a;
+            background: #05070f;
+            color: #e2e8f0;
         }
 
+        /* Ambient Luxury Dark Glass Background */
         .dashboard-bg-pattern {
-            background-color: #07091a;
+            background-color: #05070f;
             background-image:
-                radial-gradient(circle at 12% 16%, var(--anime-tint-1) 0px, transparent 48%),
-                radial-gradient(circle at 88% 80%, var(--anime-tint-2) 0px, transparent 52%),
-                radial-gradient(circle at 52% 8%, rgba(168, 85, 247, 0.14) 0px, transparent 50%),
-                linear-gradient(rgba(244, 114, 182, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+                radial-gradient(ellipse 65% 45% at 12% 8%, rgba(56, 189, 248, 0.15) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 50% at 88% 85%, rgba(129, 140, 248, 0.15) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 40% at 55% 45%, rgba(15, 23, 42, 0.68) 0%, transparent 75%),
+                linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
         }
 
-        .anime-4d-panel {
+        .glass-panel {
             position: relative;
-            background: linear-gradient(155deg, rgba(24, 28, 66, 0.95) 0%, rgba(11, 15, 38, 0.98) 58%, rgba(18, 22, 54, 0.96) 100%);
-            border: 1.5px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
             box-shadow:
-                0 3px 0 rgba(4, 7, 20, 0.85),
-                0 10px 20px -10px rgba(2, 6, 23, 0.82),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
-                inset 0 -2px 6px rgba(4, 7, 20, 0.65);
+                0 14px 34px -14px rgba(0, 0, 0, 0.72),
+                inset 0 1px 0 rgba(255, 255, 255, 0.11);
         }
 
-        .roster-shell-panel {
+        .glass-shell-panel {
             position: relative;
-            background: linear-gradient(155deg, rgba(22, 26, 60, 0.98) 0%, rgba(10, 14, 34, 0.99) 60%, rgba(16, 20, 48, 0.98) 100%);
-            border: 1.5px solid rgba(244, 114, 182, 0.45);
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             box-shadow:
-                0 5px 0 rgba(4, 7, 20, 0.92),
-                0 16px 32px -12px rgba(2, 6, 23, 0.9),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
+                0 22px 52px -20px rgba(0, 0, 0, 0.82),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
 
-        .anime-4d-panel::before,
-        .roster-shell-panel::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 12px;
-            right: 12px;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), var(--theme-accent), transparent);
-            opacity: 0.75;
-            pointer-events: none;
-            z-index: 3;
+        .glass-header {
+            background: rgba(7, 11, 22, 0.76);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .anime-4d-panel > *,
-        .roster-shell-panel > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        @keyframes activeIconSweep {
-            0%, 70% {
-                transform: skewX(-22deg) translateX(-170%);
-            }
-            92%, 100% {
-                transform: skewX(-22deg) translateX(380%);
-            }
+        .glass-sidebar {
+            background: linear-gradient(180deg, rgba(10, 14, 28, 0.88) 0%, rgba(5, 8, 17, 0.94) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 12px 0 38px rgba(0, 0, 0, 0.6);
         }
 
         @keyframes syncDotAlive {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 0.85;
-            }
-            50% {
-                transform: scale(1.35);
-                opacity: 1;
-            }
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
         }
 
         #sync-dot {
-            animation: syncDotAlive 2.2s infinite ease-in-out;
+            animation: syncDotAlive 2.4s infinite ease-in-out;
         }
 
         body.is-scrolling .today-laser-column,
-        body.is-scrolling #sync-dot,
-        body.is-scrolling .nav-btn-theme-active .hud-icon-frame::after,
-        body.is-scrolling .today-cta-badge {
+        body.is-scrolling #sync-dot {
             animation: none !important;
         }
 
-        body.is-scrolling .shift-cell-4d {
-            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.75);
-        }
-
-        .logo-4d-frame {
-            position: relative;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(15, 23, 42, 0.86) 52%, rgba(236, 72, 153, 0.28) 100%);
-            border: 1.5px solid rgba(244, 114, 182, 0.62);
-            box-shadow: 0 4px 0 rgba(7, 9, 26, 0.9), 0 10px 20px -4px rgba(2, 6, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        }
-
-        .anime-divider {
-            height: 8px;
+        .glass-divider {
+            height: 1px;
             width: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='8' viewBox='0 0 56 8'%3E%3Cline x1='0' y1='4' x2='20' y2='4' stroke='%23f472b6' stroke-opacity='0.48' stroke-width='1.3'/%3E%3Cline x1='36' y1='4' x2='56' y2='4' stroke='%2322d3ee' stroke-opacity='0.48' stroke-width='1.3'/%3E%3Cpath d='M28 0.5 L29.6 2.4 L32 4 L29.6 5.6 L28 7.5 L26.4 5.6 L24 4 L26.4 2.4 Z' fill='%23f472b6' fill-opacity='0.92'/%3E%3Ccircle cx='28' cy='4' r='1.1' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-repeat: repeat-x;
-            background-position: center;
+            background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.25), rgba(125, 211, 252, 0.42), transparent);
         }
 
-        .hud-icon-frame {
-            position: relative;
+        /* Luxury Translucent Icon Box */
+        .glass-icon-box {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(30, 27, 75, 0.85) 55%, rgba(15, 23, 42, 0.95) 100%);
-            border: 1px solid rgba(244, 114, 182, 0.52);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.16);
             box-shadow:
-                0 2px 0 rgba(7, 9, 26, 0.9),
-                0 4px 10px rgba(2, 6, 23, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.35),
-                inset 0 -1.5px 3px rgba(6, 182, 212, 0.25);
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                0 4px 10px -4px rgba(0, 0, 0, 0.5);
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .hud-icon-frame::before {
-            content: "";
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 4px;
-            height: 4px;
-            border-radius: 1.5px;
-            transform: rotate(45deg);
-            background: var(--theme-accent);
-            box-shadow: 0 0 7px var(--theme-accent);
-            opacity: 0.88;
-            pointer-events: none;
-        }
-
-        .hud-icon-frame::after {
-            content: "";
-            position: absolute;
-            top: -120%;
-            left: -120%;
-            width: 68%;
-            height: 340%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), rgba(34, 211, 238, 0.25), transparent);
-            transform: skewX(-22deg) translateX(-160%);
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-
-        .nav-btn-theme-active .hud-icon-frame::after {
-            animation: activeIconSweep 3.2s infinite ease-in-out;
-        }
-
-        .hud-icon-frame svg,
-        .hud-icon-frame i {
-            position: relative;
-            z-index: 1;
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
-        }
-
-        .btn-anime-4d:hover .hud-icon-frame,
-        button:hover .hud-icon-frame {
-            border-color: var(--theme-accent);
-            box-shadow: 0 3px 0 rgba(7, 9, 26, 0.92), 0 0 16px var(--theme-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-            transform: translateY(-1px) scale(1.08);
-        }
-
-        .btn-anime-4d:hover .hud-icon-frame::after,
-        button:hover .hud-icon-frame::after {
-            animation: none;
-            transform: skewX(-22deg) translateX(380%);
-        }
-
-        .btn-anime-4d:hover .hud-icon-frame svg,
-        button:hover .hud-icon-frame svg {
-            transform: scale(1.14) rotate(-6deg);
-            filter: drop-shadow(0 0 6px var(--theme-glow));
-        }
-
-        .btn-anime-4d:active .hud-icon-frame,
-        .btn-anime-4d.is-pressed .hud-icon-frame,
-        button:active .hud-icon-frame {
-            transform: translateY(1px) scale(0.94);
-        }
-
-        .nav-btn-theme-active .hud-icon-frame {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(15, 23, 42, 0.72));
-            border-color: rgba(255, 255, 255, 0.8);
+        .btn-glass:hover .glass-icon-box,
+        button:hover .glass-icon-box {
+            border-color: rgba(186, 230, 253, 0.52);
+            background: linear-gradient(145deg, rgba(125, 211, 252, 0.22), rgba(129, 140, 248, 0.12));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(56, 189, 248, 0.25);
         }
 
         #bg-canvas,
@@ -247,10 +140,8 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
+            z-index: 1;
         }
-
-        #bg-canvas { z-index: 1; }
-        #legend-anime-canvas { z-index: 1; }
 
         #roster-stage-wrap {
             position: relative;
@@ -259,10 +150,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            background:
-                radial-gradient(circle at 18% 22%, var(--anime-tint-1) 0px, transparent 52%),
-                radial-gradient(circle at 82% 78%, var(--anime-tint-2) 0px, transparent 54%),
-                rgba(6, 9, 24, 0.96);
+            background: rgba(5, 8, 18, 0.72);
         }
 
         #roster-bg-canvas {
@@ -275,208 +163,170 @@
             z-index: 1;
         }
 
-        .btn-anime-4d {
+        /* Luxury Translucent Buttons */
+        .btn-glass {
             position: relative;
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(4, 8, 22, 0.35) 100%),
-                linear-gradient(135deg, rgba(30, 36, 78, 0.94) 0%, rgba(12, 17, 42, 0.97) 100%);
-            border: 1px solid rgba(244, 114, 182, 0.42);
-            box-shadow:
-                0 3px 0 rgba(3, 6, 18, 0.92),
-                0 6px 14px -4px rgba(2, 6, 23, 0.8),
-                inset 0 1px 0 rgba(255, 255, 255, 0.34);
-            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.16s ease, color 0.14s ease;
             overflow: hidden;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(2, 6, 23, 0.28) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 6px 18px -8px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.16s ease, border-color 0.16s ease, background 0.18s ease, color 0.16s ease, box-shadow 0.18s ease;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
-            letter-spacing: 0.01em;
+        }
+
+        .btn-glass::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -85%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-1px);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(125, 211, 252, 0.08) 55%, rgba(2, 6, 23, 0.25) 100%);
+            border-color: var(--glass-border-hover);
+            box-shadow:
+                0 10px 24px -10px rgba(56, 189, 248, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        }
+
+        .btn-glass:hover::before {
+            left: 135%;
+        }
+
+        .btn-glass:active,
+        .btn-glass.is-pressed {
+            transform: translateY(1px) scale(0.985);
+        }
+
+        .nav-btn-active {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 100%),
+                linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.26)) !important;
+            border-color: rgba(186, 230, 253, 0.62) !important;
+            color: #ffffff !important;
+            box-shadow:
+                0 10px 26px -10px rgba(56, 189, 248, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
 
         .today-jump-btn {
             background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(4, 8, 22, 0.35) 100%),
-                linear-gradient(135deg, rgba(8, 145, 178, 0.52) 0%, rgba(219, 39, 119, 0.48) 100%) !important;
-            border: 1.5px solid rgba(103, 232, 249, 0.8) !important;
-            box-shadow:
-                0 3px 0 rgba(3, 6, 18, 0.92),
-                0 0 14px rgba(34, 211, 238, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
-        }
-
-        .today-jump-btn:hover {
-            border-color: #ffffff !important;
-            box-shadow:
-                0 4px 0 rgba(3, 6, 18, 0.95),
-                0 0 20px rgba(34, 211, 238, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
-        }
-
-        @keyframes todayBadgePulse {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(103, 232, 249, 0.55);
-            }
-            50% {
-                transform: scale(1.04);
-                box-shadow: 0 0 10px 2px rgba(103, 232, 249, 0.45);
-            }
+                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%),
+                linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.22)) !important;
+            border: 1px solid rgba(125, 211, 252, 0.5) !important;
         }
 
         .today-cta-badge {
             display: inline-flex;
             align-items: center;
             gap: 3px;
-            padding: 1px 6px;
+            padding: 1px 6.5px;
             border-radius: 999px;
             font-size: 8.5px;
-            font-weight: 900;
-            color: #041322;
-            background: linear-gradient(90deg, #67e8f9, #f9a8d4);
-            animation: todayBadgePulse 2.2s infinite ease-in-out;
+            font-weight: 800;
+            color: #e0f2fe;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(129, 140, 248, 0.32));
+            border: 1px solid rgba(186, 230, 253, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
 
-        .btn-anime-4d::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -75%;
-            width: 55%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), rgba(34, 211, 238, 0.12), transparent);
-            transform: skewX(-24deg);
-            transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .btn-anime-4d > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .btn-anime-4d:hover {
-            transform: translateY(-1.5px);
-            border-color: color-mix(in srgb, var(--theme-accent) 78%, white 22%);
-        }
-
-        .btn-anime-4d:hover::before {
-            left: 130%;
-        }
-
-        .btn-anime-4d:active,
-        .btn-anime-4d.is-pressed {
-            transform: translateY(2px) scale(0.982);
-            border-color: var(--theme-accent);
-        }
-
-        .nav-btn-theme-active {
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(7, 10, 26, 0.25) 100%),
-                linear-gradient(135deg, color-mix(in srgb, var(--theme-primary) 88%, white 12%), color-mix(in srgb, var(--theme-secondary) 86%, #0f172a 14%)) !important;
-            border-color: rgba(255, 255, 255, 0.85) !important;
-            color: #ffffff !important;
-        }
-
-        @keyframes laserPulseSoft {
-            0%, 100% {
-                box-shadow: inset 0 0 10px var(--theme-glow);
-            }
-            50% {
-                box-shadow: inset 0 0 18px var(--theme-glow);
-            }
+        @keyframes todayColumnPulse {
+            0%, 100% { box-shadow: inset 0 0 14px rgba(125, 211, 252, 0.22); }
+            50% { box-shadow: inset 0 0 24px rgba(125, 211, 252, 0.38); }
         }
 
         .today-laser-column {
-            background: rgba(219, 39, 119, 0.32) !important;
-            animation: laserPulseSoft 2.4s infinite ease-in-out;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.12)) !important;
+            animation: todayColumnPulse 2.8s infinite ease-in-out;
         }
 
-        .header-anime-bg {
-            background: linear-gradient(180deg, rgba(22, 27, 62, 0.98) 0%, rgba(8, 12, 30, 0.99) 100%);
-            border-bottom: 1.5px solid rgba(244, 114, 182, 0.34);
-            box-shadow: 0 4px 14px -6px rgba(2, 6, 23, 0.88);
-        }
-
+        /* Splash */
         #splash-screen {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 50% 38%, #24194d 0%, #07091a 100%);
+            background: radial-gradient(circle at 50% 38%, #131c36 0%, #05070f 100%);
             z-index: 9999;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
         #splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
-        .anime-sidebar-pattern {
-            background: linear-gradient(175deg, rgba(22, 26, 58, 0.97) 0%, rgba(8, 12, 28, 0.99) 100%);
-            box-shadow: 8px 0 26px rgba(2, 6, 23, 0.78);
-        }
-
-        .shift-3d-text {
-            font-weight: 900;
-            letter-spacing: 0.04em;
+        /* Luxury Translucent Shift Cells & Badges */
+        .shift-label-text {
+            font-weight: 800;
+            letter-spacing: 0.05em;
             line-height: 1;
             display: inline-block;
-            text-shadow:
-                0 1px 0 rgba(255, 255, 255, 0.78),
-                0 2.5px 1.5px rgba(15, 23, 42, 0.36),
-                0 4px 7px rgba(15, 23, 42, 0.22);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
         }
 
-        .shift-cell-4d {
+        .shift-cell-glass {
             position: relative;
             width: 100%;
             height: 34px;
-            border-radius: 10px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--shift-border, rgba(255, 255, 255, 0.28));
             box-shadow:
-                0 3px 0 rgba(15, 23, 42, 0.78),
-                0 5px 10px -2px rgba(2, 6, 23, 0.68),
-                inset 0 2px 1.5px rgba(255, 255, 255, 0.78),
-                inset 0 -2px 3px rgba(15, 23, 42, 0.3);
+                0 6px 14px -6px rgba(0, 0, 0, 0.65),
+                0 0 12px -4px var(--shift-glow, rgba(148, 163, 184, 0.22)),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
             overflow: hidden;
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
         }
 
-        .shift-cell-4d::before {
-            content: "";
-            position: absolute;
-            inset: 1.5px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.34);
-            pointer-events: none;
-        }
-
-        .shift-cell-4d::after {
+        .shift-cell-glass::before {
             content: "";
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 48%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0));
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
-        .shift-cell-wrap:hover .shift-cell-4d {
-            filter: brightness(1.08);
+        .shift-cell-wrap:hover .shift-cell-glass {
+            border-color: rgba(255, 255, 255, 0.62);
+            box-shadow:
+                0 8px 18px -6px rgba(0, 0, 0, 0.72),
+                0 0 18px -2px var(--shift-glow, rgba(125, 211, 252, 0.42)),
+                inset 0 1px 0 rgba(255, 255, 255, 0.48);
         }
 
-        .shift-legend-pill-3d {
+        .shift-legend-pill {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            gap: 5px;
+            padding: 2.5px 9px;
+            border-radius: 999px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--shift-border, rgba(255, 255, 255, 0.24));
             box-shadow:
-                0 2px 0 rgba(15, 23, 42, 0.75),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.7);
+                inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 4px 12px -6px rgba(0, 0, 0, 0.55);
         }
 
         .shift-select-overlay {
@@ -509,7 +359,7 @@
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x pan-y;
             overscroll-behavior: contain;
-            background: rgba(6, 9, 24, 0.88);
+            background: rgba(6, 9, 20, 0.55);
             transform: translateZ(0);
         }
 
@@ -527,137 +377,127 @@
 
         #roster-tbody tr {
             height: 44px;
-            background: rgba(10, 15, 36, 0.85);
+            background: rgba(11, 16, 32, 0.68);
             contain: layout style;
         }
 
         #roster-tbody tr:nth-child(even) {
-            background: rgba(15, 22, 50, 0.92);
+            background: rgba(15, 22, 42, 0.78);
         }
 
         #roster-tbody tr:hover {
-            background: rgba(30, 27, 75, 0.95);
+            background: rgba(30, 41, 68, 0.72);
         }
 
-        .emp-dark-col {
-            background-color: #091026 !important;
-            color: #ffffff !important;
+        .emp-glass-col {
+            background-color: rgba(8, 12, 24, 0.94) !important;
+            backdrop-filter: blur(12px);
+            color: #f8fafc !important;
             position: sticky !important;
             left: 0 !important;
             z-index: 25 !important;
-            box-shadow: 4px 0 14px rgba(2, 6, 23, 0.92);
+            box-shadow: 6px 0 18px rgba(0, 0, 0, 0.55);
         }
 
-        thead th.emp-dark-col {
+        thead th.emp-glass-col {
             z-index: 35 !important;
-            background-color: #060a1a !important;
+            background-color: rgba(6, 9, 18, 0.97) !important;
         }
 
-        ::-webkit-scrollbar { width: 9px; height: 9px; }
-        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.85); border-radius: 999px; }
-        ::-webkit-scrollbar-thumb { background: rgba(244, 114, 182, 0.72); border-radius: 999px; border: 1.5px solid rgba(15, 23, 42, 0.85); }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.95); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(9, 13, 26, 0.7); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.65); background-clip: content-box; }
     </style>
 </head>
-<body class="h-full text-slate-100 flex flex-col md:flex-row overflow-hidden m-0 p-0 antialiased selection:bg-pink-400 selection:text-slate-950">
+<body class="h-full text-slate-100 flex flex-col md:flex-row overflow-hidden m-0 p-0 antialiased selection:bg-sky-400 selection:text-slate-950">
 
     <!-- SPLASH SCREEN -->
     <div id="splash-screen">
         <div class="flex flex-col items-center space-y-4">
-            <div class="relative group">
-                <div class="absolute -inset-2.5 bg-gradient-to-r from-pink-500 via-cyan-400 to-violet-500 rounded-3xl blur-xl opacity-70"></div>
-                <div class="logo-4d-frame relative p-1.5 rounded-3xl">
-                    <img src="icon-512.png" alt="Logo" class="relative w-24 h-24 rounded-2xl object-cover">
+            <div class="relative">
+                <div class="absolute -inset-3 bg-gradient-to-r from-sky-500/35 via-indigo-500/35 to-cyan-400/35 rounded-3xl blur-xl"></div>
+                <div class="glass-panel relative p-2 rounded-3xl">
+                    <img src="icon-512.png" alt="Logo" class="relative w-20 h-20 rounded-2xl object-cover">
                 </div>
             </div>
             <div class="text-center space-y-1">
-                <h1 class="text-2xl font-extrabold text-white tracking-wider flex items-center justify-center gap-2 drop-shadow-md">
+                <h1 class="text-xl font-extrabold text-white tracking-wider flex items-center justify-center gap-2">
                     Asawann Hotel
-                    <span class="text-[9px] font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 via-violet-500 to-cyan-500 text-white shadow-glow-anime border border-pink-200/60">ANIME 4D</span>
+                    <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35">LUXURY GLASS</span>
                 </h1>
-                <p class="text-xs text-pink-200 font-medium tracking-wide">ระบบจัดการตารางกะพนักงานแบบเรียลไทม์</p>
+                <p class="text-xs text-slate-400 font-medium">ระบบจัดการตารางกะพนักงานแบบเรียลไทม์</p>
             </div>
-            <div class="w-36 h-1.5 bg-slate-900/90 border border-pink-400/35 rounded-full overflow-hidden mt-2 shadow-inner">
-                <div class="w-full h-full bg-gradient-to-r from-pink-400 via-cyan-300 to-violet-400"></div>
+            <div class="w-36 h-1 bg-white/10 rounded-full overflow-hidden mt-2">
+                <div class="w-full h-full bg-gradient-to-r from-sky-400 via-indigo-400 to-cyan-300"></div>
             </div>
         </div>
     </div>
 
     <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-56 shrink-0 anime-sidebar-pattern text-slate-300 flex flex-col justify-between z-[25] border-b md:border-b-0 md:border-r border-pink-400/20 relative overflow-hidden">
-        <div class="absolute -top-16 -left-16 w-48 h-48 bg-pink-600/25 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-10 -right-10 w-48 h-48 bg-cyan-500/25 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="hidden md:block absolute top-0 right-0 w-2 h-full opacity-45 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%228%22 height=%2232%22 viewBox=%220 0 8 32%22%3E%3Cline x1=%224%22 y1=%220%22 x2=%224%22 y2=%2212%22 stroke=%22%23f472b6%22 stroke-width=%221%22/%3E%3Cpolygon points=%224,13 6,16 4,19 2,16%22 fill=%22%2322d3ee%22/%3E%3Cline x1=%224%22 y1=%2220%22 x2=%224%22 y2=%2232%22 stroke=%22%23a78bfa%22 stroke-width=%221%22/%3E%3C/svg%3E'); background-repeat: repeat-y;"></div>
+    <aside class="w-full md:w-56 shrink-0 glass-sidebar text-slate-300 flex flex-col justify-between z-[25] border-b md:border-b-0 md:border-r border-white/10 relative overflow-hidden">
+        <div class="absolute -top-20 -left-16 w-48 h-48 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-8 -right-12 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10">
             <!-- Brand Header -->
-            <div class="px-2.5 py-1.5 md:py-2 flex items-center justify-between md:justify-start gap-2 border-b border-pink-400/20 bg-slate-950/60 shadow-md">
+            <div class="px-3 py-2 flex items-center justify-between md:justify-start gap-2.5 border-b border-white/10 bg-white/[0.02]">
                 <div class="flex items-center gap-2 min-w-0">
-                    <div class="relative group shrink-0">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-pink-500 to-cyan-400 rounded-2xl blur-md opacity-70"></div>
-                        <div class="logo-4d-frame relative p-0.5 rounded-xl">
-                            <img src="icon-192.png" alt="Logo" class="relative w-6 h-6 md:w-7 md:h-7 rounded-lg object-cover">
-                        </div>
+                    <div class="glass-icon-box p-0.5 rounded-xl shrink-0">
+                        <img src="icon-192.png" alt="Logo" class="w-7 h-7 rounded-lg object-cover">
                     </div>
                     <div class="min-w-0">
-                        <h1 class="font-extrabold text-white text-[11.5px] tracking-wide flex items-center gap-1">
+                        <h1 class="font-extrabold text-white text-[12px] tracking-wide flex items-center gap-1.5">
                             <span class="truncate">Asawann Hotel</span>
-                            <span class="text-[7px] font-extrabold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-cyan-500 text-white border border-pink-200/50 shrink-0">4D</span>
+                            <span class="text-[7.5px] font-bold px-1.5 py-0.5 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30 shrink-0">BKK.SV</span>
                         </h1>
-                        <p class="text-[8.5px] text-pink-300 font-bold leading-none mt-0.5 truncate">ระบบตารางกะ 4D</p>
+                        <p class="text-[9px] text-slate-400 font-medium leading-none mt-0.5 truncate">ตารางงานประจำเดือน</p>
                     </div>
                 </div>
-                <span id="mobile-sync-status" class="md:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0">
+                <span id="mobile-sync-status" class="md:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span>online</span>
+                    <span>พร้อมใช้</span>
                 </span>
             </div>
 
             <!-- Aligned Menu Navigation -->
-            <nav class="p-1.5 grid grid-cols-3 md:grid-cols-1 gap-1 md:space-y-1">
-                <button type="button" onclick="switchTab('roster')" id="nav-roster" class="btn-anime-4d nav-btn-theme-active w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] md:text-[11.5px] font-bold transition-all">
-                    <div class="flex items-center gap-1.5 md:gap-2 min-w-0">
-                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
-                            <i data-lucide="calendar-days" class="w-3 h-3 text-white"></i>
+            <nav class="p-2 grid grid-cols-3 md:grid-cols-1 gap-1.5 md:space-y-1">
+                <button type="button" onclick="switchTab('roster')" id="nav-roster" class="btn-glass nav-btn-active w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[11px] md:text-[11.5px] font-bold transition-all">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="glass-icon-box w-5 h-5 rounded-lg shrink-0">
+                            <i data-lucide="calendar-days" class="w-3 h-3 text-sky-200"></i>
                         </span>
                         <span class="truncate">ตารางรายเดือน</span>
                     </div>
-                    <span class="hidden md:inline-flex hud-icon-frame w-4 h-4 rounded-md shrink-0 opacity-90">
-                        <i data-lucide="chevron-right" class="w-2.5 h-2.5 text-white"></i>
-                    </span>
+                    <i data-lucide="chevron-right" class="hidden md:block w-3.5 h-3.5 text-sky-200/80 shrink-0"></i>
                 </button>
-                <button type="button" onclick="switchTab('daily')" id="nav-daily" class="btn-anime-4d w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white border-pink-400/30">
-                    <div class="flex items-center gap-1.5 md:gap-2 min-w-0">
-                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
-                            <i data-lucide="layout-grid" class="w-3 h-3 text-pink-300"></i>
+                <button type="button" onclick="switchTab('daily')" id="nav-daily" class="btn-glass w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="glass-icon-box w-5 h-5 rounded-lg shrink-0">
+                            <i data-lucide="layout-grid" class="w-3 h-3 text-indigo-300"></i>
                         </span>
                         <span class="truncate">สรุปรายวัน</span>
                     </div>
-                    <span class="hidden md:inline-flex hud-icon-frame w-4 h-4 rounded-md shrink-0 opacity-75">
-                        <i data-lucide="chevron-right" class="w-2.5 h-2.5 text-pink-200"></i>
-                    </span>
+                    <i data-lucide="chevron-right" class="hidden md:block w-3.5 h-3.5 text-slate-500 shrink-0"></i>
                 </button>
-                <button type="button" onclick="switchTab('employees')" id="nav-employees" class="btn-anime-4d w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white border-pink-400/30">
-                    <div class="flex items-center gap-1.5 md:gap-2 min-w-0">
-                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
+                <button type="button" onclick="switchTab('employees')" id="nav-employees" class="btn-glass w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="glass-icon-box w-5 h-5 rounded-lg shrink-0">
                             <i data-lucide="users" class="w-3 h-3 text-cyan-300"></i>
                         </span>
                         <span class="truncate">จัดการพนักงาน</span>
                     </div>
-                    <span class="hidden md:inline-flex hud-icon-frame w-4 h-4 rounded-md shrink-0 opacity-75">
-                        <i data-lucide="chevron-right" class="w-2.5 h-2.5 text-cyan-200"></i>
-                    </span>
+                    <i data-lucide="chevron-right" class="hidden md:block w-3.5 h-3.5 text-slate-500 shrink-0"></i>
                 </button>
             </nav>
         </div>
 
         <!-- Sidebar Footer -->
-        <div class="hidden md:block p-2 border-t border-pink-400/20 bg-slate-950/75 relative z-10">
-            <div class="anime-divider mb-1"></div>
-            <div class="flex items-center justify-between gap-1.5 text-[9px] font-semibold">
-                <span class="text-pink-200/90 truncate">v9.9 Anime-4D</span>
-                <span id="sync-status" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-glow-emerald shrink-0">
+        <div class="hidden md:block p-2.5 border-t border-white/10 bg-black/25 relative z-10">
+            <div class="glass-divider mb-2"></div>
+            <div class="flex items-center justify-between gap-1.5 text-[9.5px] font-medium">
+                <span class="text-slate-400 truncate">v10.1 Luxury-Glass</span>
+                <span id="sync-status" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">
                     <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span id="sync-label">เชื่อมต่อแล้ว</span>
                 </span>
@@ -669,48 +509,42 @@
     <main class="flex-1 flex flex-col h-full min-h-0 overflow-hidden dashboard-bg-pattern relative">
         <canvas id="bg-canvas"></canvas>
 
-        <!-- Ultra-Compact Top Header Bar -->
-        <header class="header-anime-bg px-2.5 py-1 flex flex-wrap items-center justify-between gap-1 shrink-0 z-20 relative">
-            <div class="flex items-center gap-1.5 min-w-0">
-                <div class="w-1 h-3.5 bg-gradient-to-b from-pink-300 via-pink-500 to-cyan-400 rounded-full shadow-glow-anime shrink-0"></div>
-                <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                    <i data-lucide="sparkles" class="w-2.5 h-2.5 text-pink-300"></i>
+        <!-- Compact Glass Header Bar -->
+        <header class="glass-header px-3 py-1.5 flex flex-wrap items-center justify-between gap-1.5 shrink-0 z-20 relative">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-1 h-4 bg-gradient-to-b from-sky-300 to-indigo-400 rounded-full shrink-0"></div>
+                <span class="glass-icon-box w-5 h-5 rounded-md shrink-0">
+                    <i data-lucide="sparkles" class="w-3 h-3 text-sky-300"></i>
                 </span>
-                <h2 id="page-title" class="text-[11px] font-extrabold text-white tracking-tight drop-shadow truncate">ตารางงานรายเดือน</h2>
+                <h2 id="page-title" class="text-[12px] font-extrabold text-white tracking-tight truncate">ตารางงานรายเดือน</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-1">
-                <button type="button" onclick="jumpToToday()" title="กดตรงนี้เพื่อเลื่อนตารางไปยังคอลัมน์วันปัจจุบัน" class="btn-anime-4d today-jump-btn text-[10px] font-extrabold text-white px-2 py-0.5 rounded-lg flex items-center gap-1 cursor-pointer group">
-                    <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0 border-cyan-300">
-                        <i data-lucide="crosshair" class="w-2 h-2 text-cyan-300"></i>
-                    </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="jumpToToday()" title="กดตรงนี้เพื่อเลื่อนตารางไปยังคอลัมน์วันปัจจุบัน" class="btn-glass today-jump-btn text-[10px] font-bold text-white px-2.5 py-1 rounded-lg flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="crosshair" class="w-3 h-3 text-sky-300"></i>
                     <span id="today-text-display">กำลังโหลด...</span>
                     <span class="today-cta-badge">
-                        <span>กดไปวันนี้</span>
-                        <i data-lucide="mouse-pointer-click" class="w-2 h-2"></i>
+                        <span>ไปวันนี้</span>
+                        <i data-lucide="mouse-pointer-click" class="w-2.5 h-2.5"></i>
                     </span>
                 </button>
-                <button type="button" onclick="openShiftSettingsModal()" id="header-settings-btn" class="btn-anime-4d nav-btn-theme-active flex items-center gap-1 px-2 py-0.5 text-white rounded-lg text-[10px] font-bold">
-                    <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0">
-                        <i data-lucide="sliders" class="w-2 h-2 text-white"></i>
-                    </span>
+                <button type="button" onclick="openShiftSettingsModal()" id="header-settings-btn" class="btn-glass nav-btn-active flex items-center gap-1.5 px-2.5 py-1 text-white rounded-lg text-[10px] font-bold">
+                    <i data-lucide="sliders" class="w-3 h-3 text-sky-200"></i>
                     <span>จัดการกะและสีกะ</span>
                 </button>
             </div>
         </header>
 
-        <div id="main-scroll-viewport" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-1 md:p-1.5 flex flex-col space-y-1 z-10">
+        <div id="main-scroll-viewport" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-1.5 md:p-2 flex flex-col space-y-1.5 z-10">
 
             <!-- TAB 1: MONTHLY ROSTER -->
-            <section id="tab-roster" class="space-y-1 flex-1 min-h-0 flex flex-col">
-                <!-- Compact Filter & Action Toolbar -->
-                <div class="anime-4d-panel px-2 py-1 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0">
-                    <div class="flex flex-wrap items-center gap-1">
-                        <div class="flex items-center gap-1 bg-slate-950/85 px-1.5 py-0.5 rounded-lg border border-pink-400/25">
-                            <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0">
-                                <i data-lucide="calendar" class="w-2 h-2 text-pink-300"></i>
-                            </span>
-                            <label for="roster-month" class="text-[10px] font-bold text-slate-300">เดือน:</label>
-                            <select id="roster-month" onchange="updateRosterView()" class="bg-transparent text-[10px] font-extrabold text-white focus:outline-none cursor-pointer">
+            <section id="tab-roster" class="space-y-1.5 flex-1 min-h-0 flex flex-col">
+                <!-- Filter & Action Toolbar -->
+                <div class="glass-panel px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <div class="flex items-center gap-1.5 bg-white/[0.04] backdrop-blur-md px-2 py-1 rounded-lg border border-white/12">
+                            <i data-lucide="calendar" class="w-3 h-3 text-sky-300"></i>
+                            <label for="roster-month" class="text-[10px] font-semibold text-slate-400">เดือน:</label>
+                            <select id="roster-month" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-bold text-white focus:outline-none cursor-pointer">
                                 <option value="0" class="bg-slate-900">มกราคม</option>
                                 <option value="1" class="bg-slate-900">กุมภาพันธ์</option>
                                 <option value="2" class="bg-slate-900">มีนาคม</option>
@@ -725,56 +559,52 @@
                                 <option value="11" class="bg-slate-900">ธันวาคม</option>
                             </select>
                         </div>
-                        
-                        <div class="flex items-center gap-1 bg-slate-950/85 px-1.5 py-0.5 rounded-lg border border-pink-400/25">
-                            <label for="roster-year" class="text-[10px] font-bold text-slate-300">ปี:</label>
-                            <select id="roster-year" onchange="updateRosterView()" class="bg-transparent text-[10px] font-extrabold text-white focus:outline-none cursor-pointer"></select>
+
+                        <div class="flex items-center gap-1.5 bg-white/[0.04] backdrop-blur-md px-2 py-1 rounded-lg border border-white/12">
+                            <label for="roster-year" class="text-[10px] font-semibold text-slate-400">ปี:</label>
+                            <select id="roster-year" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-bold text-white focus:outline-none cursor-pointer"></select>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="resetMonthSchedule()" class="btn-anime-4d flex items-center gap-1 px-2 py-0.5 bg-rose-950/75 text-rose-300 text-[10px] font-bold rounded-lg border-rose-400/45">
-                            <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0 border-rose-400/60">
-                                <i data-lucide="rotate-ccw" class="w-2 h-2 text-rose-300"></i>
-                            </span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="resetMonthSchedule()" class="btn-glass flex items-center gap-1.5 px-2.5 py-1 bg-rose-500/12 text-rose-200 text-[10px] font-bold rounded-lg border-rose-300/35 hover:bg-rose-500/22">
+                            <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
                             <span>ล้างกะเดือนนี้</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Compact Shift & Role Legend Bar -->
-                <div id="shift-legend-box" class="anime-4d-panel px-2 py-1 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0 border border-pink-400/35 relative overflow-hidden">
+                <!-- Shift & Role Legend Bar -->
+                <div id="shift-legend-box" class="glass-panel px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0 relative overflow-hidden">
                     <canvas id="legend-anime-canvas"></canvas>
 
-                    <div class="flex flex-wrap items-center gap-1 relative z-10">
-                        <span class="text-[9px] font-extrabold text-pink-200 uppercase tracking-wider flex items-center gap-1 bg-slate-950/85 px-1.5 py-0.5 rounded-lg border border-pink-400/35">
-                            <span class="hud-icon-frame w-3.5 h-3.5 rounded-sm shrink-0">
-                                <i data-lucide="clock" class="w-2 h-2 text-pink-300"></i>
-                            </span>
+                    <div class="flex flex-wrap items-center gap-1.5 relative z-10">
+                        <span class="text-[9px] font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1 bg-white/[0.05] backdrop-blur-md px-2 py-0.5 rounded-full border border-white/15">
+                            <i data-lucide="clock" class="w-2.5 h-2.5 text-sky-300"></i>
                             กะ:
                         </span>
                         <div id="roster-legend" class="flex flex-wrap gap-1"></div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1 text-[8.5px] font-extrabold border-l border-pink-400/25 pl-2 relative z-10 bg-slate-950/85 px-2 py-0.5 rounded-lg border border-white/10">
-                        <span class="text-cyan-300">ตำแหน่ง:</span>
-                        <span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/45">ต้อนรับ</span>
-                        <span class="px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200 border border-sky-400/45">ตลาด/เสมียน</span>
-                        <span class="px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200 border border-purple-400/45">เบลบอย</span>
-                        <span class="px-1.5 py-0.5 rounded bg-pink-500/25 text-pink-200 border border-pink-400/45">แม่บ้าน</span>
-                        <span class="px-1.5 py-0.5 rounded bg-blue-600/35 text-blue-200 border border-blue-400/45">รปภ.</span>
-                        <span class="px-1.5 py-0.5 rounded bg-amber-900/50 text-amber-200 border border-amber-500/55">ช่าง</span>
+                    <div class="flex flex-wrap items-center gap-1 text-[8.5px] font-bold relative z-10 bg-white/[0.04] backdrop-blur-md px-2 py-0.5 rounded-full border border-white/12">
+                        <span class="text-sky-300 mr-0.5">ตำแหน่ง:</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-300/30">ต้อนรับ</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-200 border border-sky-300/30">ตลาด/เสมียน</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-purple-500/15 text-purple-200 border border-purple-300/30">เบลบอย</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-pink-500/15 text-pink-200 border border-pink-300/30">แม่บ้าน</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-200 border border-blue-300/30">รปภ.</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-amber-900/35 text-amber-200 border border-amber-400/35">ช่าง</span>
                     </div>
                 </div>
 
                 <!-- Roster Matrix Table -->
-                <div class="roster-shell-panel rounded-xl flex-1 min-h-[340px] flex flex-col overflow-hidden shadow-4d-anime-lg">
+                <div class="glass-shell-panel rounded-xl flex-1 min-h-[340px] flex flex-col overflow-hidden">
                     <div id="roster-stage-wrap">
                         <canvas id="roster-bg-canvas"></canvas>
                         <div id="roster-table-container" class="flex-1 h-full relative rounded-xl">
                             <table id="roster-table" class="w-full text-left">
-                                <thead id="roster-thead" class="bg-slate-950 text-slate-200 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b-2 border-pink-400/40"></thead>
-                                <tbody id="roster-tbody" class="divide-y divide-slate-700/75 text-xs"></tbody>
+                                <thead id="roster-thead" class="bg-slate-950/90 text-slate-200 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-white/15"></thead>
+                                <tbody id="roster-tbody" class="divide-y divide-white/[0.07] text-xs"></tbody>
                             </table>
                         </div>
                     </div>
@@ -783,17 +613,15 @@
 
             <!-- TAB 2: DAILY OVERVIEW -->
             <section id="tab-daily" class="space-y-2.5 hidden">
-                <div class="anime-4d-panel p-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2.5">
+                <div class="glass-panel p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                            <i data-lucide="calendar-search" class="w-3.5 h-3.5 text-pink-300"></i>
+                        <span class="glass-icon-box w-7 h-7 rounded-lg shrink-0">
+                            <i data-lucide="calendar-search" class="w-3.5 h-3.5 text-sky-300"></i>
                         </span>
-                        <label for="daily-date-picker" class="text-xs font-extrabold text-pink-200">เลือกวันที่:</label>
-                        <input type="date" id="daily-date-picker" onchange="renderDailyOverview()" class="bg-slate-950/85 border border-pink-400/30 rounded-xl px-3 py-1 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-pink-400 shadow-inner">
-                        <button type="button" onclick="setDailyPickerToToday()" class="btn-anime-4d px-3 py-1 text-pink-200 text-xs font-bold rounded-xl border-pink-400/45 flex items-center gap-1.5">
-                            <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                                <i data-lucide="crosshair" class="w-2.5 h-2.5 text-cyan-300"></i>
-                            </span>
+                        <label for="daily-date-picker" class="text-xs font-bold text-slate-200">เลือกวันที่:</label>
+                        <input type="date" id="daily-date-picker" onchange="renderDailyOverview()" class="bg-white/[0.05] border border-white/15 rounded-xl px-3 py-1 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-400/60">
+                        <button type="button" onclick="setDailyPickerToToday()" class="btn-glass px-3 py-1 text-sky-200 text-xs font-bold rounded-xl flex items-center gap-1.5">
+                            <i data-lucide="crosshair" class="w-3 h-3 text-sky-300"></i>
                             <span>วันนี้</span>
                         </button>
                     </div>
@@ -806,59 +634,55 @@
             <!-- TAB 3: EMPLOYEE MANAGEMENT -->
             <section id="tab-employees" class="space-y-2.5 hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-                    <div class="anime-4d-panel p-4 rounded-2xl h-fit space-y-2.5 border border-pink-400/25 shadow-4d-anime-md">
-                        <div class="flex items-center gap-2.5 border-b border-pink-400/20 pb-2.5">
-                            <div class="hud-icon-frame w-9 h-9 rounded-xl shadow-glow-anime shrink-0">
-                                <i data-lucide="user-plus" class="w-4 h-4 text-pink-300"></i>
+                    <div class="glass-panel p-4 rounded-2xl h-fit space-y-3">
+                        <div class="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
+                            <div class="glass-icon-box w-9 h-9 rounded-xl shrink-0">
+                                <i data-lucide="user-plus" class="w-4 h-4 text-sky-300"></i>
                             </div>
                             <div class="min-w-0">
                                 <h3 class="font-extrabold text-white text-xs truncate">เพิ่มพนักงานใหม่</h3>
-                                <p class="text-[10px] text-pink-200/80 font-medium truncate">ลงทะเบียนพนักงานเข้าสู่ตารางปฏิบัติการ</p>
+                                <p class="text-[10px] text-slate-400 font-medium truncate">ลงทะเบียนพนักงานเข้าสู่ตารางปฏิบัติการ</p>
                             </div>
                         </div>
                         <form id="add-employee-form" onsubmit="handleAddEmployee(event)" class="space-y-2.5">
                             <div>
-                                <label for="emp-id" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">รหัสพนักงาน (ID)</label>
-                                <input type="text" id="emp-id" required placeholder="เช่น EMP001" class="w-full bg-slate-950/85 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
+                                <label for="emp-id" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1">รหัสพนักงาน (ID)</label>
+                                <input type="text" id="emp-id" required placeholder="เช่น EMP001" class="w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-sky-400/60 font-semibold">
                             </div>
                             <div>
-                                <label for="emp-name" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">ชื่อ - นามสกุล</label>
-                                <input type="text" id="emp-name" required placeholder="เช่น สมชาย ใจดี" class="w-full bg-slate-950/85 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
+                                <label for="emp-name" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1">ชื่อ - นามสกุล</label>
+                                <input type="text" id="emp-name" required placeholder="เช่น สมชาย ใจดี" class="w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-sky-400/60 font-semibold">
                             </div>
                             <div>
-                                <label for="emp-role" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">ตำแหน่ง / แผนก</label>
-                                <input type="text" id="emp-role" required placeholder="เช่น พนักงานต้อนรับ, ช่าง, แม่บ้าน, รปภ." class="w-full bg-slate-950/85 border border-pink-400/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold shadow-inner">
-                                <p class="text-[9.5px] text-pink-200 font-bold mt-1.5 flex items-center gap-1.5 bg-pink-950/45 border border-pink-400/30 p-1.5 rounded-lg">
-                                    <span class="hud-icon-frame w-4 h-4 rounded-sm shrink-0">
-                                        <i data-lucide="arrow-up-down" class="w-2.5 h-2.5 text-cyan-300"></i>
-                                    </span>
+                                <label for="emp-role" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1">ตำแหน่ง / แผนก</label>
+                                <input type="text" id="emp-role" required placeholder="เช่น พนักงานต้อนรับ, ช่าง, แม่บ้าน, รปภ." class="w-full bg-white/[0.04] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-sky-400/60 font-semibold">
+                                <p class="text-[9.5px] text-slate-300 font-medium mt-1.5 flex items-center gap-1.5 bg-white/[0.04] border border-white/10 p-1.5 rounded-lg">
+                                    <i data-lucide="arrow-up-down" class="w-3 h-3 text-sky-300 shrink-0"></i>
                                     <span>สามารถจัดลำดับขึ้นลงได้ตามต้องการในตารางพนักงาน</span>
                                 </p>
                             </div>
-                            <button type="submit" class="btn-anime-4d nav-btn-theme-active w-full mt-1 text-white font-extrabold py-2 rounded-xl text-xs tracking-wide flex items-center justify-center gap-2">
-                                <span class="hud-icon-frame w-5 h-5 rounded-md shrink-0">
-                                    <i data-lucide="check-circle-2" class="w-3 h-3 text-white"></i>
-                                </span>
+                            <button type="submit" class="btn-glass nav-btn-active w-full mt-1 text-white font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                                 <span>บันทึกพนักงาน</span>
                             </button>
                         </form>
                     </div>
 
-                    <div class="lg:col-span-2 anime-4d-panel rounded-2xl border border-pink-400/25 shadow-4d-anime-md overflow-hidden flex flex-col">
-                        <div class="p-2.5 border-b border-pink-400/20 flex items-center justify-between gap-2 bg-slate-950/60">
+                    <div class="lg:col-span-2 glass-panel rounded-2xl overflow-hidden flex flex-col">
+                        <div class="p-3 border-b border-white/10 flex items-center justify-between gap-2 bg-white/[0.02]">
                             <h3 class="font-extrabold text-white text-xs flex items-center gap-2">
-                                <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                                    <i data-lucide="users" class="w-3.5 h-3.5 text-cyan-300"></i>
+                                <span class="glass-icon-box w-6 h-6 rounded-lg shrink-0">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-sky-300"></i>
                                 </span>
                                 <span>รายชื่อพนักงานทั้งหมด (<span id="emp-count">0</span>)</span>
                             </h3>
-                            <span class="text-[9.5px] text-pink-200 font-extrabold bg-pink-950/60 border border-pink-400/35 px-2.5 py-0.5 rounded-full">
+                            <span class="text-[9.5px] text-sky-200 font-semibold bg-sky-500/12 border border-sky-400/30 px-2.5 py-0.5 rounded-full">
                                 จัดลำดับขึ้น/ลง ได้อิสระ
                             </span>
                         </div>
                         <div class="overflow-x-auto overflow-y-auto flex-1" style="max-height: calc(100vh - 180px); -webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
                             <table class="w-full text-left border-collapse">
-                                <thead class="bg-slate-950/90 text-slate-300 text-[10px] uppercase tracking-wider sticky top-0 border-b border-pink-400/20">
+                                <thead class="bg-slate-950/80 text-slate-300 text-[10px] uppercase tracking-wider sticky top-0 border-b border-white/10">
                                     <tr>
                                         <th class="p-2.5 w-16 text-center">ลำดับ</th>
                                         <th class="p-2.5">รหัสพนักงาน</th>
@@ -868,7 +692,7 @@
                                         <th class="p-2.5 text-center">จัดการ</th>
                                     </tr>
                                 </thead>
-                                <tbody id="employee-table-body" class="divide-y divide-slate-800/60 text-xs"></tbody>
+                                <tbody id="employee-table-body" class="divide-y divide-white/[0.07] text-xs"></tbody>
                             </table>
                         </div>
                     </div>
@@ -879,84 +703,78 @@
     </main>
 
     <!-- POPUP MODAL: SHIFT SETTINGS -->
-    <div id="shift-settings-modal" class="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center hidden p-4">
-        <div class="anime-4d-panel rounded-3xl max-w-2xl w-full p-5 shadow-4d-anime-lg border border-pink-400/35 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-pink-400/20 pb-3">
-                <div class="flex items-center gap-2.5 text-pink-300">
-                    <div class="hud-icon-frame w-8 h-8 rounded-xl shrink-0">
-                        <i data-lucide="sliders" class="w-4 h-4 text-pink-300"></i>
+    <div id="shift-settings-modal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 border border-white/15 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2.5 text-sky-300">
+                    <div class="glass-icon-box w-8 h-8 rounded-xl shrink-0">
+                        <i data-lucide="sliders" class="w-4 h-4 text-sky-300"></i>
                     </div>
                     <h3 class="text-sm font-extrabold text-white">จัดการเวลากะและสีแบดจ์</h3>
                 </div>
-                <button type="button" onclick="closeShiftSettingsModal()" class="btn-anime-4d p-1.5 text-slate-300 hover:text-white rounded-xl transition">
-                    <span class="hud-icon-frame w-6 h-6 rounded-lg">
-                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                    </span>
+                <button type="button" onclick="closeShiftSettingsModal()" class="btn-glass p-1.5 text-slate-300 hover:text-white rounded-xl transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-slate-950/80 p-3.5 rounded-2xl border border-pink-400/20 shadow-inner space-y-2.5">
+                <div class="bg-white/[0.03] p-3.5 rounded-2xl border border-white/10 space-y-2.5">
                     <h4 class="font-extrabold text-white text-xs flex items-center gap-2" id="shift-form-title">
-                        <span class="hud-icon-frame w-5 h-5 rounded-md shrink-0">
-                            <i data-lucide="plus-circle" class="w-3 h-3 text-cyan-300"></i>
-                        </span>
+                        <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-sky-300"></i>
                         <span>เพิ่มกะเวลาใหม่</span>
                     </h4>
                     <form id="add-shift-form" onsubmit="handleSaveShift(event)" class="space-y-2">
                         <input type="hidden" id="shift-edit-code" value="">
                         <div>
-                            <label for="shift-code" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-0.5">รหัสย่อกะ (Code)</label>
-                            <input type="text" id="shift-code" required placeholder="เช่น M, A, N" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-1.5 text-xs uppercase font-extrabold text-white focus:outline-none focus:ring-2 focus:ring-pink-400">
+                            <label for="shift-code" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">รหัสย่อกะ (Code)</label>
+                            <input type="text" id="shift-code" required placeholder="เช่น M, A, N" class="w-full bg-slate-900/75 border border-white/15 rounded-xl px-3 py-1.5 text-xs uppercase font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-400/60">
                         </div>
                         <div>
-                            <label for="shift-name" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-0.5">ชื่อกะ (Shift Name)</label>
-                            <input type="text" id="shift-name" required placeholder="เช่น กะเช้า" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-pink-400">
+                            <label for="shift-name" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">ชื่อกะ (Shift Name)</label>
+                            <input type="text" id="shift-name" required placeholder="เช่น กะเช้า" class="w-full bg-slate-900/75 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-sky-400/60">
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label for="shift-start" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-0.5">เวลาเริ่ม</label>
-                                <input type="time" id="shift-start" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-2 py-1 text-xs font-semibold text-white">
+                                <label for="shift-start" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">เวลาเริ่ม</label>
+                                <input type="time" id="shift-start" class="w-full bg-slate-900/75 border border-white/15 rounded-xl px-2 py-1 text-xs font-semibold text-white">
                             </div>
                             <div>
-                                <label for="shift-end" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-0.5">เวลาสิ้นสุด</label>
-                                <input type="time" id="shift-end" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-2 py-1 text-xs font-semibold text-white">
+                                <label for="shift-end" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">เวลาสิ้นสุด</label>
+                                <input type="time" id="shift-end" class="w-full bg-slate-900/75 border border-white/15 rounded-xl px-2 py-1 text-xs font-semibold text-white">
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label for="shift-bg-color" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-0.5">สีพื้นหลัง (Bg)</label>
-                                <input type="color" id="shift-bg-color" value="#dbeafe" class="w-full h-8 bg-slate-900 border border-slate-700 rounded-xl px-1 py-0.5 cursor-pointer">
+                                <label for="shift-bg-color" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">สีพื้นหลัง (Bg)</label>
+                                <input type="color" id="shift-bg-color" value="#dbeafe" class="w-full h-8 bg-slate-900 border border-white/15 rounded-xl px-1 py-0.5 cursor-pointer">
                             </div>
                             <div>
-                                <label for="shift-text-color" class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-0.5">สีตัวอักษร (Text)</label>
-                                <input type="color" id="shift-text-color" value="#1e40af" class="w-full h-8 bg-slate-900 border border-slate-700 rounded-xl px-1 py-0.5 cursor-pointer">
+                                <label for="shift-text-color" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-0.5">สีตัวอักษร (Text)</label>
+                                <input type="color" id="shift-text-color" value="#1e40af" class="w-full h-8 bg-slate-900 border border-white/15 rounded-xl px-1 py-0.5 cursor-pointer">
                             </div>
                         </div>
                         <div class="flex gap-2 pt-1">
-                            <button type="submit" id="shift-submit-btn" class="btn-anime-4d nav-btn-theme-active flex-1 text-white font-extrabold py-2 rounded-xl text-xs">
+                            <button type="submit" id="shift-submit-btn" class="btn-glass nav-btn-active flex-1 text-white font-bold py-2 rounded-xl text-xs">
                                 บันทึกกะ
                             </button>
-                            <button type="button" id="shift-cancel-btn" onclick="resetShiftForm()" class="btn-anime-4d hidden px-3.5 text-slate-300 font-bold py-2 rounded-xl text-xs border-slate-600">
+                            <button type="button" id="shift-cancel-btn" onclick="resetShiftForm()" class="btn-glass hidden px-3.5 text-slate-300 font-bold py-2 rounded-xl text-xs">
                                 ยกเลิก
                             </button>
                         </div>
                     </form>
                 </div>
 
-                <div class="bg-slate-950/80 rounded-2xl border border-pink-400/20 overflow-hidden flex flex-col shadow-inner">
-                    <div class="p-2.5 bg-slate-900/90 border-b border-slate-800 font-extrabold text-[10px] uppercase tracking-wider text-slate-300 flex justify-between items-center">
+                <div class="bg-white/[0.03] rounded-2xl border border-white/10 overflow-hidden flex flex-col">
+                    <div class="p-2.5 bg-white/[0.03] border-b border-white/10 font-bold text-[10px] uppercase tracking-wider text-slate-300 flex justify-between items-center">
                         <span>รายการกะ (<span id="shift-count">0</span>)</span>
                     </div>
                     <div class="overflow-y-auto flex-1 p-2 space-y-2 max-h-[260px]" id="shift-modal-list"></div>
                 </div>
             </div>
 
-            <div class="flex justify-end pt-2 border-t border-pink-400/20">
-                <button type="button" onclick="closeShiftSettingsModal()" class="btn-anime-4d nav-btn-theme-active px-5 py-2 text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-                    <span class="hud-icon-frame w-4 h-4 rounded-md shrink-0">
-                        <i data-lucide="check" class="w-2.5 h-2.5 text-white"></i>
-                    </span>
+            <div class="flex justify-end pt-2 border-t border-white/10">
+                <button type="button" onclick="closeShiftSettingsModal()" class="btn-glass nav-btn-active px-5 py-2 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
                     <span>เสร็จสิ้น</span>
                 </button>
             </div>
@@ -964,17 +782,17 @@
     </div>
 
     <!-- General App Alert / Confirmation Modal -->
-    <div id="app-modal" class="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center hidden p-4">
-        <div class="anime-4d-panel rounded-3xl max-w-xs w-full p-5 shadow-4d-anime-lg border border-pink-400/35 space-y-3.5">
+    <div id="app-modal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+        <div class="glass-panel rounded-3xl max-w-xs w-full p-5 border border-white/15 space-y-3.5">
             <div class="flex items-center gap-2">
-                <span class="hud-icon-frame w-6 h-6 rounded-lg shrink-0">
-                    <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-pink-300"></i>
+                <span class="glass-icon-box w-7 h-7 rounded-lg shrink-0">
+                    <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-sky-300"></i>
                 </span>
-                <h3 id="modal-title" class="text-xs font-extrabold text-pink-300">แจ้งเตือน</h3>
+                <h3 id="modal-title" class="text-xs font-extrabold text-sky-300">แจ้งเตือน</h3>
             </div>
             <p id="modal-message" class="text-xs font-medium text-slate-200 leading-relaxed"></p>
             <div id="modal-actions" class="flex justify-end gap-2 pt-1">
-                <button type="button" onclick="closeModal()" class="btn-anime-4d nav-btn-theme-active px-4 py-2 text-white rounded-xl text-xs font-bold">ตกลง</button>
+                <button type="button" onclick="closeModal()" class="btn-glass nav-btn-active px-4 py-2 text-white rounded-xl text-xs font-bold">ตกลง</button>
             </div>
         </div>
     </div>
@@ -991,6 +809,52 @@
 
         function escapeJsSingleQuote(str) {
             return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function hexToRgb(hex) {
+            const clean = String(hex || '').replace('#', '').trim();
+            if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 148, g: 163, b: 184 };
+            return {
+                r: parseInt(clean.slice(0, 2), 16),
+                g: parseInt(clean.slice(2, 4), 16),
+                b: parseInt(clean.slice(4, 6), 16)
+            };
+        }
+
+        function getLuxuryShiftStyle(shiftObj) {
+            const bgHex = shiftObj?.bg || '#dbeafe';
+            const textHex = shiftObj?.text || '#1e40af';
+            const { r, g, b } = hexToRgb(bgHex);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            const isNeutralLight = luminance > 0.86 && Math.max(r, g, b) - Math.min(r, g, b) < 28;
+
+            const tintR = isNeutralLight ? 148 : r;
+            const tintG = isNeutralLight ? 163 : g;
+            const tintB = isNeutralLight ? 184 : b;
+
+            const fgRgb = hexToRgb(textHex);
+            const fgLum = (0.299 * fgRgb.r + 0.587 * fgRgb.g + 0.114 * fgRgb.b) / 255;
+            const color = fgLum < 0.42
+                ? `rgba(${Math.min(255, fgRgb.r + 135)}, ${Math.min(255, fgRgb.g + 135)}, ${Math.min(255, fgRgb.b + 135)}, 0.98)`
+                : textHex;
+
+            return {
+                styleAttr: [
+                    `background: linear-gradient(155deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.34) 0%, rgba(${tintR}, ${tintG}, ${tintB}, 0.14) 100%)`,
+                    `color: ${color}`,
+                    `--shift-border: rgba(${tintR}, ${tintG}, ${tintB}, 0.58)`,
+                    `--shift-glow: rgba(${tintR}, ${tintG}, ${tintB}, 0.38)`
+                ].join('; '),
+                headerStyleAttr: [
+                    `background: linear-gradient(135deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.34) 0%, rgba(15, 23, 42, 0.72) 100%)`,
+                    `color: ${color}`
+                ].join('; '),
+                badgeStyleAttr: [
+                    `background: rgba(${tintR}, ${tintG}, ${tintB}, 0.28)`,
+                    `color: ${color}`,
+                    `border-color: rgba(${tintR}, ${tintG}, ${tintB}, 0.55)`
+                ].join('; ')
+            };
         }
 
         // --- SMOOTH SCROLL STABILITY CONTROLLER ---
@@ -1065,13 +929,13 @@
             pressGlowBound = true;
 
             const clearPressed = () => {
-                document.querySelectorAll('.btn-anime-4d.is-pressed').forEach(el => {
+                document.querySelectorAll('.btn-glass.is-pressed').forEach(el => {
                     el.classList.remove('is-pressed');
                 });
             };
 
             document.addEventListener('pointerdown', (e) => {
-                const btn = e.target.closest('.btn-anime-4d');
+                const btn = e.target.closest('.btn-glass');
                 if (!btn) return;
                 clearPressed();
                 btn.classList.add('is-pressed');
@@ -1085,98 +949,53 @@
         function getRoleBadgeStyle(role) {
             const r = (role || '').toLowerCase();
             if (r.includes('ต้อนรับ') || r.includes('reception')) {
-                return { badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/40', textClass: 'text-amber-300' };
+                return { badgeClass: 'bg-amber-500/15 text-amber-200 border-amber-300/35', textClass: 'text-amber-300' };
             }
             if (r.includes('การตลาด') || r.includes('เสมียน') || r.includes('marketing') || r.includes('clerk') || r.includes('admin')) {
-                return { badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/40', textClass: 'text-sky-300' };
+                return { badgeClass: 'bg-sky-500/15 text-sky-200 border-sky-300/35', textClass: 'text-sky-300' };
             }
             if (r.includes('เบลบอย') || r.includes('bellboy') || r.includes('porter')) {
-                return { badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-400/40', textClass: 'text-purple-300' };
+                return { badgeClass: 'bg-purple-500/15 text-purple-200 border-purple-300/35', textClass: 'text-purple-300' };
             }
             if (r.includes('แม่บ้าน') || r.includes('housekeeping') || r.includes('maid')) {
-                return { badgeClass: 'bg-pink-500/20 text-pink-300 border-pink-400/40', textClass: 'text-pink-300' };
+                return { badgeClass: 'bg-pink-500/15 text-pink-200 border-pink-300/35', textClass: 'text-pink-300' };
             }
             if (r.includes('รปภ') || r.includes('รักษาความปลอดภัย') || r.includes('security')) {
-                return { badgeClass: 'bg-blue-600/30 text-blue-300 border-blue-400/40', textClass: 'text-blue-300' };
+                return { badgeClass: 'bg-blue-500/15 text-blue-200 border-blue-300/35', textClass: 'text-blue-300' };
             }
             if (r.includes('ช่าง') || r.includes('engineer') || r.includes('maintenance')) {
-                return { badgeClass: 'bg-amber-900/40 text-amber-200 border-amber-600/50', textClass: 'text-amber-300' };
+                return { badgeClass: 'bg-amber-900/35 text-amber-200 border-amber-400/35', textClass: 'text-amber-300' };
             }
-            return { badgeClass: 'bg-slate-800/80 text-slate-300 border-slate-600', textClass: 'text-pink-300' };
+            return { badgeClass: 'bg-white/[0.06] text-slate-300 border-white/15', textClass: 'text-sky-300' };
         }
 
-        // --- ANIME 4D CANVAS ENGINE ---
-        function createAnimeStarState() {
+        // --- SUBTLE GLASS PARTICLE CANVAS ---
+        function createGlassStarState() {
             return {
-                galaxyStars: Array.from({ length: 18 }, (_, i) => ({
+                galaxyStars: Array.from({ length: 14 }, (_, i) => ({
                     xRatio: Math.random(),
                     yRatio: Math.random(),
-                    r: 0.9 + Math.random() * 1.6,
-                    twinkleSpeed: 0.0025 + Math.random() * 0.003,
+                    r: 0.7 + Math.random() * 1.2,
+                    twinkleSpeed: 0.002 + Math.random() * 0.0025,
                     phase: Math.random() * Math.PI * 2,
-                    isCross: i % 6 === 0,
-                    color: i % 3 === 0 ? '#f472b6' : (i % 2 === 0 ? '#22d3ee' : '#fde047')
-                })),
-                shootingStars: Array.from({ length: 2 }, (_, i) => ({
-                    xRatio: Math.random(),
-                    yRatio: Math.random() * 0.7,
-                    len: 38 + Math.random() * 24,
-                    speedX: 0.0022 + Math.random() * 0.0012,
-                    speedY: 0.0008 + Math.random() * 0.0006,
-                    phase: i * 1.7
+                    color: i % 2 === 0 ? '#7dd3fc' : '#a5b4fc'
                 }))
             };
         }
 
-        function renderAnimeStarsFrame(ctx, w, h, state, time, opacityScale = 1) {
+        function renderGlassStarsFrame(ctx, w, h, state, time, opacityScale = 0.7) {
             ctx.clearRect(0, 0, w, h);
             if (w <= 1 || h <= 1) return;
 
             state.galaxyStars.forEach(st => {
                 const sx = st.xRatio * w;
                 const sy = st.yRatio * h;
-                const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * st.twinkleSpeed + st.phase));
-
-                ctx.globalAlpha = pulse * 0.75 * opacityScale;
+                const pulse = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * st.twinkleSpeed + st.phase));
+                ctx.globalAlpha = pulse * opacityScale;
                 ctx.fillStyle = st.color;
-                if (st.isCross) {
-                    const sLen = st.r * 2.2;
-                    ctx.strokeStyle = st.color;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(sx - sLen, sy);
-                    ctx.lineTo(sx + sLen, sy);
-                    ctx.moveTo(sx, sy - sLen);
-                    ctx.lineTo(sx, sy + sLen);
-                    ctx.stroke();
-                }
                 ctx.beginPath();
                 ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
                 ctx.fill();
-            });
-
-            state.shootingStars.forEach(ss => {
-                ss.xRatio += ss.speedX;
-                ss.yRatio += ss.speedY;
-                if (ss.xRatio > 1.12 || ss.yRatio > 1.12) {
-                    ss.xRatio = Math.random() * 0.85;
-                    ss.yRatio = -0.05;
-                }
-                const sx = ss.xRatio * w;
-                const sy = ss.yRatio * h;
-                const dx = -ss.len * 0.85;
-                const dy = -ss.len * 0.35;
-
-                ctx.globalAlpha = 0.65 * opacityScale;
-                const grad = ctx.createLinearGradient(sx + dx, sy + dy, sx, sy);
-                grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                grad.addColorStop(1, 'rgba(34, 211, 238, 0.8)');
-                ctx.strokeStyle = grad;
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(sx + dx, sy + dy);
-                ctx.lineTo(sx, sy);
-                ctx.stroke();
             });
             ctx.globalAlpha = 1;
         }
@@ -1197,28 +1016,27 @@
             if (bgCanvasLoopStarted) return;
             bgCanvasLoopStarted = true;
 
-            const stars = Array.from({ length: 18 }, () => ({
+            const stars = Array.from({ length: 16 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                radius: Math.random() * 1.5 + 0.45,
-                alpha: Math.random() * 0.55 + 0.2,
-                speedY: -(Math.random() * 0.16 + 0.05),
+                radius: Math.random() * 1.2 + 0.4,
+                alpha: Math.random() * 0.4 + 0.15,
+                speedY: -(Math.random() * 0.12 + 0.04),
                 phase: Math.random() * Math.PI * 2
             }));
 
             let lastFrameTime = 0;
             function animate(time = 0) {
-                if (time - lastFrameTime >= 55) {
+                if (time - lastFrameTime >= 65) {
                     lastFrameTime = time;
                     if (!isUserScrolling) {
                         ctx.clearRect(0, 0, width, height);
                         stars.forEach(s => {
                             s.y += s.speedY;
                             if (s.y < -5) { s.y = height + 5; s.x = Math.random() * width; }
-
-                            const twinkle = 0.45 + 0.55 * Math.sin(time * 0.0035 + s.phase);
+                            const twinkle = 0.4 + 0.6 * Math.sin(time * 0.003 + s.phase);
                             ctx.globalAlpha = s.alpha * twinkle;
-                            ctx.fillStyle = s.radius > 1.3 ? '#f472b6' : '#f8fafc';
+                            ctx.fillStyle = s.radius > 1.1 ? '#7dd3fc' : '#cbd5e1';
                             ctx.beginPath();
                             ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
                             ctx.fill();
@@ -1282,19 +1100,19 @@
 
             const legendCtx = legendCanvas ? legendCanvas.getContext('2d') : null;
             const rosterCtx = rosterCanvas ? rosterCanvas.getContext('2d') : null;
-            const legendState = createAnimeStarState();
-            const rosterState = createAnimeStarState();
+            const legendState = createGlassStarState();
+            const rosterState = createGlassStarState();
 
             let lastLegendFrame = 0;
             function animate(time = 0) {
-                if (time - lastLegendFrame >= 55) {
+                if (time - lastLegendFrame >= 65) {
                     lastLegendFrame = time;
                     if (!isUserScrolling) {
                         if (legendCtx && legendCanvas) {
-                            renderAnimeStarsFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 1);
+                            renderGlassStarsFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 0.7);
                         }
                         if (rosterCtx && rosterCanvas) {
-                            renderAnimeStarsFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.55);
+                            renderGlassStarsFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.45);
                         }
                     }
                 }
@@ -1340,11 +1158,11 @@
             if (!badge || !dot || !label) return;
 
             if (state === 'online') {
-                badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-glow-emerald shrink-0';
+                badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0';
                 dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
                 label.innerText = 'ซิงค์ออนไลน์';
             } else {
-                badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 shrink-0';
+                badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 shrink-0';
                 dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
                 label.innerText = 'โหมดออฟไลน์เสถียร';
             }
@@ -1515,12 +1333,12 @@
             const actions = document.getElementById('modal-actions');
             if (onConfirm) {
                 actions.innerHTML = `
-                    <button type="button" onclick="closeModal()" class="btn-anime-4d px-4 py-2 text-slate-300 rounded-xl text-xs font-bold border-slate-600">ยกเลิก</button>
-                    <button type="button" id="modal-confirm-btn" class="btn-anime-4d px-4 py-2 bg-rose-600/85 text-white rounded-xl text-xs font-bold shadow-glow-rose border-rose-400/50">ยืนยัน</button>
+                    <button type="button" onclick="closeModal()" class="btn-glass px-4 py-2 text-slate-300 rounded-xl text-xs font-bold">ยกเลิก</button>
+                    <button type="button" id="modal-confirm-btn" class="btn-glass px-4 py-2 bg-rose-500/25 text-rose-200 rounded-xl text-xs font-bold border-rose-400/40">ยืนยัน</button>
                 `;
                 document.getElementById('modal-confirm-btn').onclick = () => { onConfirm(); closeModal(); };
             } else {
-                actions.innerHTML = `<button type="button" onclick="closeModal()" class="btn-anime-4d nav-btn-theme-active px-5 py-2 text-white rounded-xl text-xs font-bold">ตกลง</button>`;
+                actions.innerHTML = `<button type="button" onclick="closeModal()" class="btn-glass nav-btn-active px-5 py-2 text-white rounded-xl text-xs font-bold">ตกลง</button>`;
             }
             document.getElementById('app-modal').classList.remove('hidden');
             if (window.lucide) lucide.createIcons();
@@ -1534,38 +1352,33 @@
             ['roster', 'daily', 'employees'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
                 const navBtn = document.getElementById(`nav-${t}`);
-                const iconColor = t === 'employees' ? 'text-cyan-300' : 'text-pink-300';
-                const chevronColor = t === 'employees' ? 'text-cyan-200' : 'text-pink-200';
+                const iconColor = t === 'employees' ? 'text-cyan-300' : (t === 'daily' ? 'text-indigo-300' : 'text-sky-300');
                 const iconName = t === 'roster' ? 'calendar-days' : (t === 'daily' ? 'layout-grid' : 'users');
                 const labelText = t === 'roster' ? 'ตารางรายเดือน' : (t === 'daily' ? 'สรุปรายวัน' : 'จัดการพนักงาน');
-                navBtn.className = "btn-anime-4d w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white border-pink-400/30";
+                navBtn.className = "btn-glass w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white";
                 navBtn.innerHTML = `
-                    <div class="flex items-center gap-1.5 md:gap-2 min-w-0">
-                        <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="glass-icon-box w-5 h-5 rounded-lg shrink-0">
                             <i data-lucide="${iconName}" class="w-3 h-3 ${iconColor}"></i>
                         </span>
                         <span class="truncate">${labelText}</span>
                     </div>
-                    <span class="hidden md:inline-flex hud-icon-frame w-4 h-4 rounded-md shrink-0 opacity-75">
-                        <i data-lucide="chevron-right" class="w-2.5 h-2.5 ${chevronColor}"></i>
-                    </span>
+                    <i data-lucide="chevron-right" class="hidden md:block w-3.5 h-3.5 text-slate-500 shrink-0"></i>
                 `;
             });
             document.getElementById(`tab-${tabId}`).classList.remove('hidden');
             const activeBtn = document.getElementById(`nav-${tabId}`);
             const activeIcon = tabId === 'roster' ? 'calendar-days' : (tabId === 'daily' ? 'layout-grid' : 'users');
             const activeLabel = tabId === 'roster' ? 'ตารางรายเดือน' : (tabId === 'daily' ? 'สรุปรายวัน' : 'จัดการพนักงาน');
-            activeBtn.className = "btn-anime-4d nav-btn-theme-active w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] md:text-[11.5px] font-bold transition-all";
+            activeBtn.className = "btn-glass nav-btn-active w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[11px] md:text-[11.5px] font-bold transition-all";
             activeBtn.innerHTML = `
-                <div class="flex items-center gap-1.5 md:gap-2 min-w-0">
-                    <span class="hud-icon-frame w-5 h-5 rounded-lg shrink-0">
-                        <i data-lucide="${activeIcon}" class="w-3 h-3 text-white"></i>
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="glass-icon-box w-5 h-5 rounded-lg shrink-0">
+                        <i data-lucide="${activeIcon}" class="w-3 h-3 text-sky-200"></i>
                     </span>
                     <span class="truncate">${activeLabel}</span>
                 </div>
-                <span class="hidden md:inline-flex hud-icon-frame w-4 h-4 rounded-md shrink-0 opacity-90">
-                    <i data-lucide="chevron-right" class="w-2.5 h-2.5 text-white"></i>
-                </span>
+                <i data-lucide="chevron-right" class="hidden md:block w-3.5 h-3.5 text-sky-200/80 shrink-0"></i>
             `;
 
             const titles = { roster: 'ตารางงานรายเดือน', daily: 'สรุปรายวัน', employees: 'จัดการพนักงาน' };
@@ -1602,7 +1415,7 @@
             document.getElementById('roster-year').value = String(now.getFullYear());
             switchTab('roster');
             updateRosterView();
-            
+
             requestAnimationFrame(() => {
                 setTimeout(() => scrollToTodayColumn(true), 50);
             });
@@ -1611,8 +1424,8 @@
         function scrollToTodayColumn(smooth = true) {
             const todayCol = document.getElementById('today-col-header');
             const container = document.getElementById('roster-table-container');
-            const stickyCol = container ? container.querySelector('thead th.emp-dark-col') : null;
-            
+            const stickyCol = container ? container.querySelector('thead th.emp-glass-col') : null;
+
             if (todayCol && container) {
                 const stickyWidth = stickyCol ? stickyCol.offsetWidth : 210;
                 const targetLeft = Math.max(0, todayCol.offsetLeft - stickyWidth);
@@ -1676,29 +1489,30 @@
 
                 legendEl.innerHTML = shifts.map(s => {
                     const timeText = s.start && s.start !== '-' ? `${escapeHtml(s.start)}-${escapeHtml(s.end)}` : 'หยุด';
+                    const lux = getLuxuryShiftStyle(s);
                     return `
-                        <span class="shift-legend-pill-3d text-[9px] cursor-pointer" style="background-color: ${escapeHtml(s.bg || '#f1f5f9')}; color: ${escapeHtml(s.text || '#0f172a')};">
-                            <span class="shift-3d-text text-[10px]">${escapeHtml(s.code)}</span>
-                            <span class="font-extrabold">· ${escapeHtml(s.name)} (${timeText})</span>
+                        <span class="shift-legend-pill text-[9px] cursor-pointer" style="${escapeHtml(lux.styleAttr)}">
+                            <span class="shift-label-text text-[10px]">${escapeHtml(s.code)}</span>
+                            <span class="font-bold opacity-95">· ${escapeHtml(s.name)} (${timeText})</span>
                         </span>
                     `;
                 }).join('');
 
-                let headHTML = `<tr><th class="py-1.5 px-2.5 emp-dark-col min-w-[210px] text-[11px] font-extrabold border-r border-pink-400/35 text-pink-200">รหัสและรายชื่อพนักงาน</th>`;
+                let headHTML = `<tr><th class="py-1.5 px-2.5 emp-glass-col min-w-[210px] text-[11px] font-bold border-r border-white/10 text-sky-200">รหัสและรายชื่อพนักงาน</th>`;
                 for (let d = 1; d <= daysInMonth; d++) {
                     const dateObj = new Date(year, month, d);
                     const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
                     const isToday = isCurrentMonthYear && (d === todayDate);
-                    let bgClass = isWeekend ? 'bg-rose-950/90 text-rose-200 font-semibold' : 'bg-slate-950 text-slate-200';
+                    let bgClass = isWeekend ? 'bg-rose-950/60 text-rose-200 font-semibold' : 'bg-slate-950/85 text-slate-200';
                     if (isToday) bgClass = 'today-laser-column text-white font-extrabold';
 
-                    headHTML += `<th ${isToday ? 'id="today-col-header"' : ''} class="py-1 px-0 text-center border-r border-slate-700/80 w-[44px] min-w-[44px] max-w-[44px] ${bgClass}">
-                        <div class="text-[8.5px] ${isToday ? 'text-pink-100 font-extrabold' : 'text-slate-400'} leading-none mb-0.5">${dayShortNamesTH[dateObj.getDay()]}</div>
+                    headHTML += `<th ${isToday ? 'id="today-col-header"' : ''} class="py-1 px-0 text-center border-r border-white/[0.07] w-[44px] min-w-[44px] max-w-[44px] ${bgClass}">
+                        <div class="text-[8.5px] ${isToday ? 'text-sky-200 font-bold' : 'text-slate-400'} leading-none mb-0.5">${dayShortNamesTH[dateObj.getDay()]}</div>
                         <div class="font-extrabold text-[11px] leading-none">${d}</div>
-                        ${isToday ? `<div class="text-[7px] leading-none mt-0.5 text-pink-200 font-extrabold">วันนี้</div>` : ''}
+                        ${isToday ? `<div class="text-[7px] leading-none mt-0.5 text-sky-300 font-extrabold">วันนี้</div>` : ''}
                     </th>`;
                 }
-                headHTML += `<th class="py-1.5 px-2 text-center min-w-[62px] text-[11px] font-extrabold bg-slate-950 text-cyan-200 border-l border-pink-400/25">รวมวัน</th></tr>`;
+                headHTML += `<th class="py-1.5 px-2 text-center min-w-[62px] text-[11px] font-bold bg-slate-950/90 text-sky-200 border-l border-white/10">รวมวัน</th></tr>`;
                 thead.innerHTML = headHTML;
 
                 if (!employees || employees.length === 0) {
@@ -1718,18 +1532,18 @@
                     const safeName = escapeHtml(emp.name);
                     const safeRole = escapeHtml(emp.role);
 
-                    let rowHTML = `<td class="py-1 px-2.5 emp-dark-col border-r border-slate-700/85">
+                    let rowHTML = `<td class="py-1 px-2.5 emp-glass-col border-r border-white/10">
                         <div class="flex items-center justify-between gap-1">
                             <div class="flex items-center gap-1.5 overflow-hidden">
-                                <span class="hud-icon-frame px-1.5 py-0.5 rounded-md text-[9px] font-extrabold shrink-0 ${roleStyle.badgeClass}">[${safeId}]</span>
+                                <span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold border shrink-0 ${roleStyle.badgeClass}">[${safeId}]</span>
                                 <div class="overflow-hidden leading-tight">
                                     <div class="text-white text-xs font-bold truncate max-w-[116px]" title="${safeName}">${safeName}</div>
-                                    <div class="text-[9px] font-semibold truncate max-w-[116px] ${roleStyle.textClass}" title="${safeRole}">${safeRole}</div>
+                                    <div class="text-[9px] font-medium truncate max-w-[116px] ${roleStyle.textClass}" title="${safeRole}">${safeRole}</div>
                                 </div>
                             </div>
                             <div class="flex flex-col shrink-0 gap-0.5">
-                                <button type="button" onclick="moveEmployee(${index}, -1)" ${index === 0 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="hud-icon-frame text-[8px] text-pink-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนขึ้น">▲</button>
-                                <button type="button" onclick="moveEmployee(${index}, 1)" ${index === employees.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="hud-icon-frame text-[8px] text-cyan-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนลง">▼</button>
+                                <button type="button" onclick="moveEmployee(${index}, -1)" ${index === 0 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="btn-glass text-[8px] text-slate-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนขึ้น">▲</button>
+                                <button type="button" onclick="moveEmployee(${index}, 1)" ${index === employees.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed"' : ''} class="btn-glass text-[8px] text-slate-200 px-1 py-0.5 rounded transition cursor-pointer" title="เลื่อนลง">▼</button>
                             </div>
                         </div>
                     </td>`;
@@ -1741,11 +1555,12 @@
                         if (effectiveCode !== 'OFF') workDaysCount++;
                         const isToday = isCurrentMonthYear && (d === todayDate);
                         const opts = buildShiftOptionsHTML(effectiveCode);
+                        const lux = getLuxuryShiftStyle(shiftObj);
 
-                        rowHTML += `<td class="p-0.5 text-center border-r border-slate-700/75 h-[42px] ${isToday ? 'today-laser-column' : ''}">
+                        rowHTML += `<td class="p-0.5 text-center border-r border-white/[0.06] h-[42px] ${isToday ? 'today-laser-column' : ''}">
                             <div class="shift-cell-wrap relative w-full h-[34px] flex items-center justify-center">
-                                <div class="shift-cell-4d" style="background-color: ${escapeHtml(shiftObj.bg || '#f1f5f9')}; color: ${escapeHtml(shiftObj.text || '#0f172a')};">
-                                    <span class="shift-3d-text text-[11px]" data-shift-code-label>${escapeHtml(effectiveCode)}</span>
+                                <div class="shift-cell-glass" style="${escapeHtml(lux.styleAttr)}">
+                                    <span class="shift-label-text text-[11px]" data-shift-code-label>${escapeHtml(effectiveCode)}</span>
                                 </div>
                                 <select aria-label="เลือกกะวันที่ ${d}" onchange="handleShiftChange('${jsId}', ${year}, ${month}, ${d}, this)" class="shift-select-overlay">
                                     ${opts}
@@ -1753,7 +1568,7 @@
                             </div>
                         </td>`;
                     }
-                    rowHTML += `<td class="py-1 px-2 text-center font-extrabold text-cyan-200 bg-slate-950/90 border-l border-slate-700/80 text-xs">${workDaysCount} วัน</td>`;
+                    rowHTML += `<td class="py-1 px-2 text-center font-extrabold text-sky-200 bg-slate-950/75 border-l border-white/10 text-xs">${workDaysCount} วัน</td>`;
                     tr.innerHTML = rowHTML;
                     frag.appendChild(tr);
                 });
@@ -1777,12 +1592,12 @@
         function moveEmployee(index, direction) {
             const newIndex = index + direction;
             if (newIndex < 0 || newIndex >= employees.length) return;
-            
+
             const temp = employees[index];
             employees[index] = employees[newIndex];
             employees[newIndex] = temp;
-            
-            saveData(); 
+
+            saveData();
             updateRosterView();
             if (!document.getElementById('tab-employees').classList.contains('hidden')) {
                 renderEmployeeTable();
@@ -1793,13 +1608,13 @@
             const val = selectElement.value;
             scheduleData[`${year}_${month}_${empId}_${day}`] = val;
             const shiftObj = shifts.find(s => s.code === val) || shifts[0] || DEFAULT_SHIFTS[0];
+            const lux = getLuxuryShiftStyle(shiftObj);
 
             const wrap = selectElement.closest('.shift-cell-wrap');
             if (wrap) {
-                const badge = wrap.querySelector('.shift-cell-4d');
+                const badge = wrap.querySelector('.shift-cell-glass');
                 if (badge) {
-                    badge.style.backgroundColor = shiftObj.bg;
-                    badge.style.color = shiftObj.text;
+                    badge.setAttribute('style', lux.styleAttr);
                     const codeLabel = badge.querySelector('[data-shift-code-label]');
                     if (codeLabel) codeLabel.textContent = shiftObj.code;
                 }
@@ -1867,30 +1682,31 @@
                 if (shift.code !== 'OFF') totalAssigned += assignedEmps.length;
 
                 const timeRange = shift.start && shift.start !== '-' ? `${escapeHtml(shift.start)} - ${escapeHtml(shift.end)}` : 'วันหยุด';
+                const lux = getLuxuryShiftStyle(shift);
 
                 html += `
-                    <div class="anime-4d-panel rounded-2xl overflow-hidden flex flex-col transition-transform active:scale-[0.99] shadow-4d-anime-md border border-pink-400/25">
-                        <div class="p-3 border-b border-white/20 flex items-center justify-between shadow-sm" style="background-color: ${escapeHtml(shift.bg)}; color: ${escapeHtml(shift.text)};">
+                    <div class="glass-panel rounded-2xl overflow-hidden flex flex-col transition-transform active:scale-[0.99]">
+                        <div class="p-3 border-b border-white/15 flex items-center justify-between backdrop-blur-md" style="${escapeHtml(lux.headerStyleAttr)}">
                             <div class="font-bold flex items-center gap-2 text-xs">
-                                <span class="px-2.5 py-1 rounded-lg bg-white/95 shadow-4d-anime-sm shift-3d-text text-[11px]">${escapeHtml(shift.code)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full border shift-label-text text-[11px]" style="${escapeHtml(lux.badgeStyleAttr)}">${escapeHtml(shift.code)}</span>
                                 <span class="text-xs tracking-tight font-extrabold">${escapeHtml(shift.name)}</span>
                             </div>
-                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 shadow-4d-anime-sm">${assignedEmps.length} คน</span>
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-white/20 bg-white/10 text-white">${assignedEmps.length} คน</span>
                         </div>
-                        <div class="px-3 py-1.5 bg-slate-950/70 border-b border-slate-800/80 text-[10.5px] text-pink-200 font-bold">
+                        <div class="px-3 py-1.5 bg-black/30 border-b border-white/10 text-[10.5px] text-slate-300 font-semibold">
                             เวลาปฏิบัติงาน: ${timeRange}
                         </div>
                         <div class="p-3 flex-1 space-y-2" style="max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
-                            ${assignedEmps.length === 0 ? `<p class="text-xs text-slate-400 italic text-center py-6">ไม่มีพนักงานในกะนี้</p>` : ''}
+                            ${assignedEmps.length === 0 ? `<p class="text-xs text-slate-500 italic text-center py-6">ไม่มีพนักงานในกะนี้</p>` : ''}
                             ${assignedEmps.map(emp => {
                                 const roleStyle = getRoleBadgeStyle(emp.role);
                                 return `
-                                    <div class="flex items-center justify-between gap-2 p-2.5 bg-slate-950/75 rounded-xl border border-pink-400/15 shadow-4d-anime-sm">
+                                    <div class="flex items-center justify-between gap-2 p-2.5 bg-white/[0.03] rounded-xl border border-white/10">
                                         <div class="min-w-0">
-                                            <div class="text-[10.5px] font-extrabold ${roleStyle.textClass}">[${escapeHtml(emp.id)}]</div>
+                                            <div class="text-[10.5px] font-bold ${roleStyle.textClass}">[${escapeHtml(emp.id)}]</div>
                                             <div class="text-xs font-bold text-white truncate">${escapeHtml(emp.name)}</div>
                                         </div>
-                                        <span class="text-[9.5px] font-bold border px-2 py-0.5 rounded-lg shrink-0 ${roleStyle.badgeClass}">${escapeHtml(emp.role)}</span>
+                                        <span class="text-[9.5px] font-semibold border px-2 py-0.5 rounded-full shrink-0 ${roleStyle.badgeClass}">${escapeHtml(emp.role)}</span>
                                     </div>
                                 `;
                             }).join('')}
@@ -1899,7 +1715,7 @@
                 `;
             });
             document.getElementById('daily-shift-cards').innerHTML = html;
-            document.getElementById('daily-stats-summary').innerHTML = `<span class="bg-pink-950/75 text-pink-200 px-3.5 py-1.5 rounded-xl border border-pink-400/40 font-extrabold text-xs shadow-4d-anime-sm">ปฏิบัติงานรวม: ${totalAssigned} คน / ทั้งหมด ${employees.length} คน</span>`;
+            document.getElementById('daily-stats-summary').innerHTML = `<span class="bg-sky-500/15 text-sky-200 px-3.5 py-1.5 rounded-full border border-sky-400/30 font-bold text-xs">ปฏิบัติงานรวม: ${totalAssigned} คน / ทั้งหมด ${employees.length} คน</span>`;
             if (window.lucide) lucide.createIcons();
         }
 
@@ -1938,28 +1754,26 @@
                 const safeId = escapeHtml(emp.id);
                 const jsId = escapeJsSingleQuote(emp.id);
                 return `
-                    <tr class="hover:bg-pink-950/20 transition-colors">
-                        <td class="p-2.5 text-center font-bold text-cyan-300">${index + 1}</td>
-                        <td class="p-2.5 font-extrabold ${roleStyle.textClass}">[${safeId}]</td>
+                    <tr class="hover:bg-white/[0.04] transition-colors">
+                        <td class="p-2.5 text-center font-bold text-sky-300">${index + 1}</td>
+                        <td class="p-2.5 font-bold ${roleStyle.textClass}">[${safeId}]</td>
                         <td class="p-2.5 font-bold text-white">${escapeHtml(emp.name)}</td>
-                        <td class="p-2.5 font-semibold"><span class="px-2 py-0.5 rounded-lg border ${roleStyle.badgeClass}">${escapeHtml(emp.role)}</span></td>
+                        <td class="p-2.5 font-medium"><span class="px-2 py-0.5 rounded-full border ${roleStyle.badgeClass}">${escapeHtml(emp.role)}</span></td>
                         <td class="p-2.5 text-center">
                             <div class="inline-flex items-center justify-center gap-1.5">
-                                <button type="button" onclick="moveEmployee(${index}, -1)" ${index === 0 ? 'disabled class="opacity-30 cursor-not-allowed btn-anime-4d px-2 py-1 text-xs text-pink-200 rounded-lg font-bold"' : 'class="btn-anime-4d px-2 py-1 text-xs text-pink-200 rounded-lg font-bold inline-flex items-center gap-1"'} title="เลื่อนขึ้น">
-                                    <span class="hud-icon-frame w-4 h-4 rounded-sm"><i data-lucide="chevron-up" class="w-2.5 h-2.5 text-pink-300"></i></span>
+                                <button type="button" onclick="moveEmployee(${index}, -1)" ${index === 0 ? 'disabled class="opacity-30 cursor-not-allowed btn-glass px-2 py-1 text-xs text-slate-200 rounded-lg font-bold"' : 'class="btn-glass px-2 py-1 text-xs text-slate-200 rounded-lg font-bold inline-flex items-center gap-1"'} title="เลื่อนขึ้น">
+                                    <i data-lucide="chevron-up" class="w-3 h-3 text-sky-300"></i>
                                     <span>ขึ้น</span>
                                 </button>
-                                <button type="button" onclick="moveEmployee(${index}, 1)" ${index === employees.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed btn-anime-4d px-2 py-1 text-xs text-cyan-200 rounded-lg font-bold"' : 'class="btn-anime-4d px-2 py-1 text-xs text-cyan-200 rounded-lg font-bold inline-flex items-center gap-1"'} title="เลื่อนลง">
-                                    <span class="hud-icon-frame w-4 h-4 rounded-sm"><i data-lucide="chevron-down" class="w-2.5 h-2.5 text-cyan-300"></i></span>
+                                <button type="button" onclick="moveEmployee(${index}, 1)" ${index === employees.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed btn-glass px-2 py-1 text-xs text-slate-200 rounded-lg font-bold"' : 'class="btn-glass px-2 py-1 text-xs text-slate-200 rounded-lg font-bold inline-flex items-center gap-1"'} title="เลื่อนลง">
+                                    <i data-lucide="chevron-down" class="w-3 h-3 text-indigo-300"></i>
                                     <span>ลง</span>
                                 </button>
                             </div>
                         </td>
                         <td class="p-2.5 text-center">
-                            <button type="button" onclick="deleteEmployee('${jsId}')" class="btn-anime-4d p-1.5 text-rose-400 rounded-lg transition-all border-rose-400/40" title="ลบพนักงาน">
-                                <span class="hud-icon-frame w-6 h-6 rounded-md border-rose-400/60">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5 text-rose-400"></i>
-                                </span>
+                            <button type="button" onclick="deleteEmployee('${jsId}')" class="btn-glass p-1.5 text-rose-300 rounded-lg transition-all border-rose-400/30 hover:bg-rose-500/15" title="ลบพนักงาน">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             </button>
                         </td>
                     </tr>
@@ -2008,9 +1822,7 @@
             document.getElementById('shift-text-color').value = shift.text;
             document.getElementById('shift-edit-code').value = shift.code;
             document.getElementById('shift-form-title').innerHTML = `
-                <span class="hud-icon-frame w-5 h-5 rounded-md shrink-0">
-                    <i data-lucide="edit-3" class="w-3 h-3 text-pink-300"></i>
-                </span>
+                <i data-lucide="edit-3" class="w-3.5 h-3.5 text-sky-300"></i>
                 <span>แก้ไขกะเวลา</span>
             `;
             document.getElementById('shift-submit-btn').innerText = 'อัปเดตกะ';
@@ -2023,9 +1835,7 @@
             document.getElementById('shift-code').disabled = false;
             document.getElementById('shift-edit-code').value = '';
             document.getElementById('shift-form-title').innerHTML = `
-                <span class="hud-icon-frame w-5 h-5 rounded-md shrink-0">
-                    <i data-lucide="plus-circle" class="w-3 h-3 text-cyan-300"></i>
-                </span>
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-sky-300"></i>
                 <span>เพิ่มกะเวลาใหม่</span>
             `;
             document.getElementById('shift-submit-btn').innerText = 'บันทึกกะ';
@@ -2052,25 +1862,22 @@
                 const safeCode = escapeHtml(shift.code);
                 const jsCode = escapeJsSingleQuote(shift.code);
                 const timeText = shift.start && shift.start !== '-' ? `${escapeHtml(shift.start)} - ${escapeHtml(shift.end)}` : 'วันหยุด';
+                const lux = getLuxuryShiftStyle(shift);
                 return `
-                    <div class="flex items-center justify-between p-2.5 bg-slate-900/90 rounded-xl border border-slate-800 shadow-4d-anime-sm">
+                    <div class="flex items-center justify-between p-2.5 bg-white/[0.03] rounded-xl border border-white/10">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded-lg shadow-4d-anime-sm border border-white/40 shift-3d-text text-[11px]" style="background-color: ${escapeHtml(shift.bg)}; color: ${escapeHtml(shift.text)};">${safeCode}</span>
+                                <span class="px-2.5 py-0.5 rounded-full border shift-label-text text-[11px]" style="${escapeHtml(lux.badgeStyleAttr)}">${safeCode}</span>
                                 <span class="text-xs font-bold text-white">${escapeHtml(shift.name)}</span>
                             </div>
-                            <div class="text-[10px] text-slate-400 font-semibold mt-0.5">${timeText}</div>
+                            <div class="text-[10px] text-slate-400 font-medium mt-0.5">${timeText}</div>
                         </div>
                         <div class="flex items-center gap-1">
-                            <button type="button" onclick="editShift('${jsCode}')" class="btn-anime-4d p-1 text-pink-300 rounded-lg border-pink-400/40" title="แก้ไข">
-                                <span class="hud-icon-frame w-6 h-6 rounded-md">
-                                    <i data-lucide="edit-3" class="w-3 h-3 text-pink-300"></i>
-                                </span>
+                            <button type="button" onclick="editShift('${jsCode}')" class="btn-glass p-1.5 text-sky-300 rounded-lg" title="แก้ไข">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
                             </button>
-                            ${shift.code !== 'OFF' ? `<button type="button" onclick="deleteShift('${jsCode}')" class="btn-anime-4d p-1 text-rose-400 rounded-lg border-rose-400/40" title="ลบ">
-                                <span class="hud-icon-frame w-6 h-6 rounded-md border-rose-400/60">
-                                    <i data-lucide="trash-2" class="w-3 h-3 text-rose-400"></i>
-                                </span>
+                            ${shift.code !== 'OFF' ? `<button type="button" onclick="deleteShift('${jsCode}')" class="btn-glass p-1.5 text-rose-300 rounded-lg border-rose-400/30" title="ลบ">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             </button>` : ''}
                         </div>
                     </div>
@@ -2084,7 +1891,7 @@
             if (!splash || splash.dataset.dismissed) return;
             splash.dataset.dismissed = '1';
             splash.classList.add('fade-out');
-            setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 400);
+            setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 350);
         }
 
         let appBooted = false;
@@ -2103,15 +1910,15 @@
             initRealtimeSync();
             if (window.lucide) lucide.createIcons();
 
-            setTimeout(dismissSplashSafely, 550);
-            setTimeout(dismissSplashSafely, 1600);
+            setTimeout(dismissSplashSafely, 450);
+            setTimeout(dismissSplashSafely, 1400);
         }
 
         if (document.readyState === 'complete') {
             bootApp();
         } else {
             window.addEventListener('load', bootApp, { once: true });
-            setTimeout(bootApp, 1000);
+            setTimeout(bootApp, 900);
         }
     </script>
 </body>
