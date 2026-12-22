@@ -369,12 +369,15 @@
             scroll-behavior: smooth;
         }
 
+        /* แก้ไขตารางกะเวลาให้เลื่อนดูพนักงานที่เพิ่มเข้ามาได้ครบทุกแถวทั้งแนวตั้งและแนวนอน */
         #roster-table-container {
             position: relative;
             z-index: 4;
-            flex: 1 1 auto;
-            min-height: 340px;
+            flex: 1 1 0;
+            min-height: 360px;
+            max-height: calc(100dvh - 235px);
             overflow: auto;
+            padding-bottom: 12px;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x pan-y;
             overscroll-behavior: contain;
@@ -382,6 +385,12 @@
             box-shadow: inset 0 14px 28px -18px rgba(0, 0, 0, 0.9), inset 0 -22px 32px -20px rgba(139, 92, 246, 0.22);
             will-change: scroll-position;
             transform: translateZ(0);
+        }
+
+        @media (max-width: 767px) {
+            #roster-table-container {
+                max-height: calc(100dvh - 275px);
+            }
         }
 
         #roster-table-container.smooth-jump {
@@ -959,10 +968,8 @@
                                         </pattern>
                                     </defs>
 
-                                    <!-- Atmospheric horizon mist -->
                                     <rect x="0" y="0" width="720" height="76" fill="url(#skyHaze)" />
 
-                                    <!-- Far silhouette layer -->
                                     <g fill="url(#towerFar)">
                                         <rect x="18" y="42" width="32" height="32" />
                                         <rect x="92" y="32" width="38" height="42" />
@@ -973,8 +980,6 @@
                                         <rect x="646" y="40" width="42" height="34" />
                                     </g>
 
-                                    <!-- Mid-ground architectural towers with setbacks -->
-                                    <!-- Tower 1 (Left-mid) -->
                                     <g>
                                         <rect x="48" y="54" width="38" height="20" fill="#0b1120" stroke="#334155" stroke-width="0.6" />
                                         <rect x="53" y="26" width="28" height="48" fill="url(#towerGlassA)" stroke="#64748b" stroke-width="0.65" />
@@ -984,7 +989,6 @@
                                         <circle cx="67" cy="13.5" r="1.7" fill="#facc15" class="city-beacon-pulse" />
                                     </g>
 
-                                    <!-- Tower 2 (Stepped corporate block) -->
                                     <g>
                                         <rect x="126" y="52" width="48" height="22" fill="#0c1224" stroke="#475569" stroke-width="0.6" />
                                         <rect x="132" y="32" width="36" height="42" fill="url(#towerGlassB)" stroke="#7c3aed" stroke-opacity="0.5" stroke-width="0.7" />
@@ -992,7 +996,6 @@
                                         <rect x="132" y="32" width="36" height="42" fill="url(#curtainGrid)" />
                                     </g>
 
-                                    <!-- Tower 3 (Skybridge Twin Towers - Hero Center-Left) -->
                                     <g>
                                         <rect x="218" y="55" width="96" height="19" fill="#090d1b" stroke="#475569" stroke-width="0.65" />
                                         <rect x="224" y="17" width="32" height="57" fill="url(#towerGlassA)" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="0.75" />
@@ -1003,17 +1006,14 @@
                                         <rect x="268" y="11" width="36" height="63" fill="url(#curtainGrid)" />
                                         <polygon points="268,11 288,11 279,74 268,74" fill="url(#glassSheen)" />
 
-                                        <!-- Skybridge connecting both towers -->
                                         <rect x="255" y="40" width="14" height="6.5" rx="1" fill="#1e293b" stroke="#7dd3fc" stroke-width="0.7" />
                                         <line x1="256" y1="43.2" x2="268" y2="43.2" stroke="#fde68a" stroke-width="1.3" opacity="0.85" />
 
-                                        <!-- Spire & beacon -->
                                         <line x1="286" y1="2" x2="286" y2="11" stroke="#e2e8f0" stroke-width="1.2" />
                                         <line x1="282" y1="6.5" x2="290" y2="6.5" stroke="#94a3b8" stroke-width="0.8" />
                                         <circle cx="286" cy="2" r="2.1" fill="#38bdf8" class="city-beacon-pulse" />
                                     </g>
 
-                                    <!-- Tower 4 (Diagonal/Tapered Luxury Landmark - Center-Right) -->
                                     <g>
                                         <polygon points="354,74 362,16 402,16 410,74" fill="url(#towerGlassA)" stroke="#93c5fd" stroke-opacity="0.52" stroke-width="0.8" />
                                         <polygon points="362,16 382,16 374,74 354,74" fill="url(#glassSheen)" />
@@ -1023,7 +1023,6 @@
                                         <rect x="366" y="13" width="32" height="3.5" fill="#cbd5e1" opacity="0.75" />
                                     </g>
 
-                                    <!-- Tower 5 (Right Hero Tower) -->
                                     <g>
                                         <rect x="488" y="53" width="54" height="21" fill="#0b1020" stroke="#475569" stroke-width="0.6" />
                                         <rect x="494" y="19" width="42" height="55" fill="url(#towerGlassB)" stroke="#c084fc" stroke-opacity="0.52" stroke-width="0.75" />
@@ -1033,14 +1032,12 @@
                                         <circle cx="515" cy="7.5" r="1.8" fill="#f472b6" class="city-beacon-pulse" />
                                     </g>
 
-                                    <!-- Tower 6 (Far Right) -->
                                     <g>
                                         <rect x="592" y="29" width="34" height="45" fill="url(#towerGlassA)" stroke="#64748b" stroke-width="0.65" />
                                         <rect x="592" y="29" width="34" height="45" fill="url(#curtainGrid)" />
                                         <rect x="642" y="44" width="36" height="30" fill="url(#towerGlassB)" stroke="#475569" stroke-width="0.6" />
                                     </g>
 
-                                    <!-- Realistic illuminated office/hotel windows -->
                                     <g fill="#fde68a" class="city-window-blink" opacity="0.9">
                                         <rect x="57" y="34" width="4" height="2.2" rx="0.4" />
                                         <rect x="64" y="42" width="4" height="2.2" rx="0.4" />
@@ -1072,7 +1069,6 @@
                                         <rect x="612" y="48" width="4.5" height="2.2" rx="0.4" />
                                     </g>
 
-                                    <!-- Lobby warm strip lights at base -->
                                     <g fill="#fef3c7" opacity="0.8">
                                         <rect x="57" y="69" width="20" height="2" rx="0.6" />
                                         <rect x="135" y="69" width="30" height="2" rx="0.6" />
@@ -1082,7 +1078,6 @@
                                         <rect x="498" y="69" width="34" height="2" rx="0.6" />
                                     </g>
 
-                                    <!-- Street horizon glow -->
                                     <rect x="0" y="73.5" width="720" height="2.2" fill="url(#roadNeon)" />
                                 </svg>
                             </div>
@@ -1229,7 +1224,7 @@
                             </div>
                         </div>
 
-                        <div id="roster-table-container" class="flex-1 h-full relative">
+                        <div id="roster-table-container" class="flex-1 relative">
                             <table id="roster-table" class="w-full text-left">
                                 <thead id="roster-thead" class="bg-slate-950/95 text-slate-200 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-white/15"></thead>
                                 <tbody id="roster-tbody" class="divide-y divide-white/[0.07] text-xs"></tbody>
