@@ -31,11 +31,12 @@
 
     <style>
         :root {
-            --glass-bg: rgba(13, 18, 34, 0.68);
-            --glass-bg-strong: rgba(8, 12, 24, 0.86);
-            --glass-border: rgba(255, 255, 255, 0.12);
-            --glass-border-hover: rgba(186, 230, 253, 0.45);
+            --glass-bg: rgba(14, 19, 38, 0.72);
+            --glass-bg-strong: rgba(8, 12, 26, 0.88);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-border-hover: rgba(186, 230, 253, 0.55);
             --accent-sky: #38bdf8;
+            --accent-violet: #a855f7;
             --accent-indigo: #818cf8;
         }
 
@@ -45,52 +46,61 @@
             color: #e2e8f0;
         }
 
-        /* Ambient Luxury Dark Glass Background */
+        /* Ambient Luxury Dark Glass Background (Sky + Violet/Indigo) */
         .dashboard-bg-pattern {
             background-color: #05070f;
             background-image:
-                radial-gradient(ellipse 65% 45% at 12% 8%, rgba(56, 189, 248, 0.15) 0%, transparent 65%),
-                radial-gradient(ellipse 55% 50% at 88% 85%, rgba(129, 140, 248, 0.15) 0%, transparent 65%),
-                radial-gradient(ellipse 50% 40% at 55% 45%, rgba(15, 23, 42, 0.68) 0%, transparent 75%),
-                linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+                radial-gradient(ellipse 72% 52% at 10% 6%, rgba(56, 189, 248, 0.22) 0%, transparent 65%),
+                radial-gradient(ellipse 64% 58% at 90% 88%, rgba(168, 85, 247, 0.22) 0%, transparent 66%),
+                radial-gradient(ellipse 58% 45% at 62% 18%, rgba(129, 140, 248, 0.16) 0%, transparent 72%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
         }
 
+        /* 3D Luxury Glass Panels */
         .glass-panel {
             position: relative;
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background:
+                linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 38%, rgba(168, 85, 247, 0.04) 100%),
+                var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--glass-border);
             box-shadow:
-                0 14px 34px -14px rgba(0, 0, 0, 0.72),
-                inset 0 1px 0 rgba(255, 255, 255, 0.11);
+                0 20px 42px -18px rgba(0, 0, 0, 0.85),
+                0 8px 24px -12px rgba(56, 189, 248, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 -1px 0 rgba(168, 85, 247, 0.16);
         }
 
         .glass-shell-panel {
             position: relative;
             background: var(--glass-bg-strong);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(196, 181, 253, 0.22);
             box-shadow:
-                0 22px 52px -20px rgba(0, 0, 0, 0.82),
-                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                0 28px 70px -22px rgba(0, 0, 0, 0.94),
+                0 0 0 1px rgba(56, 189, 248, 0.12),
+                0 14px 48px -14px rgba(139, 92, 246, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 0 36px rgba(56, 189, 248, 0.06);
         }
 
         .glass-header {
-            background: rgba(7, 11, 22, 0.84);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(90deg, rgba(8, 12, 26, 0.9) 0%, rgba(16, 18, 42, 0.88) 50%, rgba(12, 13, 34, 0.92) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(196, 181, 253, 0.18);
+            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(56, 189, 248, 0.14);
         }
 
         .glass-sidebar {
-            background: linear-gradient(180deg, rgba(10, 14, 28, 0.92) 0%, rgba(5, 8, 17, 0.96) 100%);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 12px 0 38px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(180deg, rgba(13, 17, 36, 0.95) 0%, rgba(7, 9, 22, 0.98) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 16px 0 46px rgba(0, 0, 0, 0.78), inset -1px 0 0 rgba(196, 181, 253, 0.12);
         }
 
         @keyframes syncDotAlive {
@@ -103,34 +113,41 @@
         }
 
         body.is-scrolling .today-laser-column,
-        body.is-scrolling #sync-dot {
-            animation: none !important;
+        body.is-scrolling #sync-dot,
+        body.is-scrolling .cat-sign-badge,
+        body.is-scrolling .mascot-animate,
+        body.is-scrolling .city-window-blink,
+        body.is-scrolling .city-window-blink-alt,
+        body.is-scrolling .city-beacon-pulse {
+            animation-play-state: paused !important;
         }
 
         .glass-divider {
             height: 1px;
             width: 100%;
-            background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.25), rgba(125, 211, 252, 0.42), transparent);
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), rgba(192, 132, 252, 0.55), transparent);
         }
 
-        /* Luxury Translucent Icon Box */
+        /* 3D Luxury Translucent Icon Box */
         .glass-icon-box {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(168, 85, 247, 0.06) 60%, rgba(56, 189, 248, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.22);
             box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
-                0 4px 10px -4px rgba(0, 0, 0, 0.5);
-            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+                inset 0 1px 0 rgba(255, 255, 255, 0.32),
+                0 6px 14px -4px rgba(0, 0, 0, 0.65),
+                0 2px 8px -2px rgba(139, 92, 246, 0.22);
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
         }
 
         .btn-glass:hover .glass-icon-box,
         button:hover .glass-icon-box {
-            border-color: rgba(186, 230, 253, 0.52);
-            background: linear-gradient(145deg, rgba(125, 211, 252, 0.22), rgba(129, 140, 248, 0.12));
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(56, 189, 248, 0.25);
+            transform: translateY(-1px) scale(1.04);
+            border-color: rgba(186, 230, 253, 0.65);
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.22));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 16px rgba(139, 92, 246, 0.35);
         }
 
         #bg-canvas,
@@ -150,7 +167,10 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            background: rgba(5, 8, 18, 0.78);
+            background:
+                radial-gradient(ellipse 80% 45% at 50% 100%, rgba(139, 92, 246, 0.14), transparent 70%),
+                rgba(5, 8, 19, 0.84);
+            box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.65);
         }
 
         #roster-bg-canvas {
@@ -163,17 +183,19 @@
             z-index: 1;
         }
 
-        /* Luxury Translucent Buttons */
+        /* 3D Luxury Translucent Buttons */
         .btn-glass {
             position: relative;
             overflow: hidden;
+            transform-style: preserve-3d;
             background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(2, 6, 23, 0.28) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(9, 13, 30, 0.45) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             box-shadow:
-                0 6px 18px -8px rgba(0, 0, 0, 0.65),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            transition: transform 0.14s ease, border-color 0.14s ease, background 0.16s ease, color 0.14s ease, box-shadow 0.16s ease;
+                0 10px 22px -10px rgba(0, 0, 0, 0.82),
+                0 3px 0 rgba(4, 7, 17, 0.85),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, background 0.18s ease, color 0.15s ease, box-shadow 0.18s ease;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
@@ -185,20 +207,21 @@
             left: -85%;
             width: 60%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
             transform: skewX(-22deg);
-            transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
         }
 
         .btn-glass:hover {
-            transform: translateY(-1px);
+            transform: translateY(-1.5px);
             background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(125, 211, 252, 0.08) 55%, rgba(2, 6, 23, 0.25) 100%);
+                linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(168, 85, 247, 0.12) 55%, rgba(14, 165, 233, 0.14) 100%);
             border-color: var(--glass-border-hover);
             box-shadow:
-                0 10px 24px -10px rgba(56, 189, 248, 0.28),
-                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+                0 14px 28px -10px rgba(139, 92, 246, 0.36),
+                0 3px 0 rgba(15, 23, 42, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.42);
         }
 
         .btn-glass:hover::before {
@@ -207,25 +230,30 @@
 
         .btn-glass:active,
         .btn-glass.is-pressed {
-            transform: translateY(1px) scale(0.985);
+            transform: translateY(1.5px) scale(0.985);
+            box-shadow:
+                0 4px 12px -6px rgba(0, 0, 0, 0.8),
+                0 1px 0 rgba(4, 7, 17, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
         .nav-btn-active {
             background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 100%),
-                linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.26)) !important;
-            border-color: rgba(186, 230, 253, 0.62) !important;
+                linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.03) 100%),
+                linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(168, 85, 247, 0.34)) !important;
+            border-color: rgba(216, 180, 254, 0.68) !important;
             color: #ffffff !important;
             box-shadow:
-                0 10px 26px -10px rgba(56, 189, 248, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.38);
+                0 14px 30px -10px rgba(139, 92, 246, 0.55),
+                0 3px 0 rgba(30, 27, 75, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.44);
         }
 
         .today-jump-btn {
             background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%),
-                linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.22)) !important;
-            border: 1px solid rgba(125, 211, 252, 0.5) !important;
+                linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 100%),
+                linear-gradient(135deg, rgba(14, 165, 233, 0.26), rgba(168, 85, 247, 0.28)) !important;
+            border: 1px solid rgba(196, 181, 253, 0.56) !important;
         }
 
         .today-cta-badge {
@@ -236,19 +264,19 @@
             border-radius: 999px;
             font-size: 8.5px;
             font-weight: 800;
-            color: #e0f2fe;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(129, 140, 248, 0.32));
-            border: 1px solid rgba(186, 230, 253, 0.45);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            color: #f3e8ff;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(168, 85, 247, 0.42));
+            border: 1px solid rgba(216, 180, 254, 0.52);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         @keyframes todayColumnPulse {
-            0%, 100% { box-shadow: inset 0 0 14px rgba(125, 211, 252, 0.22); }
-            50% { box-shadow: inset 0 0 24px rgba(125, 211, 252, 0.38); }
+            0%, 100% { box-shadow: inset 0 0 16px rgba(125, 211, 252, 0.26), 0 0 14px rgba(168, 85, 247, 0.14); }
+            50% { box-shadow: inset 0 0 26px rgba(192, 132, 252, 0.38), 0 0 20px rgba(56, 189, 248, 0.24); }
         }
 
         .today-laser-column {
-            background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.12)) !important;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.18)) !important;
             animation: todayColumnPulse 2.8s infinite ease-in-out;
         }
 
@@ -256,7 +284,7 @@
         #splash-screen {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 50% 38%, #131c36 0%, #05070f 100%);
+            background: radial-gradient(circle at 50% 38%, #1e1b4b 0%, #05070f 100%);
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -266,13 +294,13 @@
         }
         #splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
-        /* Luxury Translucent Shift Cells & Badges (No backdrop-filter for 60fps scroll) */
+        /* Luxury Translucent Shift Cells & Badges */
         .shift-label-text {
             font-weight: 800;
             letter-spacing: 0.05em;
             line-height: 1;
             display: inline-block;
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
         }
 
         .shift-cell-glass {
@@ -285,10 +313,11 @@
             justify-content: center;
             border: 1px solid var(--shift-border, rgba(255, 255, 255, 0.28));
             box-shadow:
-                0 4px 10px -6px rgba(0, 0, 0, 0.65),
-                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+                0 6px 14px -6px rgba(0, 0, 0, 0.8),
+                0 2px 0 rgba(2, 6, 23, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.38);
             overflow: hidden;
-            transition: transform 0.12s ease, border-color 0.12s ease;
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease;
             contain: layout paint style;
         }
 
@@ -299,13 +328,13 @@
             left: 0;
             right: 0;
             height: 50%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
         .shift-cell-wrap:hover .shift-cell-glass {
-            border-color: rgba(255, 255, 255, 0.62);
-            transform: translateY(-0.5px);
+            border-color: rgba(255, 255, 255, 0.72);
+            transform: translateY(-1px);
         }
 
         .shift-legend-pill {
@@ -316,8 +345,8 @@
             border-radius: 999px;
             border: 1px solid var(--shift-border, rgba(255, 255, 255, 0.24));
             box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.28),
-                0 4px 12px -6px rgba(0, 0, 0, 0.55);
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 6px 14px -6px rgba(0, 0, 0, 0.7);
         }
 
         .shift-select-overlay {
@@ -337,6 +366,7 @@
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
             overscroll-behavior-y: contain;
+            scroll-behavior: smooth;
         }
 
         #roster-table-container {
@@ -348,7 +378,8 @@
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x pan-y;
             overscroll-behavior: contain;
-            background: rgba(6, 9, 20, 0.58);
+            background: rgba(6, 9, 22, 0.62);
+            box-shadow: inset 0 14px 28px -18px rgba(0, 0, 0, 0.9), inset 0 -22px 32px -20px rgba(139, 92, 246, 0.22);
             will-change: scroll-position;
             transform: translateZ(0);
         }
@@ -367,38 +398,251 @@
 
         #roster-tbody tr {
             height: 44px;
-            background: rgba(11, 16, 32, 0.72);
-            contain: layout style;
-            content-visibility: auto;
-            contain-intrinsic-size: 44px;
+            background: rgba(11, 16, 34, 0.76);
+            transition: background-color 0.14s ease;
         }
 
         #roster-tbody tr:nth-child(even) {
-            background: rgba(15, 22, 42, 0.82);
+            background: rgba(16, 22, 46, 0.84);
         }
 
         #roster-tbody tr:hover {
-            background: rgba(30, 41, 68, 0.76);
+            background: rgba(38, 42, 82, 0.82);
         }
 
         .emp-glass-col {
-            background-color: rgba(8, 12, 24, 0.96) !important;
+            background-color: rgba(8, 12, 26, 0.97) !important;
             color: #f8fafc !important;
             position: sticky !important;
             left: 0 !important;
             z-index: 25 !important;
-            box-shadow: 6px 0 18px rgba(0, 0, 0, 0.55);
+            box-shadow: 10px 0 24px rgba(0, 0, 0, 0.78), inset -1px 0 0 rgba(196, 181, 253, 0.16);
         }
 
         thead th.emp-glass-col {
             z-index: 35 !important;
-            background-color: rgba(6, 9, 18, 0.98) !important;
+            background-color: rgba(6, 9, 20, 0.99) !important;
+        }
+
+        /* =========================================================
+           MASCOT BAR: BLACK CAT (LEFT) + CITY (CENTER) + HAMSTER (RIGHT)
+           ========================================================= */
+        #cat-mascot-bar {
+            position: relative;
+            z-index: 30;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 3px 12px 0;
+            min-height: 62px;
+            border-bottom: 1px solid rgba(196, 181, 253, 0.24);
+            background:
+                radial-gradient(ellipse 65% 90% at 50% 100%, rgba(56, 189, 248, 0.14), transparent 72%),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.18), rgba(244, 114, 182, 0.12)),
+                rgba(6, 9, 22, 0.96);
+            box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+
+        .mascot-slot {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+            flex-shrink: 0;
+            padding-bottom: 3px;
+            z-index: 3;
+        }
+
+        .mascot-slot-right {
+            flex-direction: row-reverse;
+        }
+
+        #mascot-city-skyline {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 80px;
+            height: 58px;
+            pointer-events: none;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+
+        #mascot-city-skyline svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+            filter: drop-shadow(0 -2px 10px rgba(56, 189, 248, 0.12));
+        }
+
+        .city-window-blink {
+            animation: cityWindowTwinkle 3.8s ease-in-out infinite;
+        }
+        .city-window-blink-alt {
+            animation: cityWindowTwinkle 5.2s ease-in-out infinite 1.6s;
+        }
+        .city-beacon-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: cityBeacon 2.2s ease-in-out infinite;
+        }
+
+        @keyframes cityWindowTwinkle {
+            0%, 100% { opacity: 0.94; }
+            50% { opacity: 0.24; }
+        }
+
+        @keyframes cityBeacon {
+            0%, 100% { opacity: 0.96; transform: scale(1); }
+            50% { opacity: 0.22; transform: scale(0.72); }
+        }
+
+        .cat-3d-unit {
+            position: relative;
+            width: 42px;
+            height: 46px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(250, 204, 21, 0.2));
+            transform-origin: center bottom;
+            will-change: transform;
+        }
+
+        .hamster-3d-unit {
+            position: relative;
+            width: 48px;
+            height: 52px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 10px rgba(250, 204, 21, 0.22));
+            transform-origin: center bottom;
+            will-change: transform;
+        }
+
+        .cat-ground-shadow,
+        .hamster-ground-shadow {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            height: 6px;
+            border-radius: 999px;
+            background: radial-gradient(ellipse at center, rgba(10, 12, 20, 0.95) 0%, rgba(139, 92, 246, 0.3) 65%, transparent 100%);
+        }
+        .cat-ground-shadow { width: 30px; }
+        .hamster-ground-shadow { width: 36px; }
+
+        .cat-eye-blink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: mascotBlink 4.2s infinite;
+        }
+
+        .hamster-eye-blink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: mascotBlink 3.6s infinite 0.9s;
+        }
+
+        .cat-body-breathe {
+            transform-box: fill-box;
+            transform-origin: 50% 90%;
+            animation: catIdleBob 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .hamster-body-breathe {
+            transform-box: fill-box;
+            transform-origin: 50% 90%;
+            animation: hamsterIdleBob 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .hamster-gun-group {
+            transform-box: fill-box;
+            transform-origin: 20% 70%;
+            animation: hamsterGunRecoil 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        .hamster-loot-group {
+            transform-box: fill-box;
+            transform-origin: 50% 25%;
+            animation: hamsterLootSway 2.3s ease-in-out infinite;
+        }
+
+        .cat-sign-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: #f3e8ff;
+            white-space: nowrap;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(88, 28, 135, 0.8), rgba(14, 165, 233, 0.52));
+            border: 1px solid rgba(216, 180, 254, 0.62);
+            box-shadow:
+                0 6px 14px -4px rgba(0, 0, 0, 0.85),
+                0 0 12px rgba(168, 85, 247, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            animation: catBadgeFloat 2.4s ease-in-out infinite;
+        }
+
+        .cat-sign-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: #facc15;
+            box-shadow: 0 0 6px #facc15;
+        }
+
+        @keyframes mascotBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.08); }
+        }
+
+        @keyframes catIdleBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-2.2px) rotate(-1.2deg); }
+        }
+
+        @keyframes hamsterIdleBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-2.6px) rotate(1.6deg); }
+        }
+
+        @keyframes hamsterGunRecoil {
+            0%, 78%, 100% { transform: rotate(0deg) translate(0, 0); }
+            83% { transform: rotate(-16deg) translate(2px, -2px); }
+            90% { transform: rotate(3deg) translate(0, 0); }
+        }
+
+        @keyframes hamsterLootSway {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes catBadgeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-1.5px); }
+        }
+
+        @media (max-width: 640px) {
+            #cat-mascot-bar { min-height: 54px; padding: 2px 8px 0; gap: 5px; }
+            #mascot-city-skyline { height: 48px; min-width: 48px; }
+            .cat-3d-unit { width: 36px; height: 40px; }
+            .hamster-3d-unit { width: 40px; height: 44px; }
+            .cat-sign-badge { font-size: 8.2px; padding: 1.5px 6px; }
         }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: rgba(9, 13, 26, 0.7); border-radius: 999px; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.65); background-clip: content-box; }
+        ::-webkit-scrollbar-track { background: rgba(9, 13, 28, 0.75); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(56, 189, 248, 0.5), rgba(168, 85, 247, 0.55)); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(56, 189, 248, 0.85), rgba(192, 132, 252, 0.85)); background-clip: content-box; }
     </style>
 </head>
 <body class="h-full text-slate-100 flex flex-col md:flex-row overflow-hidden m-0 p-0 antialiased selection:bg-sky-400 selection:text-slate-950">
@@ -407,7 +651,7 @@
     <div id="splash-screen">
         <div class="flex flex-col items-center space-y-4">
             <div class="relative">
-                <div class="absolute -inset-3 bg-gradient-to-r from-sky-500/35 via-indigo-500/35 to-cyan-400/35 rounded-3xl blur-xl"></div>
+                <div class="absolute -inset-3 bg-gradient-to-r from-sky-500/40 via-purple-500/40 to-indigo-400/40 rounded-3xl blur-xl"></div>
                 <div class="glass-panel relative p-2 rounded-3xl">
                     <img src="icon-512.png" alt="Logo" class="relative w-20 h-20 rounded-2xl object-cover">
                 </div>
@@ -415,20 +659,20 @@
             <div class="text-center space-y-1">
                 <h1 class="text-xl font-extrabold text-white tracking-wider flex items-center justify-center gap-2">
                     Asawann Hotel
-                    <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35">LUXURY GLASS</span>
+                    <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/40">3D LUXURY GLASS</span>
                 </h1>
                 <p class="text-xs text-slate-400 font-medium">ระบบจัดการตารางกะพนักงานแบบเรียลไทม์</p>
             </div>
             <div class="w-36 h-1 bg-white/10 rounded-full overflow-hidden mt-2">
-                <div class="w-full h-full bg-gradient-to-r from-sky-400 via-indigo-400 to-cyan-300"></div>
+                <div class="w-full h-full bg-gradient-to-r from-sky-400 via-purple-400 to-indigo-300"></div>
             </div>
         </div>
     </div>
 
     <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-56 shrink-0 glass-sidebar text-slate-300 flex flex-col justify-between z-[25] border-b md:border-b-0 md:border-r border-white/10 relative overflow-hidden">
-        <div class="absolute -top-20 -left-16 w-48 h-48 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-8 -right-12 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <aside class="w-full md:w-56 shrink-0 glass-sidebar text-slate-300 flex flex-col justify-between z-[25] border-b md:border-b-0 md:border-r border-purple-300/15 relative overflow-hidden">
+        <div class="absolute -top-20 -left-16 w-48 h-48 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-8 -right-12 w-48 h-48 bg-purple-500/22 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10">
             <!-- Brand Header -->
@@ -440,7 +684,7 @@
                     <div class="min-w-0">
                         <h1 class="font-extrabold text-white text-[12px] tracking-wide flex items-center gap-1.5">
                             <span class="truncate">Asawann Hotel</span>
-                            <span class="text-[7.5px] font-bold px-1.5 py-0.5 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30 shrink-0">BKK.SV</span>
+                            <span class="text-[7.5px] font-bold px-1.5 py-0.5 rounded-full bg-purple-400/15 text-purple-200 border border-purple-400/35 shrink-0">BKK.SV</span>
                         </h1>
                         <p class="text-[9px] text-slate-400 font-medium leading-none mt-0.5 truncate">ตารางงานประจำเดือน</p>
                     </div>
@@ -465,7 +709,7 @@
                 <button type="button" onclick="switchTab('daily')" id="nav-daily" class="btn-glass w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="glass-icon-box w-5 h-5 rounded-lg shrink-0">
-                            <i data-lucide="layout-grid" class="w-3 h-3 text-indigo-300"></i>
+                            <i data-lucide="layout-grid" class="w-3 h-3 text-purple-300"></i>
                         </span>
                         <span class="truncate">สรุปรายวัน</span>
                     </div>
@@ -484,10 +728,10 @@
         </div>
 
         <!-- Sidebar Footer -->
-        <div class="hidden md:block p-2.5 border-t border-white/10 bg-black/25 relative z-10">
+        <div class="hidden md:block p-2.5 border-t border-white/10 bg-black/30 relative z-10">
             <div class="glass-divider mb-2"></div>
             <div class="flex items-center justify-between gap-1.5 text-[9.5px] font-medium">
-                <span class="text-slate-400 truncate">v10.2 Smooth-Glass</span>
+                <span class="text-slate-400 truncate">v10.10 ProCity</span>
                 <span id="sync-status" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">
                     <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span id="sync-label">เชื่อมต่อแล้ว</span>
@@ -503,9 +747,9 @@
         <!-- Compact Glass Header Bar -->
         <header class="glass-header px-3 py-1.5 flex flex-wrap items-center justify-between gap-1.5 shrink-0 z-20 relative">
             <div class="flex items-center gap-2 min-w-0">
-                <div class="w-1 h-4 bg-gradient-to-b from-sky-300 to-indigo-400 rounded-full shrink-0"></div>
+                <div class="w-1 h-4 bg-gradient-to-b from-sky-300 via-purple-400 to-indigo-400 rounded-full shrink-0"></div>
                 <span class="glass-icon-box w-5 h-5 rounded-md shrink-0">
-                    <i data-lucide="sparkles" class="w-3 h-3 text-sky-300"></i>
+                    <i data-lucide="sparkles" class="w-3 h-3 text-purple-200"></i>
                 </span>
                 <h2 id="page-title" class="text-[12px] font-extrabold text-white tracking-tight truncate">ตารางงานรายเดือน</h2>
             </div>
@@ -532,7 +776,7 @@
                 <!-- Filter & Action Toolbar -->
                 <div class="glass-panel px-2.5 py-1.5 rounded-xl flex flex-wrap items-center justify-between gap-1.5 shrink-0">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <div class="flex items-center gap-1.5 bg-white/[0.04] px-2 py-1 rounded-lg border border-white/12">
+                        <div class="flex items-center gap-1.5 bg-white/[0.05] px-2 py-1 rounded-lg border border-white/14 shadow-inner">
                             <i data-lucide="calendar" class="w-3 h-3 text-sky-300"></i>
                             <label for="roster-month" class="text-[10px] font-semibold text-slate-400">เดือน:</label>
                             <select id="roster-month" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-bold text-white focus:outline-none cursor-pointer">
@@ -551,14 +795,14 @@
                             </select>
                         </div>
 
-                        <div class="flex items-center gap-1.5 bg-white/[0.04] px-2 py-1 rounded-lg border border-white/12">
+                        <div class="flex items-center gap-1.5 bg-white/[0.05] px-2 py-1 rounded-lg border border-white/14 shadow-inner">
                             <label for="roster-year" class="text-[10px] font-semibold text-slate-400">ปี:</label>
                             <select id="roster-year" onchange="updateRosterView()" class="bg-transparent text-[10.5px] font-bold text-white focus:outline-none cursor-pointer"></select>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="resetMonthSchedule()" class="btn-glass flex items-center gap-1.5 px-2.5 py-1 bg-rose-500/12 text-rose-200 text-[10px] font-bold rounded-lg border-rose-300/35 hover:bg-rose-500/22">
+                        <button type="button" onclick="resetMonthSchedule()" class="btn-glass flex items-center gap-1.5 px-2.5 py-1 bg-rose-500/14 text-rose-200 text-[10px] font-bold rounded-lg border-rose-300/40 hover:bg-rose-500/24">
                             <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
                             <span>ล้างกะเดือนนี้</span>
                         </button>
@@ -570,15 +814,15 @@
                     <canvas id="legend-anime-canvas"></canvas>
 
                     <div class="flex flex-wrap items-center gap-1.5 relative z-10">
-                        <span class="text-[9px] font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1 bg-white/[0.05] px-2 py-0.5 rounded-full border border-white/15">
+                        <span class="text-[9px] font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1 bg-white/[0.06] px-2 py-0.5 rounded-full border border-white/15">
                             <i data-lucide="clock" class="w-2.5 h-2.5 text-sky-300"></i>
                             กะ:
                         </span>
                         <div id="roster-legend" class="flex flex-wrap gap-1"></div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1 text-[8.5px] font-bold relative z-10 bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/12">
-                        <span class="text-sky-300 mr-0.5">ตำแหน่ง:</span>
+                    <div class="flex flex-wrap items-center gap-1 text-[8.5px] font-bold relative z-10 bg-white/[0.05] px-2 py-0.5 rounded-full border border-white/14">
+                        <span class="text-purple-300 mr-0.5">ตำแหน่ง:</span>
                         <span class="px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-300/30">ต้อนรับ</span>
                         <span class="px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-200 border border-sky-300/30">ตลาด/เสมียน</span>
                         <span class="px-1.5 py-0.5 rounded-full bg-purple-500/15 text-purple-200 border border-purple-300/30">เบลบอย</span>
@@ -588,11 +832,404 @@
                     </div>
                 </div>
 
-                <!-- Roster Matrix Table -->
+                <!-- Roster Matrix Table + Dual Mascot & City Bar in Same Frame -->
                 <div class="glass-shell-panel rounded-xl flex-1 min-h-[340px] flex flex-col overflow-hidden">
                     <div id="roster-stage-wrap">
                         <canvas id="roster-bg-canvas"></canvas>
-                        <div id="roster-table-container" class="flex-1 h-full relative rounded-xl">
+
+                        <!-- Mascot Bar: Black Cat (Left) + Realistic City Skyline (Center) + Hamster (Right) -->
+                        <div id="cat-mascot-bar" aria-hidden="true">
+                            <!-- Left: Black Cat -->
+                            <div class="mascot-slot">
+                                <div class="cat-3d-unit mascot-animate">
+                                    <div class="cat-ground-shadow"></div>
+                                    <svg viewBox="0 0 80 86" class="w-full h-full overflow-visible">
+                                        <defs>
+                                            <radialGradient id="chibiHead3D" cx="42%" cy="28%" r="68%">
+                                                <stop offset="0%" stop-color="#4e5563" />
+                                                <stop offset="48%" stop-color="#222630" />
+                                                <stop offset="100%" stop-color="#0b0d12" />
+                                            </radialGradient>
+                                            <radialGradient id="chibiBody3D" cx="45%" cy="25%" r="72%">
+                                                <stop offset="0%" stop-color="#3a404d" />
+                                                <stop offset="55%" stop-color="#151820" />
+                                                <stop offset="100%" stop-color="#07080c" />
+                                            </radialGradient>
+                                            <linearGradient id="chibiCollarGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#b45309" />
+                                                <stop offset="50%" stop-color="#facc15" />
+                                                <stop offset="100%" stop-color="#a16207" />
+                                            </linearGradient>
+                                            <radialGradient id="chibiTagSilver" cx="38%" cy="30%" r="70%">
+                                                <stop offset="0%" stop-color="#ffffff" />
+                                                <stop offset="45%" stop-color="#cbd5e1" />
+                                                <stop offset="100%" stop-color="#475569" />
+                                            </radialGradient>
+                                            <radialGradient id="chibiEarInner" cx="50%" cy="40%" r="65%">
+                                                <stop offset="0%" stop-color="#9ca3af" />
+                                                <stop offset="100%" stop-color="#374151" />
+                                            </radialGradient>
+                                        </defs>
+
+                                        <g class="cat-body-breathe">
+                                            <rect x="26" y="64" width="11" height="16" rx="5.5" fill="url(#chibiBody3D)" />
+                                            <rect x="43" y="64" width="11" height="16" rx="5.5" fill="url(#chibiBody3D)" />
+                                            <path d="M24 49 C14 52, 11 60, 15 64 C19 67, 24 62, 26 55 Z" fill="url(#chibiBody3D)" />
+                                            <path d="M56 49 C66 52, 69 60, 65 64 C61 67, 56 62, 54 55 Z" fill="url(#chibiBody3D)" />
+                                            <rect x="23" y="45" width="34" height="26" rx="14" fill="url(#chibiBody3D)" />
+                                            <path d="M25 46 Q40 53 55 46" fill="none" stroke="url(#chibiCollarGold)" stroke-width="5.2" stroke-linecap="round" />
+                                            <circle cx="40" cy="53.5" r="7.2" fill="url(#chibiTagSilver)" stroke="#334155" stroke-width="1" />
+                                            <circle cx="40" cy="53.5" r="5.5" fill="none" stroke="#64748b" stroke-width="0.6" />
+                                            <g stroke="#334155" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                                                <line x1="36.2" y1="53.5" x2="43.8" y2="53.5" />
+                                                <path d="M36.5 53.5 L38.5 51.6 M36.5 53.5 L38.5 55.4" />
+                                                <path d="M40 51.5 L40 55.5 M42 51.8 L42 55.2" />
+                                                <path d="M43.8 53.5 L45 52 M43.8 53.5 L45 55" />
+                                            </g>
+                                            <path d="M18 22 C16 9, 21 3, 28 11 L30 19 Z" fill="url(#chibiHead3D)" stroke="#5b6373" stroke-width="0.8" />
+                                            <path d="M20.5 19.5 C19.5 12, 22.5 8, 26.5 13 L27.5 18 Z" fill="url(#chibiEarInner)" />
+                                            <path d="M62 22 C64 9, 59 3, 52 11 L50 19 Z" fill="url(#chibiHead3D)" stroke="#5b6373" stroke-width="0.8" />
+                                            <path d="M59.5 19.5 C60.5 12, 57.5 8, 53.5 13 L52.5 18 Z" fill="url(#chibiEarInner)" />
+                                            <path d="M40 12 C56 12, 68 23, 68 35 C68 44, 58 49, 40 49 C22 49, 12 44, 12 35 C12 23, 24 12, 40 12 Z" fill="url(#chibiHead3D)" />
+                                            <ellipse cx="29" cy="21.5" rx="4.2" ry="2.2" fill="#3a414f" transform="rotate(-10 29 21.5)" />
+                                            <ellipse cx="51" cy="21.5" rx="4.2" ry="2.2" fill="#3a414f" transform="rotate(10 51 21.5)" />
+                                            <circle cx="27.5" cy="31.5" r="10.2" fill="#171a22" />
+                                            <circle cx="52.5" cy="31.5" r="10.2" fill="#171a22" />
+                                            <g class="cat-eye-blink">
+                                                <circle cx="27.5" cy="31.5" r="7.8" fill="#050608" stroke="#f5b82e" stroke-width="1.9" />
+                                                <circle cx="24.8" cy="28.7" r="2.1" fill="#ffffff" />
+                                                <circle cx="29.9" cy="34.1" r="0.9" fill="#fde68a" opacity="0.7" />
+                                                <circle cx="52.5" cy="31.5" r="7.8" fill="#050608" stroke="#f5b82e" stroke-width="1.9" />
+                                                <circle cx="49.8" cy="28.7" r="2.1" fill="#ffffff" />
+                                                <circle cx="54.9" cy="34.1" r="0.9" fill="#fde68a" opacity="0.7" />
+                                            </g>
+                                            <path d="M40 37.8 C38.1 35.8, 37.2 37.9, 40 39.7 C42.8 37.9, 41.9 35.8, 40 37.8 Z" fill="#090a0f" />
+                                            <circle cx="38.8" cy="37.2" r="0.65" fill="#ffffff" opacity="0.75" />
+                                            <path d="M38.5 42.2 Q40 40.5 41.5 42.2 Q41.3 44.3 40 44.4 Q38.7 44.3 38.5 42.2 Z" fill="#f472b6" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="cat-sign-badge">
+                                    <span class="cat-sign-dot"></span>
+                                    <span>เหมียวเฝ้าตารางงาน</span>
+                                </div>
+                            </div>
+
+                            <!-- Center: Realistic Architectural City Skyline -->
+                            <div id="mascot-city-skyline">
+                                <svg viewBox="0 0 720 76" preserveAspectRatio="xMidYMax slice">
+                                    <defs>
+                                        <linearGradient id="skyHaze" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                                            <stop offset="72%" stop-color="#818cf8" stop-opacity="0.08" />
+                                            <stop offset="100%" stop-color="#c084fc" stop-opacity="0.24" />
+                                        </linearGradient>
+                                        <linearGradient id="towerGlassA" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#1e293b" />
+                                            <stop offset="35%" stop-color="#0f172a" />
+                                            <stop offset="72%" stop-color="#172554" />
+                                            <stop offset="100%" stop-color="#060913" />
+                                        </linearGradient>
+                                        <linearGradient id="towerGlassB" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#2e1065" />
+                                            <stop offset="40%" stop-color="#111326" />
+                                            <stop offset="80%" stop-color="#1e1b4b" />
+                                            <stop offset="100%" stop-color="#070812" />
+                                        </linearGradient>
+                                        <linearGradient id="towerFar" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#334155" stop-opacity="0.68" />
+                                            <stop offset="100%" stop-color="#090d1a" stop-opacity="0.96" />
+                                        </linearGradient>
+                                        <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.34" />
+                                            <stop offset="48%" stop-color="#e9d5ff" stop-opacity="0.08" />
+                                            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02" />
+                                        </linearGradient>
+                                        <linearGradient id="roadNeon" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15" />
+                                            <stop offset="28%" stop-color="#7dd3fc" stop-opacity="0.82" />
+                                            <stop offset="52%" stop-color="#e879f9" stop-opacity="0.9" />
+                                            <stop offset="78%" stop-color="#38bdf8" stop-opacity="0.82" />
+                                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.15" />
+                                        </linearGradient>
+                                        <pattern id="curtainGrid" width="6" height="5" patternUnits="userSpaceOnUse">
+                                            <rect width="6" height="5" fill="none" />
+                                            <line x1="6" y1="0" x2="6" y2="5" stroke="rgba(148,163,184,0.22)" stroke-width="0.6" />
+                                            <line x1="0" y1="5" x2="6" y2="5" stroke="rgba(15,23,42,0.75)" stroke-width="0.8" />
+                                        </pattern>
+                                    </defs>
+
+                                    <!-- Atmospheric horizon mist -->
+                                    <rect x="0" y="0" width="720" height="76" fill="url(#skyHaze)" />
+
+                                    <!-- Far silhouette layer -->
+                                    <g fill="url(#towerFar)">
+                                        <rect x="18" y="42" width="32" height="32" />
+                                        <rect x="92" y="32" width="38" height="42" />
+                                        <rect x="184" y="36" width="34" height="38" />
+                                        <rect x="302" y="28" width="44" height="46" />
+                                        <rect x="448" y="31" width="42" height="43" />
+                                        <rect x="556" y="35" width="36" height="39" />
+                                        <rect x="646" y="40" width="42" height="34" />
+                                    </g>
+
+                                    <!-- Mid-ground architectural towers with setbacks -->
+                                    <!-- Tower 1 (Left-mid) -->
+                                    <g>
+                                        <rect x="48" y="54" width="38" height="20" fill="#0b1120" stroke="#334155" stroke-width="0.6" />
+                                        <rect x="53" y="26" width="28" height="48" fill="url(#towerGlassA)" stroke="#64748b" stroke-width="0.65" />
+                                        <rect x="53" y="26" width="28" height="48" fill="url(#curtainGrid)" />
+                                        <polygon points="53,26 67,26 62,74 53,74" fill="url(#glassSheen)" />
+                                        <line x1="67" y1="14" x2="67" y2="26" stroke="#cbd5e1" stroke-width="1.1" />
+                                        <circle cx="67" cy="13.5" r="1.7" fill="#facc15" class="city-beacon-pulse" />
+                                    </g>
+
+                                    <!-- Tower 2 (Stepped corporate block) -->
+                                    <g>
+                                        <rect x="126" y="52" width="48" height="22" fill="#0c1224" stroke="#475569" stroke-width="0.6" />
+                                        <rect x="132" y="32" width="36" height="42" fill="url(#towerGlassB)" stroke="#7c3aed" stroke-opacity="0.5" stroke-width="0.7" />
+                                        <rect x="138" y="18" width="24" height="16" fill="url(#towerGlassA)" stroke="#94a3b8" stroke-width="0.6" />
+                                        <rect x="132" y="32" width="36" height="42" fill="url(#curtainGrid)" />
+                                    </g>
+
+                                    <!-- Tower 3 (Skybridge Twin Towers - Hero Center-Left) -->
+                                    <g>
+                                        <rect x="218" y="55" width="96" height="19" fill="#090d1b" stroke="#475569" stroke-width="0.65" />
+                                        <rect x="224" y="17" width="32" height="57" fill="url(#towerGlassA)" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="0.75" />
+                                        <rect x="224" y="17" width="32" height="57" fill="url(#curtainGrid)" />
+                                        <polygon points="224,17 242,17 234,74 224,74" fill="url(#glassSheen)" />
+
+                                        <rect x="268" y="11" width="36" height="63" fill="url(#towerGlassB)" stroke="#c084fc" stroke-opacity="0.62" stroke-width="0.8" />
+                                        <rect x="268" y="11" width="36" height="63" fill="url(#curtainGrid)" />
+                                        <polygon points="268,11 288,11 279,74 268,74" fill="url(#glassSheen)" />
+
+                                        <!-- Skybridge connecting both towers -->
+                                        <rect x="255" y="40" width="14" height="6.5" rx="1" fill="#1e293b" stroke="#7dd3fc" stroke-width="0.7" />
+                                        <line x1="256" y1="43.2" x2="268" y2="43.2" stroke="#fde68a" stroke-width="1.3" opacity="0.85" />
+
+                                        <!-- Spire & beacon -->
+                                        <line x1="286" y1="2" x2="286" y2="11" stroke="#e2e8f0" stroke-width="1.2" />
+                                        <line x1="282" y1="6.5" x2="290" y2="6.5" stroke="#94a3b8" stroke-width="0.8" />
+                                        <circle cx="286" cy="2" r="2.1" fill="#38bdf8" class="city-beacon-pulse" />
+                                    </g>
+
+                                    <!-- Tower 4 (Diagonal/Tapered Luxury Landmark - Center-Right) -->
+                                    <g>
+                                        <polygon points="354,74 362,16 402,16 410,74" fill="url(#towerGlassA)" stroke="#93c5fd" stroke-opacity="0.52" stroke-width="0.8" />
+                                        <polygon points="362,16 382,16 374,74 354,74" fill="url(#glassSheen)" />
+                                        <line x1="372" y1="16" x2="368" y2="74" stroke="rgba(148,163,184,0.28)" stroke-width="0.7" />
+                                        <line x1="382" y1="16" x2="382" y2="74" stroke="rgba(148,163,184,0.28)" stroke-width="0.7" />
+                                        <line x1="392" y1="16" x2="396" y2="74" stroke="rgba(148,163,184,0.28)" stroke-width="0.7" />
+                                        <rect x="366" y="13" width="32" height="3.5" fill="#cbd5e1" opacity="0.75" />
+                                    </g>
+
+                                    <!-- Tower 5 (Right Hero Tower) -->
+                                    <g>
+                                        <rect x="488" y="53" width="54" height="21" fill="#0b1020" stroke="#475569" stroke-width="0.6" />
+                                        <rect x="494" y="19" width="42" height="55" fill="url(#towerGlassB)" stroke="#c084fc" stroke-opacity="0.52" stroke-width="0.75" />
+                                        <rect x="494" y="19" width="42" height="55" fill="url(#curtainGrid)" />
+                                        <polygon points="494,19 514,19 505,74 494,74" fill="url(#glassSheen)" />
+                                        <line x1="515" y1="8" x2="515" y2="19" stroke="#e9d5ff" stroke-width="1.15" />
+                                        <circle cx="515" cy="7.5" r="1.8" fill="#f472b6" class="city-beacon-pulse" />
+                                    </g>
+
+                                    <!-- Tower 6 (Far Right) -->
+                                    <g>
+                                        <rect x="592" y="29" width="34" height="45" fill="url(#towerGlassA)" stroke="#64748b" stroke-width="0.65" />
+                                        <rect x="592" y="29" width="34" height="45" fill="url(#curtainGrid)" />
+                                        <rect x="642" y="44" width="36" height="30" fill="url(#towerGlassB)" stroke="#475569" stroke-width="0.6" />
+                                    </g>
+
+                                    <!-- Realistic illuminated office/hotel windows -->
+                                    <g fill="#fde68a" class="city-window-blink" opacity="0.9">
+                                        <rect x="57" y="34" width="4" height="2.2" rx="0.4" />
+                                        <rect x="64" y="42" width="4" height="2.2" rx="0.4" />
+                                        <rect x="72" y="50" width="4" height="2.2" rx="0.4" />
+                                        <rect x="137" y="40" width="5" height="2.2" rx="0.4" />
+                                        <rect x="151" y="48" width="5" height="2.2" rx="0.4" />
+                                        <rect x="230" y="25" width="4.5" height="2.2" rx="0.4" />
+                                        <rect x="242" y="35" width="4.5" height="2.2" rx="0.4" />
+                                        <rect x="275" y="20" width="5" height="2.2" rx="0.4" />
+                                        <rect x="288" y="30" width="5" height="2.2" rx="0.4" />
+                                        <rect x="275" y="52" width="5" height="2.2" rx="0.4" />
+                                        <rect x="369" y="28" width="6" height="2.2" rx="0.4" />
+                                        <rect x="384" y="38" width="6" height="2.2" rx="0.4" />
+                                        <rect x="501" y="28" width="5" height="2.2" rx="0.4" />
+                                        <rect x="518" y="38" width="5" height="2.2" rx="0.4" />
+                                        <rect x="501" y="48" width="5" height="2.2" rx="0.4" />
+                                    </g>
+
+                                    <g fill="#7dd3fc" class="city-window-blink-alt" opacity="0.82">
+                                        <rect x="64" y="34" width="4" height="2.2" rx="0.4" />
+                                        <rect x="144" y="23" width="5" height="2.2" rx="0.4" />
+                                        <rect x="230" y="48" width="4.5" height="2.2" rx="0.4" />
+                                        <rect x="242" y="58" width="4.5" height="2.2" rx="0.4" />
+                                        <rect x="288" y="20" width="5" height="2.2" rx="0.4" />
+                                        <rect x="377" y="52" width="6" height="2.2" rx="0.4" />
+                                        <rect x="392" y="28" width="5" height="2.2" rx="0.4" />
+                                        <rect x="518" y="28" width="5" height="2.2" rx="0.4" />
+                                        <rect x="599" y="38" width="4.5" height="2.2" rx="0.4" />
+                                        <rect x="612" y="48" width="4.5" height="2.2" rx="0.4" />
+                                    </g>
+
+                                    <!-- Lobby warm strip lights at base -->
+                                    <g fill="#fef3c7" opacity="0.8">
+                                        <rect x="57" y="69" width="20" height="2" rx="0.6" />
+                                        <rect x="135" y="69" width="30" height="2" rx="0.6" />
+                                        <rect x="228" y="69" width="24" height="2" rx="0.6" />
+                                        <rect x="272" y="69" width="28" height="2" rx="0.6" />
+                                        <rect x="366" y="69" width="34" height="2" rx="0.6" />
+                                        <rect x="498" y="69" width="34" height="2" rx="0.6" />
+                                    </g>
+
+                                    <!-- Street horizon glow -->
+                                    <rect x="0" y="73.5" width="720" height="2.2" fill="url(#roadNeon)" />
+                                </svg>
+                            </div>
+
+                            <!-- Right: Balaclava Hamster (no text) -->
+                            <div class="mascot-slot mascot-slot-right">
+                                <div class="hamster-3d-unit mascot-animate">
+                                    <div class="hamster-ground-shadow"></div>
+                                    <svg viewBox="0 0 120 132" class="w-full h-full overflow-visible">
+                                        <defs>
+                                            <filter id="furFuzzy" x="-14%" y="-14%" width="128%" height="128%">
+                                                <feTurbulence type="fractalNoise" baseFrequency="0.45 0.9" numOctaves="3" seed="17" result="noise" />
+                                                <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.2" xChannelSelector="R" yChannelSelector="G" />
+                                            </filter>
+                                            <pattern id="knitPattern" width="6" height="6" patternUnits="userSpaceOnUse">
+                                                <rect width="6" height="6" fill="#111318" />
+                                                <path d="M0 3 Q1.5 0.5 3 3 Q4.5 5.5 6 3" fill="none" stroke="#2c313d" stroke-width="1.05" />
+                                                <path d="M0 6 Q1.5 3.5 3 6 Q4.5 8.5 6 6" fill="none" stroke="#07080b" stroke-width="0.9" />
+                                            </pattern>
+                                            <radialGradient id="furTanGrad" cx="48%" cy="35%" r="65%">
+                                                <stop offset="0%" stop-color="#f6deb4" />
+                                                <stop offset="48%" stop-color="#e3b679" />
+                                                <stop offset="85%" stop-color="#c38b4e" />
+                                                <stop offset="100%" stop-color="#966230" />
+                                            </radialGradient>
+                                            <radialGradient id="faceFurGrad" cx="50%" cy="42%" r="60%">
+                                                <stop offset="0%" stop-color="#fff4df" />
+                                                <stop offset="68%" stop-color="#f2cfa0" />
+                                                <stop offset="100%" stop-color="#d29c62" />
+                                            </radialGradient>
+                                            <linearGradient id="gunMetalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="#525866" />
+                                                <stop offset="35%" stop-color="#222630" />
+                                                <stop offset="100%" stop-color="#0b0d12" />
+                                            </linearGradient>
+                                            <linearGradient id="bagGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62" />
+                                                <stop offset="45%" stop-color="#e2e8f0" stop-opacity="0.24" />
+                                                <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.48" />
+                                            </linearGradient>
+                                            <radialGradient id="goldNuggetGrad" cx="35%" cy="30%" r="70%">
+                                                <stop offset="0%" stop-color="#fef08a" />
+                                                <stop offset="52%" stop-color="#eab308" />
+                                                <stop offset="100%" stop-color="#854d0e" />
+                                            </radialGradient>
+                                            <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
+                                                <stop offset="0%" stop-color="#ffffff" />
+                                                <stop offset="70%" stop-color="#e2e8f0" />
+                                                <stop offset="100%" stop-color="#94a3b8" />
+                                            </radialGradient>
+                                            <radialGradient id="pawPinkGrad" cx="45%" cy="35%" r="65%">
+                                                <stop offset="0%" stop-color="#fbcfe8" />
+                                                <stop offset="65%" stop-color="#e5989b" />
+                                                <stop offset="100%" stop-color="#b56576" />
+                                            </radialGradient>
+                                        </defs>
+
+                                        <g class="hamster-body-breathe">
+                                            <ellipse cx="60" cy="89" rx="34" ry="30" fill="url(#furTanGrad)" filter="url(#furFuzzy)" />
+                                            <ellipse cx="60" cy="96" rx="24" ry="20" fill="#f2d5a7" opacity="0.55" filter="url(#furFuzzy)" />
+
+                                            <g fill="url(#pawPinkGrad)" stroke="#8d5b68" stroke-width="0.9">
+                                                <ellipse cx="38" cy="118" rx="9" ry="5.5" />
+                                                <circle cx="32" cy="117" r="2.2" />
+                                                <circle cx="37" cy="116" r="2.2" />
+                                                <circle cx="42" cy="117" r="2.2" />
+                                                <ellipse cx="82" cy="118" rx="9" ry="5.5" />
+                                                <circle cx="77" cy="117" r="2.2" />
+                                                <circle cx="82" cy="116" r="2.2" />
+                                                <circle cx="87" cy="117" r="2.2" />
+                                            </g>
+
+                                            <g>
+                                                <path d="M23 56 C22 25, 38 11, 60 11 C82 11, 98 25, 97 56 C98 67, 94 74, 86 76 C73 79, 47 79, 34 76 C26 74, 22 67, 23 56 Z"
+                                                      fill="url(#knitPattern)" stroke="#050608" stroke-width="1.6" />
+                                                <path d="M24 66 Q60 76 96 66 L94 75 Q60 85 26 75 Z" fill="#13161d" stroke="#2c313d" stroke-width="1" />
+
+                                                <g transform="translate(88, 49) rotate(14)" fill="none" stroke="#f1f5f9" stroke-width="1.5" stroke-dasharray="2.1 1.6" stroke-linecap="round">
+                                                    <path d="M0 4 C-3 -1, -9 -1, -9 4.5 C-9 9.5, -2 13, 0 16 C2 13, 9 9.5, 9 4.5 C9 -1, 3 -1, 0 4 Z" />
+                                                    <path d="M-2 6 C-4 3, -6.5 3, -6.5 6 C-6.5 8.5, -1.5 10.5, 0 12.5" stroke-width="1" opacity="0.8" />
+                                                </g>
+
+                                                <path d="M60 32 C74 32, 83 38, 82 47 C81 55, 75 56, 72 62 C69 68, 65 71, 60 71 C55 71, 51 68, 48 62 C45 56, 39 55, 38 47 C37 38, 46 32, 60 32 Z"
+                                                      fill="url(#faceFurGrad)" stroke="#1b1f28" stroke-width="3.6" />
+
+                                                <g class="hamster-eye-blink">
+                                                    <ellipse cx="47.5" cy="46.5" rx="6.2" ry="6.8" fill="#090a0d" />
+                                                    <circle cx="45.3" cy="43.8" r="2.1" fill="#ffffff" />
+                                                    <circle cx="49.3" cy="48.8" r="1.1" fill="#e2e8f0" opacity="0.8" />
+
+                                                    <ellipse cx="72.5" cy="46.5" rx="6.2" ry="6.8" fill="#090a0d" />
+                                                    <circle cx="70.3" cy="43.8" r="2.1" fill="#ffffff" />
+                                                    <circle cx="74.3" cy="48.8" r="1.1" fill="#e2e8f0" opacity="0.8" />
+                                                </g>
+
+                                                <ellipse cx="60" cy="56.5" rx="5.2" ry="3.7" fill="#f4978e" stroke="#c97a72" stroke-width="0.8" />
+                                                <circle cx="58.2" cy="55.4" r="1.2" fill="#ffffff" opacity="0.7" />
+                                                <path d="M56.5 61.5 Q60 64.2 63.5 61.5" fill="none" stroke="#9c6644" stroke-width="1.3" stroke-linecap="round" />
+
+                                                <g stroke="#f8fafc" stroke-width="1.05" stroke-linecap="round" opacity="0.88">
+                                                    <line x1="47" y1="56" x2="22" y2="52" />
+                                                    <line x1="47" y1="59" x2="20" y2="60" />
+                                                    <line x1="48" y1="62" x2="24" y2="67" />
+                                                    <line x1="73" y1="56" x2="98" y2="52" />
+                                                    <line x1="73" y1="59" x2="100" y2="60" />
+                                                    <line x1="72" y1="62" x2="96" y2="67" />
+                                                </g>
+                                            </g>
+
+                                            <g class="hamster-gun-group">
+                                                <path d="M36 86 C39 81, 46 80, 50 84 L48 94 C44 97, 36 96, 35 91 Z" fill="url(#pawPinkGrad)" stroke="#8d5b68" stroke-width="0.9" />
+                                                <g transform="translate(27, 68)">
+                                                    <rect x="6" y="4" width="28" height="10" rx="2.5" fill="url(#gunMetalGrad)" stroke="#090b0f" stroke-width="1" />
+                                                    <rect x="26" y="13" width="6" height="4" rx="1" fill="#181b22" />
+                                                    <path d="M12 13 L18 13 L14 27 L7 25 Z" fill="#161920" stroke="#090b0f" stroke-width="1" />
+                                                    <path d="M18 14 Q23 19 20 22" fill="none" stroke="#334155" stroke-width="1.3" />
+                                                    <line x1="10" y1="6.5" x2="31" y2="6.5" stroke="#94a3b8" stroke-width="0.9" opacity="0.7" />
+                                                </g>
+                                                <ellipse cx="43" cy="87" rx="5.5" ry="4.5" fill="url(#pawPinkGrad)" stroke="#8d5b68" stroke-width="0.8" />
+                                            </g>
+
+                                            <g class="hamster-loot-group">
+                                                <path d="M73 79 Q78 75 83 79 L81 84 L75 84 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="0.9" />
+                                                <path d="M71 84 C65 92, 64 106, 70 112 C75 116, 87 116, 92 111 C97 105, 95 91, 86 84 Z"
+                                                      fill="url(#bagGlassGrad)" stroke="#e2e8f0" stroke-width="1.2" />
+
+                                                <ellipse cx="75" cy="107" rx="5.5" ry="3.8" fill="url(#goldNuggetGrad)" transform="rotate(-14 75 107)" />
+                                                <ellipse cx="84" cy="108" rx="6" ry="4.2" fill="url(#goldNuggetGrad)" transform="rotate(18 84 108)" />
+                                                <ellipse cx="79" cy="100" rx="5.2" ry="3.6" fill="url(#goldNuggetGrad)" transform="rotate(10 79 100)" />
+                                                <ellipse cx="87" cy="99" rx="4.5" ry="3.2" fill="url(#goldNuggetGrad)" transform="rotate(-20 87 99)" />
+                                                <ellipse cx="72" cy="98" rx="4.4" ry="3" fill="url(#goldNuggetGrad)" transform="rotate(24 72 98)" />
+                                                <circle cx="82" cy="93" r="3.4" fill="url(#pearlGrad)" />
+                                                <circle cx="75" cy="103" r="2.7" fill="url(#pearlGrad)" />
+                                                <circle cx="88" cy="104" r="2.9" fill="url(#pearlGrad)" />
+                                                <circle cx="79" cy="111" r="2.5" fill="url(#pearlGrad)" />
+
+                                                <path d="M70 89 Q68 99 71 107" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
+
+                                                <ellipse cx="77" cy="84" rx="6.5" ry="5" fill="url(#pawPinkGrad)" stroke="#8d5b68" stroke-width="0.9" />
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="roster-table-container" class="flex-1 h-full relative">
                             <table id="roster-table" class="w-full text-left">
                                 <thead id="roster-thead" class="bg-slate-950/95 text-slate-200 text-[10px] uppercase tracking-wider sticky top-0 z-40 border-b border-white/15"></thead>
                                 <tbody id="roster-tbody" class="divide-y divide-white/[0.07] text-xs"></tbody>
@@ -667,7 +1304,7 @@
                                 </span>
                                 <span>รายชื่อพนักงานทั้งหมด (<span id="emp-count">0</span>)</span>
                             </h3>
-                            <span class="text-[9.5px] text-sky-200 font-semibold bg-sky-500/12 border border-sky-400/30 px-2.5 py-0.5 rounded-full">
+                            <span class="text-[9.5px] text-purple-200 font-semibold bg-purple-500/15 border border-purple-400/35 px-2.5 py-0.5 rounded-full">
                                 จัดลำดับขึ้น/ลง ได้อิสระ
                             </span>
                         </div>
@@ -831,18 +1468,18 @@
 
             return {
                 styleAttr: [
-                    `background: linear-gradient(155deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.34) 0%, rgba(${tintR}, ${tintG}, ${tintB}, 0.14) 100%)`,
+                    `background: linear-gradient(155deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.36) 0%, rgba(${tintR}, ${tintG}, ${tintB}, 0.14) 100%)`,
                     `color: ${color}`,
-                    `--shift-border: rgba(${tintR}, ${tintG}, ${tintB}, 0.58)`
+                    `--shift-border: rgba(${tintR}, ${tintG}, ${tintB}, 0.62)`
                 ].join('; '),
                 headerStyleAttr: [
-                    `background: linear-gradient(135deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.34) 0%, rgba(15, 23, 42, 0.78) 100%)`,
+                    `background: linear-gradient(135deg, rgba(${tintR}, ${tintG}, ${tintB}, 0.36) 0%, rgba(15, 23, 42, 0.8) 100%)`,
                     `color: ${color}`
                 ].join('; '),
                 badgeStyleAttr: [
-                    `background: rgba(${tintR}, ${tintG}, ${tintB}, 0.28)`,
+                    `background: rgba(${tintR}, ${tintG}, ${tintB}, 0.3)`,
                     `color: ${color}`,
-                    `border-color: rgba(${tintR}, ${tintG}, ${tintB}, 0.55)`
+                    `border-color: rgba(${tintR}, ${tintG}, ${tintB}, 0.58)`
                 ].join('; ')
             };
         }
@@ -893,7 +1530,7 @@
                     isUserScrolling = false;
                     document.body.classList.remove('is-scrolling');
                     flushPendingViewsAfterScroll();
-                }, 200);
+                }, 180);
             };
 
             scrollTargets.forEach(el => {
@@ -959,21 +1596,20 @@
             return { badgeClass: 'bg-white/[0.06] text-slate-300 border-white/15', textClass: 'text-sky-300' };
         }
 
-        // --- SUBTLE GLASS PARTICLE CANVAS ---
         function createGlassStarState() {
             return {
-                galaxyStars: Array.from({ length: 12 }, (_, i) => ({
+                galaxyStars: Array.from({ length: 14 }, (_, i) => ({
                     xRatio: Math.random(),
                     yRatio: Math.random(),
                     r: 0.7 + Math.random() * 1.1,
                     twinkleSpeed: 0.002 + Math.random() * 0.0025,
                     phase: Math.random() * Math.PI * 2,
-                    color: i % 2 === 0 ? '#7dd3fc' : '#a5b4fc'
+                    color: i % 2 === 0 ? '#7dd3fc' : '#c084fc'
                 }))
             };
         }
 
-        function renderGlassStarsFrame(ctx, w, h, state, time, opacityScale = 0.65) {
+        function renderGlassStarsFrame(ctx, w, h, state, time, opacityScale = 0.7) {
             ctx.clearRect(0, 0, w, h);
             if (w <= 1 || h <= 1) return;
 
@@ -1006,18 +1642,19 @@
             if (bgCanvasLoopStarted) return;
             bgCanvasLoopStarted = true;
 
-            const stars = Array.from({ length: 14 }, () => ({
+            const stars = Array.from({ length: 16 }, (_, i) => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                radius: Math.random() * 1.1 + 0.4,
-                alpha: Math.random() * 0.35 + 0.15,
+                radius: Math.random() * 1.2 + 0.4,
+                alpha: Math.random() * 0.35 + 0.16,
                 speedY: -(Math.random() * 0.12 + 0.04),
-                phase: Math.random() * Math.PI * 2
+                phase: Math.random() * Math.PI * 2,
+                color: i % 2 === 0 ? '#7dd3fc' : '#c084fc'
             }));
 
             let lastFrameTime = 0;
             function animate(time = 0) {
-                if (time - lastFrameTime >= 75) {
+                if (time - lastFrameTime >= 66) {
                     lastFrameTime = time;
                     if (!isUserScrolling && !document.hidden) {
                         ctx.clearRect(0, 0, width, height);
@@ -1026,7 +1663,7 @@
                             if (s.y < -5) { s.y = height + 5; s.x = Math.random() * width; }
                             const twinkle = 0.4 + 0.6 * Math.sin(time * 0.003 + s.phase);
                             ctx.globalAlpha = s.alpha * twinkle;
-                            ctx.fillStyle = s.radius > 1.0 ? '#7dd3fc' : '#cbd5e1';
+                            ctx.fillStyle = s.color;
                             ctx.beginPath();
                             ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
                             ctx.fill();
@@ -1095,14 +1732,14 @@
 
             let lastLegendFrame = 0;
             function animate(time = 0) {
-                if (time - lastLegendFrame >= 75) {
+                if (time - lastLegendFrame >= 66) {
                     lastLegendFrame = time;
                     if (!isUserScrolling && !document.hidden) {
                         if (legendCtx && legendCanvas) {
-                            renderGlassStarsFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 0.65);
+                            renderGlassStarsFrame(legendCtx, legendCanvas.width, legendCanvas.height, legendState, time, 0.7);
                         }
                         if (rosterCtx && rosterCanvas) {
-                            renderGlassStarsFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.4);
+                            renderGlassStarsFrame(rosterCtx, rosterCanvas.width, rosterCanvas.height, rosterState, time, 0.45);
                         }
                     }
                 }
@@ -1342,7 +1979,7 @@
             ['roster', 'daily', 'employees'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
                 const navBtn = document.getElementById(`nav-${t}`);
-                const iconColor = t === 'employees' ? 'text-cyan-300' : (t === 'daily' ? 'text-indigo-300' : 'text-sky-300');
+                const iconColor = t === 'employees' ? 'text-cyan-300' : (t === 'daily' ? 'text-purple-300' : 'text-sky-300');
                 const iconName = t === 'roster' ? 'calendar-days' : (t === 'daily' ? 'layout-grid' : 'users');
                 const labelText = t === 'roster' ? 'ตารางรายเดือน' : (t === 'daily' ? 'สรุปรายวัน' : 'จัดการพนักงาน');
                 navBtn.className = "btn-glass w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[11px] md:text-[11.5px] font-medium transition-all text-slate-300 hover:text-white";
@@ -1704,7 +2341,7 @@
                 `;
             });
             document.getElementById('daily-shift-cards').innerHTML = html;
-            document.getElementById('daily-stats-summary').innerHTML = `<span class="bg-sky-500/15 text-sky-200 px-3.5 py-1.5 rounded-full border border-sky-400/30 font-bold text-xs">ปฏิบัติงานรวม: ${totalAssigned} คน / ทั้งหมด ${employees.length} คน</span>`;
+            document.getElementById('daily-stats-summary').innerHTML = `<span class="bg-purple-500/15 text-purple-200 px-3.5 py-1.5 rounded-full border border-purple-400/35 font-bold text-xs">ปฏิบัติงานรวม: ${totalAssigned} คน / ทั้งหมด ${employees.length} คน</span>`;
             if (window.lucide) lucide.createIcons();
         }
 
@@ -1755,7 +2392,7 @@
                                     <span>ขึ้น</span>
                                 </button>
                                 <button type="button" onclick="moveEmployee(${index}, 1)" ${index === employees.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed btn-glass px-2 py-1 text-xs text-slate-200 rounded-lg font-bold"' : 'class="btn-glass px-2 py-1 text-xs text-slate-200 rounded-lg font-bold inline-flex items-center gap-1"'} title="เลื่อนลง">
-                                    <i data-lucide="chevron-down" class="w-3 h-3 text-indigo-300"></i>
+                                    <i data-lucide="chevron-down" class="w-3 h-3 text-purple-300"></i>
                                     <span>ลง</span>
                                 </button>
                             </div>
