@@ -369,7 +369,6 @@
             scroll-behavior: smooth;
         }
 
-        /* แก้ไขตารางกะเวลาให้เลื่อนดูพนักงานที่เพิ่มเข้ามาได้ครบทุกแถวทั้งแนวตั้งและแนวนอน */
         #roster-table-container {
             position: relative;
             z-index: 4;
@@ -377,7 +376,7 @@
             min-height: 360px;
             max-height: calc(100dvh - 235px);
             overflow: auto;
-            padding-bottom: 12px;
+            padding-bottom: 56px;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x pan-y;
             overscroll-behavior: contain;
@@ -408,7 +407,7 @@
         #roster-tbody tr {
             height: 44px;
             background: rgba(11, 16, 34, 0.76);
-            transition: background-color 0.14s ease;
+            transition: background-color 0.14s ease, box-shadow 0.4s ease;
         }
 
         #roster-tbody tr:nth-child(even) {
@@ -417,6 +416,11 @@
 
         #roster-tbody tr:hover {
             background: rgba(38, 42, 82, 0.82);
+        }
+
+        #roster-tbody tr.emp-row-newly-added {
+            background: rgba(56, 189, 248, 0.22) !important;
+            box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.75);
         }
 
         .emp-glass-col {
@@ -1486,6 +1490,7 @@
         let pendingEmployeeRefresh = false;
         let scrollEndTimer = null;
         let scrollStabilityBound = false;
+        let newlyAddedEmpId = null;
 
         function flushPendingViewsAfterScroll() {
             if (isUserScrolling) return;
@@ -2073,6 +2078,29 @@
             }
         }
 
+        function scrollToEmployeeRow(empId, smooth = true) {
+            const container = document.getElementById('roster-table-container');
+            const tbody = document.getElementById('roster-tbody');
+            if (!container || !tbody || !empId) return;
+
+            const rows = Array.from(tbody.querySelectorAll('tr[data-emp-id]'));
+            const targetRow = rows.find(r => r.dataset.empId === empId);
+            if (!targetRow) return;
+
+            const thead = document.getElementById('roster-thead');
+            const headerHeight = thead ? thead.offsetHeight : 38;
+            const targetTop = Math.max(0, targetRow.offsetTop - headerHeight - 8);
+
+            if (smooth) {
+                container.classList.add('smooth-jump');
+                container.scrollTo({ top: targetTop, behavior: 'smooth' });
+                setTimeout(() => container.classList.remove('smooth-jump'), 650);
+            } else {
+                container.classList.remove('smooth-jump');
+                container.scrollTop = targetTop;
+            }
+        }
+
         function buildShiftOptionsHTML(selectedCode) {
             const hasSelected = shifts.some(s => s && s.code === selectedCode);
             const effectiveCode = hasSelected ? selectedCode : (shifts[0]?.code || 'OFF');
@@ -2148,6 +2176,10 @@
                     let workDaysCount = 0;
                     const roleStyle = getRoleBadgeStyle(emp.role);
                     const tr = document.createElement('tr');
+                    tr.dataset.empId = String(emp.id);
+                    if (newlyAddedEmpId && String(emp.id) === String(newlyAddedEmpId)) {
+                        tr.classList.add('emp-row-newly-added');
+                    }
 
                     const safeId = escapeHtml(emp.id);
                     const jsId = escapeJsSingleQuote(emp.id);
@@ -2198,12 +2230,28 @@
                 tbody.appendChild(frag);
                 if (window.lucide) lucide.createIcons();
 
-                if (container && hasInitialAutoScrolled) {
-                    container.classList.remove('smooth-jump');
-                    container.scrollTop = prevScrollTop;
-                    container.scrollLeft = prevScrollLeft;
+                if (newlyAddedEmpId) {
+                    const targetId = newlyAddedEmpId;
+                    newlyAddedEmpId = null;
+                    if (container) {
+                        container.classList.remove('smooth-jump');
+                        container.scrollLeft = prevScrollLeft;
+                    }
+                    requestAnimationFrame(() => {
+                        scrollToEmployeeRow(targetId, true);
+                        setTimeout(() => {
+                            const row = tbody.querySelector(`tr[data-emp-id="${CSS.escape(targetId)}"]`);
+                            if (row) row.classList.remove('emp-row-newly-added');
+                        }, 2600);
+                    });
+                } else {
+                    if (container && hasInitialAutoScrolled) {
+                        container.classList.remove('smooth-jump');
+                        container.scrollTop = prevScrollTop;
+                        container.scrollLeft = prevScrollLeft;
+                    }
+                    autoScrollToTodayOnLoad();
                 }
-                autoScrollToTodayOnLoad();
             } catch (err) {
                 console.error('Roster render error:', err);
                 tbody.innerHTML = `<tr><td colspan="33" class="p-6 text-center text-rose-300">เกิดข้อผิดพลาดในการแสดงตารางกะ กรุณาตรวจสอบข้อมูลหรือรีเฟรชหน้า</td></tr>`;
@@ -2348,11 +2396,12 @@
             if (!id || !name || !role) return;
             if (employees.some(emp => emp && emp.id === id)) { showModal('ข้อผิดพลาด', 'รหัสพนักงานนี้มีอยู่ในระบบแล้ว'); return; }
             employees.push({ id, name, role });
+            newlyAddedEmpId = id;
             saveData();
             document.getElementById('add-employee-form').reset();
             renderEmployeeTable();
             updateRosterView();
-            showModal('สำเร็จ', 'เพิ่มพนักงานเรียบร้อยแล้ว');
+            showModal('สำเร็จ', 'เพิ่มพนักงานเรียบร้อยแล้ว ระบบเลื่อนไปยังแถวพนักงานใหม่ในตารางกะให้แล้ว');
         }
 
         function deleteEmployee(id) {
